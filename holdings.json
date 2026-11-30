@@ -1,12 +1,12 @@
 {
- "ts": 1796004551897,
+ "ts": 1796004615011,
  "ver": 3,
  "principal": 10000.0,
- "cash": 2302.7,
- "mv": 7360.0,
- "replay_cash": 2302.7,
- "total": 9662.7,
- "totalPnl": -337.3,
+ "cash": 593.66,
+ "mv": 9072.0,
+ "replay_cash": 593.66,
+ "total": 9665.66,
+ "totalPnl": -334.34,
  "holdings": [
   {
    "code": "sz000725",
@@ -21,8 +21,8 @@
    "name": "sz002728",
    "qty": 200,
    "cost": 8.465,
-   "last_price": 8.53,
-   "mv": 1706.0
+   "last_price": 8.54,
+   "mv": 1708.0
   },
   {
    "code": "sh601116",
@@ -33,15 +33,23 @@
    "mv": 1824.0
   },
   {
+   "code": "sz002570",
+   "name": "sz002570",
+   "qty": 400,
+   "cost": 4.273,
+   "last_price": 4.26,
+   "mv": 1704.0
+  },
+  {
    "code": "sh600610",
    "name": "sh600610",
    "qty": 300,
    "cost": 6.567,
-   "last_price": 6.58,
-   "mv": 1974.0
+   "last_price": 6.6,
+   "mv": 1980.0
   }
  ],
- "trades_n": 19,
- "updated": "2026-11-30 10:09",
+ "trades_n": 20,
+ "updated": "2026-11-30 10:10",
  "_source": "guard_state.replay"
 }
