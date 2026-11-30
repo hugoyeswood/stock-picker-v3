@@ -1,20 +1,20 @@
 {
- "ts": 1796002571728,
+ "ts": 1796002810523,
  "ver": 3,
  "principal": 10000.0,
  "cash": 17.73,
- "mv": 9176.0,
+ "mv": 9128.0,
  "replay_cash": 17.73,
- "total": 9193.73,
- "totalPnl": -806.27,
+ "total": 9145.73,
+ "totalPnl": -854.27,
  "holdings": [
   {
    "code": "sz000725",
    "name": "sz000725",
    "qty": 400,
    "cost": 4.362,
-   "last_price": 4.69,
-   "mv": 1876.0
+   "last_price": 4.65,
+   "mv": 1860.0
   },
   {
    "code": "sh600354",
@@ -29,27 +29,27 @@
    "name": "sz002728",
    "qty": 200,
    "cost": 8.465,
-   "last_price": 8.56,
-   "mv": 1712.0
+   "last_price": 8.49,
+   "mv": 1698.0
   },
   {
    "code": "sh601116",
    "name": "sh601116",
    "qty": 200,
    "cost": 8.675,
-   "last_price": 9.13,
-   "mv": 1826.0
+   "last_price": 9.06,
+   "mv": 1812.0
   },
   {
    "code": "sz002570",
    "name": "贝因美",
    "qty": 400,
    "cost": 4.273,
-   "last_price": 4.26,
-   "mv": 1704.0
+   "last_price": 4.25,
+   "mv": 1700.0
   }
  ],
  "trades_n": 15,
- "updated": "2026-11-30 09:36",
+ "updated": "2026-11-30 09:40",
  "_source": "guard_state.replay"
 }
