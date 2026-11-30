@@ -1,20 +1,20 @@
 {
- "ts": 1796004313124,
+ "ts": 1796004432222,
  "ver": 3,
  "principal": 10000.0,
- "cash": 3817.84,
- "mv": 5392.0,
- "replay_cash": 3817.84,
- "total": 9209.84,
- "totalPnl": -790.16,
+ "cash": 2310.6,
+ "mv": 7347.0,
+ "replay_cash": 2310.6,
+ "total": 9657.6,
+ "totalPnl": -342.4,
  "holdings": [
   {
    "code": "sz000725",
    "name": "sz000725",
    "qty": 400,
    "cost": 4.362,
-   "last_price": 4.66,
-   "mv": 1864.0
+   "last_price": 4.65,
+   "mv": 1860.0
   },
   {
    "code": "sz002728",
@@ -29,11 +29,19 @@
    "name": "sh601116",
    "qty": 200,
    "cost": 8.675,
-   "last_price": 9.13,
-   "mv": 1826.0
+   "last_price": 9.1,
+   "mv": 1820.0
+  },
+  {
+   "code": "sh600610",
+   "name": "中毅达",
+   "qty": 300,
+   "cost": 6.567,
+   "last_price": 6.55,
+   "mv": 1965.0
   }
  ],
  "trades_n": 17,
- "updated": "2026-11-30 10:05",
+ "updated": "2026-11-30 10:07",
  "_source": "guard_state.replay"
 }
