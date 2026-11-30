@@ -171,7 +171,7 @@
   .tip{font-size:14px;line-height:1.75;padding:12px 16px;}
   .tabs{max-width:760px;}
   .tabs{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
-  .tab-btn{font-size:12.5px;padding:11px 9px;white-space:nowrap;flex:0 0 auto;min-width:0;}
+  .tab-btn{font-size:12.5px;padding:11px 8px;white-space:nowrap;flex:0 0 auto;min-width:82px;}
   .search-box{max-width:880px;}
   .budget-panel{max-width:760px;font-size:14px;}
   .budget-panel .fp-row{padding:4px 0;}
@@ -2081,7 +2081,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=202611301504'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=202611301516'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
