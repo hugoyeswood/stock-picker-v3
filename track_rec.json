@@ -507,22 +507,22 @@
      "code": "sh600858",
      "name": "银座股份",
      "entry": 4.45,
-     "shares": 400,
-     "stop": 4.16,
-     "tp": 4.82,
-     "qty": "4手（400股）",
-     "close": 4.38,
+     "shares": 700,
+     "stop": 4.21,
+     "tp": 4.87,
+     "qty": "7手（700股）",
+     "close": 4.43,
      "prev_close": null
     },
     {
      "code": "sh600610",
      "name": "中毅达",
      "entry": 6.57,
-     "shares": 300,
-     "stop": 6.23,
-     "tp": 7.22,
-     "qty": "3手（300股）",
-     "close": 6.56,
+     "shares": 500,
+     "stop": 6.37,
+     "tp": 7.38,
+     "qty": "5手（500股）",
+     "close": 6.71,
      "prev_close": null
     },
     {
@@ -530,10 +530,10 @@
      "name": "江南化工",
      "entry": 5.97,
      "shares": 100,
-     "stop": 5.67,
-     "tp": 6.57,
+     "stop": 5.75,
+     "tp": 6.66,
      "qty": "1手（100股）",
-     "close": 5.97,
+     "close": 6.05,
      "prev_close": null
     }
    ]
@@ -622,5 +622,5 @@
    }
   }
  ],
- "updated": "2026-11-30 10:34"
+ "updated": "2026-11-30 11:31"
 }
