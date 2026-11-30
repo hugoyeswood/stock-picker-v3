@@ -210,6 +210,7 @@
   <button class="tab-btn" data-tab="tabCand">⭐ 特别关注</button>
   <button class="tab-btn" data-tab="tabHold">📊 我的持仓</button>
   <button class="tab-btn" data-tab="tabFund">💰 资金账户</button>
+  <a class="tab-btn" href="plan-202612.html" style="text-decoration:none;">📅 12月计划</a>
 </div>
 <div class="search-box">
   <input type="text" id="searchInput" placeholder="输入股票代码/名称，全网搜索..." onkeydown="if(event.key==='Enter')searchStocks()">
@@ -2079,7 +2080,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=202611301335'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=202611301405'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
