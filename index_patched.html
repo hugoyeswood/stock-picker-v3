@@ -163,6 +163,9 @@
   .modal-btn.sell { background:#2e7d32; color:#fff; }
   .modal-btn.gray { background:#eee; color:#555; }
   @media (max-width:420px) { .tab-btn { font-size:13px; padding:12px 2px; min-height:46px; } }
+  /* 五标签（含12月计划）横向滚动，保证文字不截断 */
+  .tabs{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;}
+  .tab-btn{white-space:nowrap;flex:0 0 auto;min-width:78px;padding:11px 4px;}
 /* ===== 响应式：桌面端与移动端分离布局（2026-11-25） ===== */
 @media (min-width:900px){
   body{max-width:1320px;padding:22px 28px 110px;}
@@ -2081,7 +2084,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=202611301516'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=202611301530'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
