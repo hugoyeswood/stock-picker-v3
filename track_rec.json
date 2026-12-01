@@ -1,104 +1,6 @@
 {
  "days": [
   {
-   "date": "2026-12-01",
-   "stocks": [
-    {
-     "code": "sh603387",
-     "name": "基蛋生物",
-     "entry": 8.64,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz002041",
-     "name": "登海种业",
-     "entry": 8.56,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz000157",
-     "name": "中联重科",
-     "entry": 6.14,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期）",
-     "gate_ok": 1
-    }
-   ]
-  },
-  {
-   "date": "2026-11-26",
-   "stocks": [
-    {
-     "code": "sh601116",
-     "name": "三江购物",
-     "entry": 8.61,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz002103",
-     "name": "广博股份",
-     "entry": 5.88,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz000100",
-     "name": "TCL科技",
-     "entry": 4.92,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 0
-    },
-    {
-     "code": "sz000525",
-     "name": "红太阳",
-     "entry": 4.26,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz002321",
-     "name": "华英农业",
-     "entry": 1.78,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 1
-    }
-   ]
-  },
-  {
    "date": "2026-11-16",
    "stocks": [
     {
@@ -472,6 +374,111 @@
      "src": "2026-11-25 07:35 防守模式(门槛9，1只达标)"
     }
    ]
+  },
+  {
+   "date": "2026-11-26",
+   "stocks": [
+    {
+     "code": "sh601116",
+     "name": "三江购物",
+     "entry": 8.61,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz002103",
+     "name": "广博股份",
+     "entry": 5.88,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz000100",
+     "name": "TCL科技",
+     "entry": 4.92,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 0
+    },
+    {
+     "code": "sz000525",
+     "name": "红太阳",
+     "entry": 4.26,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz002321",
+     "name": "华英农业",
+     "entry": 1.78,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "stocks": [
+    {
+     "code": "sh603387",
+     "name": "基蛋生物",
+     "entry": 8.64,
+     "shares": 300,
+     "stop": 8.21,
+     "tp": 9.5,
+     "qty": "3手（300股）",
+     "close": 8.58,
+     "prev_close": null
+    },
+    {
+     "code": "sz002041",
+     "name": "登海种业",
+     "entry": 8.56,
+     "shares": 300,
+     "stop": 8.13,
+     "tp": 9.42,
+     "qty": "3手（300股）",
+     "close": 8.45,
+     "prev_close": null
+    },
+    {
+     "code": "sh603090",
+     "name": "宏盛股份",
+     "entry": 27.87,
+     "shares": 100,
+     "stop": 26.48,
+     "tp": 30.66,
+     "qty": "1手（100股）",
+     "close": 27.87,
+     "prev_close": null
+    }
+   ],
+   "eliminated": [
+    {
+     "code": "sz000157",
+     "name": "中联重科",
+     "why": "换手0.41%<折算线0.50%量能衰竭"
+    }
+   ]
   }
  ],
  "rows": [
@@ -540,5 +547,5 @@
    ]
   }
  ],
- "updated": "2026-12-01 08:25"
+ "updated": "2026-12-01 11:35"
 }
