@@ -2060,7 +2060,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261202i';
+  var BUILD='20261202j';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2084,7 +2084,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261202i'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261202j'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -4653,7 +4653,7 @@ setInterval(_stCheck, 1000);
     }
     arr.sort(function(a,b){ return b.at-a.at; });
     /* 已实现盈亏：卖出按同 code 最近一笔买入价配对 */
-    var realized=0, rows='';
+    var realized=0, rows='', rowsHist='';
     for(var k=0;k<arr.length;k++){
       var o=arr[k].o, sell=arr[k].sell;
       var _isAuth=!!authSet[_tk(o)];
@@ -4676,18 +4676,32 @@ setInterval(_stCheck, 1000);
         ? '<b style="color:#2e7d32;">卖</b>'
         : '<b style="color:#c62828;">买</b>') + (_isAuth ? '' : '<span style="color:#aaa;font-size:10px;">〔历史〕</span>');
       var why = o.reason || o.sellReason || (sell?'卖出':'买区成交');
-      rows+='<div style="padding:5px 0;border-bottom:1px dashed #eee;font-size:12px;">'
+      var _line='<div style="padding:5px 0;border-bottom:1px dashed #eee;font-size:12px;">'
         +'<div style="display:flex;justify-content:space-between;align-items:center;">'
         +'<span>'+badge+' '+(o.name||nm[o.code]||o.code)+' <span style="color:#999;">'+o.code+'</span></span>'
         +'<span style="color:#333;">'+qty+'股 @'+f2(p)+'</span></div>'
         +'<div style="color:#888;font-size:11px;display:flex;justify-content:space-between;">'
         +'<span>'+hhmm(arr[k].at)+' · '+why+'</span><span>金额¥'+f2(amt)+' '+pnlTxt+'</span></div></div>';
+      /* 2026-12-02 i：历史档默认折叠，避免「一屏全是 11 月旧单」被误读成没更新 */
+      if(_isAuth) rows+=_line; else rowsHist+=_line;
     }
     var s=$('tradeLogSum');
     var _hist=arr.length-authN;
     if(s) s.textContent=authN+' 笔 · 已实现'+money(realized)+(_hist>0?' · 历史'+_hist+' 笔':'');
+    if(_hist>0){
+      var _open=!!window.__histOpen;
+      rows+='<div id="tradeLogHistBtn" style="margin-top:6px;text-align:center;font-size:11px;color:#607d8b;">'
+        +(_open?'▲ 收起历史流水 '+_hist+' 笔':'▼ 展开历史流水 '+_hist+' 笔（结转前旧单）')+'</div>';
+      rows+='<div id="tradeLogHistWrap" style="'+( _open?'':'display:none;' )+'margin-top:2px;">'+rowsHist+'</div>';
+    }
     el.innerHTML=rows;
   }
+
+  document.addEventListener('click', function(ev){
+    var t=ev.target; if(!t||t.id!=='tradeLogHistBtn') return;
+    window.__histOpen=!window.__histOpen;
+    try{ renderTrades(); }catch(e){}
+  });
 
   /* ---------- 今日交易计划 ---------- */
   function renderPlan(){
