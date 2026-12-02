@@ -1,6 +1,44 @@
 {
  "days": [
   {
+   "date": "2026-12-02",
+   "stocks": [
+    {
+     "code": "sh600237",
+     "name": "铜峰电子",
+     "entry": 7.52,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 11,
+     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz002212",
+     "name": "天融信",
+     "entry": 5.78,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 10,
+     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sh601975",
+     "name": "招商南油",
+     "entry": 3.7,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 10,
+     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
+     "gate_ok": 1
+    }
+   ]
+  },
+  {
    "date": "2026-11-16",
    "stocks": [
     {
@@ -547,5 +585,5 @@
    ]
   }
  ],
- "updated": "2026-12-01 11:35"
+ "updated": "2026-12-02 08:26"
 }
