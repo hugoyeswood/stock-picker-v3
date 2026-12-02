@@ -2060,7 +2060,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261202h';
+  var BUILD='20261202i';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2084,7 +2084,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261202h'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261202i'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -4639,6 +4639,10 @@ setInterval(_stCheck, 1000);
     var tr=trAll;
     if(!tr.length){ el.innerHTML='<div style="color:#888;font-size:12px;">暂无交易记录</div>'; var s0=$('tradeLogSum'); if(s0) s0.textContent='0 笔'; return; }
     var nm={}; try{ document.querySelectorAll('#stRecContainer [data-name]').forEach(function(b){ nm[b.getAttribute('data-code')]=b.getAttribute('data-name'); }); }catch(e){}
+    /* 2026-12-02 h：权威账本集合。历史档（结转前的老流水）只做展示并标〔历史〕，
+       已实现盈亏只按权威账本配对，避免新旧两套账本混算出一个假盈亏。 */
+    var authSet={}, authN=0;
+    try{ (trades()||[]).forEach(function(t){ if(!t) return; if(isBuyT(t)||isSellT(t)){ authSet[_tk(t)]=1; authN++; } }); }catch(e){}
     var arr=[];
     for(var i=0;i<tr.length;i++){
       var x=tr[i]; if(!x||!x.code) continue;
@@ -4652,9 +4656,10 @@ setInterval(_stCheck, 1000);
     var realized=0, rows='';
     for(var k=0;k<arr.length;k++){
       var o=arr[k].o, sell=arr[k].sell;
+      var _isAuth=!!authSet[_tk(o)];
       var qty=n2(o.qty), p=n2(o.price), amt=n2(o.amount)||p*qty;
       var pnlTxt='';
-      if(sell){
+      if(sell && _isAuth){
         var bp=0, best=0;
         for(var j=0;j<trAll.length;j++){
           var b=trAll[j];
@@ -4667,9 +4672,9 @@ setInterval(_stCheck, 1000);
         if(bp>0){ var pnl=(p-bp)*qty; realized+=pnl;
           pnlTxt='<span style="color:'+(pnl>=0?'#c62828':'#2e7d32')+';">'+money(pnl)+'</span>'; }
       }
-      var badge = sell
+      var badge = (sell
         ? '<b style="color:#2e7d32;">卖</b>'
-        : '<b style="color:#c62828;">买</b>';
+        : '<b style="color:#c62828;">买</b>') + (_isAuth ? '' : '<span style="color:#aaa;font-size:10px;">〔历史〕</span>');
       var why = o.reason || o.sellReason || (sell?'卖出':'买区成交');
       rows+='<div style="padding:5px 0;border-bottom:1px dashed #eee;font-size:12px;">'
         +'<div style="display:flex;justify-content:space-between;align-items:center;">'
@@ -4679,7 +4684,8 @@ setInterval(_stCheck, 1000);
         +'<span>'+hhmm(arr[k].at)+' · '+why+'</span><span>金额¥'+f2(amt)+' '+pnlTxt+'</span></div></div>';
     }
     var s=$('tradeLogSum');
-    if(s) s.textContent=arr.length+' 笔 · 已实现'+money(realized);
+    var _hist=arr.length-authN;
+    if(s) s.textContent=authN+' 笔 · 已实现'+money(realized)+(_hist>0?' · 历史'+_hist+' 笔':'');
     el.innerHTML=rows;
   }
 
