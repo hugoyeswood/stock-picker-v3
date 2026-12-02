@@ -1,12 +1,12 @@
 {
- "ts": 1796193360447,
+ "ts": 1796193556916,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3689.25,
- "mv": 5552.0,
+ "mv": 5559.0,
  "replay_cash": 3689.25,
- "total": 9241.25,
- "totalPnl": -758.75,
+ "total": 9248.25,
+ "totalPnl": -751.75,
  "holdings": [
   {
    "code": "sz002728",
@@ -21,19 +21,19 @@
    "name": "sh600610",
    "qty": 300,
    "cost": 6.567,
-   "last_price": 6.88,
-   "mv": 2064.0
+   "last_price": 6.89,
+   "mv": 2067.0
   },
   {
    "code": "sh600858",
    "name": "银座股份",
    "qty": 400,
    "cost": 4.423,
-   "last_price": 4.47,
-   "mv": 1788.0
+   "last_price": 4.48,
+   "mv": 1792.0
   }
  ],
  "trades_n": 8,
- "updated": "2026-12-02 14:36",
+ "updated": "2026-12-02 14:39",
  "_source": "guard_state.replay"
 }
