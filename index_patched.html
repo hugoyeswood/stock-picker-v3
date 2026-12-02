@@ -2060,7 +2060,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261202f';
+  var BUILD='20261202g';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2084,7 +2084,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261202f'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261202g'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -2427,6 +2427,8 @@ function sellAll(code,name,price){
     }catch(e){ return false; }
     localStorage.setItem('spCloudAt', String(p.at||now()));
     try{ refreshHoldings(); refreshFundPanel(); if(window.__refreshWeekly) window.__refreshWeekly(); }catch(e){}
+    /* 2026-12-02：拉到新账本后立刻重画交易记录/交易计划，不等 5 秒轮询 */
+    try{ if(window.__planBoard&&window.__planBoard.log) window.__planBoard.log(); if(window.__planBoard&&window.__planBoard.plan) window.__planBoard.plan(); }catch(e){}
     return true;
   }
   function pull(silent,mode){
@@ -3992,8 +3994,15 @@ setInterval(_stCheck, 1000);
       });
       var _ln=0; try{ _ln=(getTrades()||[]).length; }catch(e){}
       window.__cloudHold=_pos; window.__cloudAt=master.at; window.__cloudCount=_n;
-      /* n6 兜底：缠绕到下层的旧快照（笔数明显少于本机）一律不落盘，只标橙 */
-      if(_ln>_n+2){ window.__cloudStale=true; window.__cloudLocal=true; window.__cloudCount=_ln; window.__pullDone=true; return; }
+      /* 2026-12-02 修（买卖不实时）：旧逻辑「本机笔数明显多于云端 → 拒绝采用」，
+         守卫 11-30 结转后云端账本只剩 6 笔、手机本机还留着 25 笔旧流水，于是从此永久拒收云端新成交，
+         交易记录就卡在 11-26 不动。改为按时间判新旧：云端 at 不早于本机最后一笔成交就采用；
+         本机多出来的旧流水只进「展示档 myTrades_hist」，给交易记录做历史展示，不参与资金重放。 */
+      var _lt=0; try{ (getTrades()||[]).forEach(function(t){ var _k=_tKey(t); if(_k>_lt) _lt=_k; }); }catch(e){}
+      var _accept = (_n>=(_ln-0)) || ((master.at||0) >= (_lt-60000));
+      if(!_accept){ window.__cloudStale=true; window.__cloudLocal=true; window.__cloudCount=_ln; window.__pullDone=true; return; }
+      try{ if(window.__mergeTradesHist) window.__mergeTradesHist(getTrades()); }catch(e){}
+      window.__cloudLocal=false;
       window.__pullDone=true;
       try{ window.__rememberNames(_tr); }catch(e){}
     }catch(e){}
@@ -4055,7 +4064,8 @@ setInterval(_stCheck, 1000);
           if(!m||!m.d||!m.at) return;
           var _in=0; try{ var _t2=m.d.myTrades; if(typeof _t2==='string') _t2=JSON.parse(_t2); _in=(_t2||[]).length; }catch(e){ _in=0; }
           var _cur=(typeof window.__cloudCount==='number')?window.__cloudCount:-1;
-          if(_in>_cur){
+          /* 2026-12-02 修：只看笔数会被结转账本永久挡死，改为「笔数更多 或 时间更新」都采用 */
+          if(_in>_cur || (m.at||0) > (window.__cloudAt||0)){
             consumeMaster(m); window.__pullDone=true;
             setBar('已拉取云端账本 '+_in+' 笔',true);
             try{ if(window.__planBoard&&window.__planBoard.log) window.__planBoard.log(); }catch(e){}
@@ -4067,7 +4077,7 @@ setInterval(_stCheck, 1000);
     function finishFromCands(){
       var c=window.__ntfyCand; window.__ntfyCand=null;
       if(c){ var _n=cntOf(c), _cur=(typeof window.__cloudCount==='number')?window.__cloudCount:-1;
-        if(_n>_cur){ consumeMaster(c); } }
+        if(_n>_cur || (c.at||0)>(window.__cloudAt||0)){ consumeMaster(c); } }
       if(typeof window.__cloudCount!=='number'){ useCache(); fallbackLocal(); }
       finish();
     }
@@ -4088,7 +4098,9 @@ setInterval(_stCheck, 1000);
           var _sn=0;
           try{ var _st=s.master.d&&s.master.d.myTrades; if(typeof _st==='string') _st=JSON.parse(_st); _sn=(_st||[]).length; }catch(e){ _sn=0; }
           var _ln0=0; try{ _ln0=(getTrades()||[]).length; }catch(e){}
-          if(_sn>=_ln0-2){ window.__ntfyCand=s.master; attemptGH(function(){ finishFromCands(); }); return; }
+          var _ltm=0; try{ (getTrades()||[]).forEach(function(t){ var _k=_tKey(t); if(_k>_ltm) _ltm=_k; }); }catch(e){}
+          /* 2026-12-02 修：除笔数外，快照时间比本机最后一笔成交新也照收 */
+          if(_sn>=_ln0-2 || ((s.master.at||0)>=_ltm-60000)){ window.__ntfyCand=s.master; attemptGH(function(){ finishFromCands(); }); return; }
           window.__staleSnap=_sn;
         }
         /* 无权威快照时，别的设备推的普通快照只做增量；若本地已有权威缓存则不再合入，防止幽灵单回流 */
@@ -4573,6 +4585,31 @@ setInterval(_stCheck, 1000);
   function px(code){ try{ return +(_lastPrice[code]||0); }catch(e){ return 0; } }
   function trades(){ try{ return (typeof getTrades==='function')? getTrades() : []; }catch(e){ return []; } }
   function holds(){ try{ return (typeof getHoldings==='function')? getHoldings() : []; }catch(e){ return []; } }
+  /* ===== 2026-12-02 交易记录实时化 =====
+     资金/持仓只认云端权威账本（trades()）；但历史流水单独存 myTrades_hist，
+     交易记录展示 = 权威账本 ∪ 历史档（按 代码+方向+数量+价格+日期 去重），
+     这样守卫结转把老流水压掉后，记录里也不会突然「变少 / 不动」。 */
+  function _tk(t){
+    return [t.code||('adj'+t.delta), (t.type||'auto'), (+t.qty||0),
+            Math.round((+t.price||0)*100)/100, (+t.delta||0),
+            String(t.time||t.ts||'')].join('|');
+  }
+  function histTrades(){ try{ var h=JSON.parse(localStorage.getItem('myTrades_hist')||'[]'); return Array.isArray(h)?h:[]; }catch(e){ return []; } }
+  function mergeTradesHist(list){
+    try{
+      var seen={}, out=[];
+      histTrades().concat(list||[]).forEach(function(t){ if(!t) return; var k=_tk(t); if(seen[k]) return; seen[k]=1; out.push(t); });
+      out.sort(function(a,b){ return _tKey(a)-_tKey(b); });
+      if(out.length>400) out=out.slice(-400);
+      localStorage.setItem('myTrades_hist', JSON.stringify(out));
+    }catch(e){}
+  }
+  window.__mergeTradesHist=mergeTradesHist;
+  function allTrades(){
+    var seen={}, out=[];
+    trades().concat(histTrades()).forEach(function(t){ if(!t) return; var k=_tk(t); if(seen[k]) return; seen[k]=1; out.push(t); });
+    return out;
+  }
   function tms(s){
     if(!s) return 0;
     var x=String(s).replace(/[-/]/g,'/').replace(/\s+/g,' ').trim();
@@ -4589,7 +4626,9 @@ setInterval(_stCheck, 1000);
   /* ---------- 交易记录 ---------- */
   function renderTrades(){
     var el=$('tradeLogList'); if(!el) return;
-    var tr=trades();
+    /* 2026-12-02：展示用「权威账本 ∪ 历史档」，资金/持仓仍只认权威账本 */
+    var trAll=allTrades();
+    var tr=trAll;
     if(!tr.length){ el.innerHTML='<div style="color:#888;font-size:12px;">暂无交易记录</div>'; var s0=$('tradeLogSum'); if(s0) s0.textContent='0 笔'; return; }
     var nm={}; try{ document.querySelectorAll('#stRecContainer [data-name]').forEach(function(b){ nm[b.getAttribute('data-code')]=b.getAttribute('data-name'); }); }catch(e){}
     var arr=[];
@@ -4609,8 +4648,8 @@ setInterval(_stCheck, 1000);
       var pnlTxt='';
       if(sell){
         var bp=0, best=0;
-        for(var j=0;j<trades().length;j++){
-          var b=trades()[j];
+        for(var j=0;j<trAll.length;j++){
+          var b=trAll[j];
           if(!b||b.code!==o.code) continue;
           /* 老账本买入记录没有 type 字段（只有 auto:true 且无 reason），必须一并识别 */
           var isB = (b.type==='buy') || (b.type===undefined && b.auto && !b.reason && !b.sellReason);
