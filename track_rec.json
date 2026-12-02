@@ -480,34 +480,34 @@
      "code": "sh603387",
      "name": "基蛋生物",
      "entry": 8.64,
-     "shares": 300,
-     "stop": 8.21,
-     "tp": 9.5,
-     "qty": "3手（300股）",
-     "close": 8.58,
-     "prev_close": null
+     "close": 8.49,
+     "day1_close": null,
+     "chg": -1.74,
+     "score": 9,
+     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
+     "gate_ok": 1
     },
     {
      "code": "sz002041",
      "name": "登海种业",
      "entry": 8.56,
-     "shares": 300,
-     "stop": 8.13,
-     "tp": 9.42,
-     "qty": "3手（300股）",
-     "close": 8.45,
-     "prev_close": null
+     "close": 8.48,
+     "day1_close": null,
+     "chg": -0.93,
+     "score": 9,
+     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
+     "gate_ok": 1
     },
     {
      "code": "sh603090",
      "name": "宏盛股份",
      "entry": 27.87,
-     "shares": 100,
-     "stop": 26.48,
-     "tp": 30.66,
-     "qty": "1手（100股）",
-     "close": 27.87,
-     "prev_close": null
+     "close": 27.58,
+     "day1_close": null,
+     "chg": -1.04,
+     "score": 9,
+     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
+     "gate_ok": 1
     }
    ],
    "eliminated": [
