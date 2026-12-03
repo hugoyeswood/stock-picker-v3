@@ -1,28 +1,28 @@
 {
- "ts": 1796280060182,
+ "ts": 1796280265529,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3512.02,
- "mv": 5774.0,
+ "mv": 5780.0,
  "replay_cash": 3512.02,
- "total": 9286.02,
- "totalPnl": -713.98,
+ "total": 9292.02,
+ "totalPnl": -707.98,
  "holdings": [
   {
    "code": "sz002728",
    "name": "特一药业",
    "qty": 200,
    "cost": 8.465,
-   "last_price": 8.38,
-   "mv": 1676.0
+   "last_price": 8.39,
+   "mv": 1678.0
   },
   {
    "code": "sh600858",
    "name": "银座股份",
    "qty": 400,
    "cost": 4.423,
-   "last_price": 4.47,
-   "mv": 1788.0
+   "last_price": 4.48,
+   "mv": 1792.0
   },
   {
    "code": "sh600379",
@@ -34,6 +34,6 @@
   }
  ],
  "trades_n": 10,
- "updated": "2026-12-03 14:41",
+ "updated": "2026-12-03 14:44",
  "_source": "guard_state.replay"
 }
