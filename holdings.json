@@ -1,20 +1,20 @@
 {
- "ts": 1796279842259,
+ "ts": 1796280060182,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3512.02,
- "mv": 5784.0,
+ "mv": 5774.0,
  "replay_cash": 3512.02,
- "total": 9296.02,
- "totalPnl": -703.98,
+ "total": 9286.02,
+ "totalPnl": -713.98,
  "holdings": [
   {
    "code": "sz002728",
    "name": "特一药业",
    "qty": 200,
    "cost": 8.465,
-   "last_price": 8.39,
-   "mv": 1678.0
+   "last_price": 8.38,
+   "mv": 1676.0
   },
   {
    "code": "sh600858",
@@ -29,11 +29,11 @@
    "name": "宝光股份",
    "qty": 200,
    "cost": 11.575,
-   "last_price": 11.59,
-   "mv": 2318.0
+   "last_price": 11.55,
+   "mv": 2310.0
   }
  ],
  "trades_n": 10,
- "updated": "2026-12-03 14:37",
+ "updated": "2026-12-03 14:41",
  "_source": "guard_state.replay"
 }
