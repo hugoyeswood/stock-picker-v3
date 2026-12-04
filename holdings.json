@@ -1,12 +1,12 @@
 {
- "ts": 1796348229918,
+ "ts": 1796348471719,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3950.79,
- "mv": 5267.0,
+ "mv": 5263.0,
  "replay_cash": 3950.79,
- "total": 9217.79,
- "totalPnl": -782.21,
+ "total": 9213.79,
+ "totalPnl": -786.21,
  "holdings": [
   {
    "code": "sz002728",
@@ -29,11 +29,11 @@
    "name": "宝光股份",
    "qty": 200,
    "cost": 11.575,
-   "last_price": 11.49,
-   "mv": 2298.0
+   "last_price": 11.47,
+   "mv": 2294.0
   }
  ],
  "trades_n": 11,
- "updated": "2026-12-04 09:37",
+ "updated": "2026-12-04 09:41",
  "_source": "guard_state.replay"
 }
