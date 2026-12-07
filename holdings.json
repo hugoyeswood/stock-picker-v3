@@ -1,23 +1,23 @@
 {
- "ts": 1796469190576,
+ "ts": 1796606710769,
  "ver": 3,
  "principal": 10000.0,
  "cash": 6354.53,
- "mv": 2616.0,
+ "mv": 2559.0,
  "replay_cash": 6354.53,
- "total": 8970.53,
- "totalPnl": -1029.47,
+ "total": 8913.53,
+ "totalPnl": -1086.47,
  "holdings": [
   {
    "code": "sz000798",
    "name": "sz000798",
    "qty": 300,
    "cost": 9.097,
-   "last_price": 8.72,
-   "mv": 2616.0
+   "last_price": 8.53,
+   "mv": 2559.0
   }
  ],
  "trades_n": 18,
- "updated": "2026-12-05 19:13",
+ "updated": "2026-12-07 09:25",
  "_source": "guard_state.replay"
 }
