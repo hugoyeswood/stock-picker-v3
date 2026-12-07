@@ -1,14 +1,23 @@
 {
- "ts": 1796608674203,
+ "ts": 1796609418920,
  "ver": 3,
  "principal": 10000.0,
- "cash": 8907.22,
- "mv": 0.0,
- "replay_cash": 8907.22,
- "total": 8907.22,
- "totalPnl": -1092.78,
- "holdings": [],
- "trades_n": 19,
- "updated": "2026-12-07 09:57",
+ "cash": 6398.17,
+ "mv": 2476.0,
+ "replay_cash": 6398.17,
+ "total": 8874.17,
+ "totalPnl": -1125.83,
+ "holdings": [
+  {
+   "code": "sz000670",
+   "name": "盈方微",
+   "qty": 400,
+   "cost": 6.273,
+   "last_price": 6.19,
+   "mv": 2476.0
+  }
+ ],
+ "trades_n": 20,
+ "updated": "2026-12-07 10:10",
  "_source": "guard_state.replay"
 }
