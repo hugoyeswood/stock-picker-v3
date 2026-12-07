@@ -1221,13 +1221,22 @@ function showMonthReport(){
   m.innerHTML=html; m.style.display='block';
 }
 function closeMonthReport(){ var m=document.getElementById('monthReportModal'); if(m) m.style.display='none'; }
+function holdAdviceHtml(_a,_c,_q,_lp){
+  if(!_a){ if(_lp&&_c&&(_lp-_c)*_q<0){ return '<div class="h-advice" style="color:#546e7a;">📌 持有观望：未触发买卖信号，守住止损线¥'+(_c*0.95).toFixed(2)+'</div>'; } return ''; }
+  var isWarn=_a.advice==='WARN', isSell=_a.advice==='SELL';
+  var col=isWarn?'#e65100':(isSell?(_a.act==='清仓'?'#c62828':'#e65100'):(_a.act==='加仓'?'#2e7d32':'#558b2f'));
+  var bg=isWarn?'#fff3e0':(isSell?(_a.act==='清仓'?'#ffebee':'#fff3e0'):(_a.act==='加仓'?'#e8f5e9':'#f1f8e9'));
+  var tag=isWarn?'⚠️ 逼近止损·未破位':(isSell?(_a.act==='清仓'?'🚨 建议清仓':'⚠️ 建议减半'):(_a.act==='加仓'?'➕ 建议加仓':'🔍 试探性加仓'));
+  return '<div class="h-advice" style="color:'+col+';background:'+bg+';padding:6px 8px;border-radius:6px;font-weight:700;">'+tag+' <span style="font-weight:400;">['+_a.rule+'] '+_a.why+'</span> <button data-holdop="open" data-code="'+_a.code+'" style="margin-left:6px;padding:4px 10px;border:none;border-radius:12px;background:'+col+';color:#fff;font-size:12px;">去操作</button></div>';
+}
 function refreshHoldings(){
   /* n27：后台不再早退——数据变了不重绘，回到前台会看到旧持仓 */
   var hs=getHoldings(), el=document.getElementById('holdingsList');
   if(!el) return;
   if(!hs.length){ _priceMap=null; el.innerHTML='<div class="h-empty">暂无持仓：搜索买入后自动实时跟进</div>'; return; }
   var s=loadHS();
-  var html='';
+  /* 2026-12-07 f：按代码增量渲染，同一只票的节点一直留着 —— K线画布不再被销毁重画（原来每2秒整块 innerHTML，图会闪会跳） */
+  var want={}, order=[];
   hs.forEach(function(h){
     var cost=h.cost/h.qty;
     var lp=_lastPrice[h.code], lc=_lastChg[h.code];
@@ -1242,7 +1251,12 @@ function refreshHoldings(){
       tdyTxt=(tv>=0?'+':'')+tv.toFixed(2)+'元（'+(tpc>=0?'+':'')+tpc.toFixed(2)+'%）';
       tdyCol=tv>=0?'color:#d32f2f;font-weight:800;':'color:#2e7d32;font-weight:800;';
     }
-    html+='<div class="h-item">'+
+    var _a=holdAdviceFor(h);
+    var sig=[h.name||'',h.qty,h.cost.toFixed(2),tp.toFixed(2),sl.toFixed(2)].join(',');
+    want[h.code]=1; order.push(h.code);
+    var old=el.querySelector('.h-item[data-hcode="'+h.code+'"]');
+    if(old && old.getAttribute('data-hsig')===sig) return;   /* 结构没变：数字交给 updateHoldLive */
+    var html='<div class="h-item" data-hcode="'+h.code+'" data-hsig="'+escAttr(sig)+'">'+
       '<div class="h-top"><b>'+dispName(h.name,h.code)+'</b><span class="st-code">'+h.code+'</span><span class="h-qty">持仓 '+h.qty+'股</span><button class="h-ops" data-holdop="open" data-code="'+h.code+'">⚙️ 操作</button></div>'+
       '<div class="h-row">成本 <b>¥'+cost.toFixed(2)+'</b> · 现价 <b class="price" data-code="'+h.code+'">'+(lp?'¥'+lp.toFixed(2):'--')+'</b> <span class="chg" data-code="'+h.code+'" style="'+lcCol+'">'+lcTxt+'</span></div>'+
       '<div class="h-row">📅 今日盈亏：<b id="tdy_'+h.code+'" style="'+tdyCol+'">'+tdyTxt+'</b>'+(pc0?' <span style="color:#999;font-size:12px;">（昨收 ¥'+pc0.toFixed(2)+'）</span>':'')+'</div>'+
@@ -1250,16 +1264,50 @@ function refreshHoldings(){
       '<div class="h-row">🛡 止损线：<b style="color:#c62828;" data-edit="'+h.code+':sl" title="点击修改">¥'+sl.toFixed(2)+'（'+slPct+'%）</b></div>'+
       '<div class="h-pnl" id="pnl_'+h.code+'">--</div>'+
       '<div class="h-vol" data-volcode="'+h.code+'"></div>'+
-      (function(_a,_c,_q,_lp){
-        if(!_a){ if(_lp&&_c&&(_lp-_c)*_q<0){ return '<div class="h-advice" style="color:#546e7a;">📌 持有观望：未触发买卖信号，守住止损线¥'+(_c*0.95).toFixed(2)+'</div>'; } return ''; }
-        var isWarn=_a.advice==='WARN', isSell=_a.advice==='SELL';
-        var col=isWarn?'#e65100':(isSell?(_a.act==='清仓'?'#c62828':'#e65100'):(_a.act==='加仓'?'#2e7d32':'#558b2f'));
-        var bg=isWarn?'#fff3e0':(isSell?(_a.act==='清仓'?'#ffebee':'#fff3e0'):(_a.act==='加仓'?'#e8f5e9':'#f1f8e9'));
-        var tag=isWarn?'⚠️ 逼近止损·未破位':(isSell?(_a.act==='清仓'?'🚨 建议清仓':'⚠️ 建议减半'):(_a.act==='加仓'?'➕ 建议加仓':'🔍 试探性加仓'));
-        return '<div class="h-advice" style="color:'+col+';background:'+bg+';padding:6px 8px;border-radius:6px;font-weight:700;">'+tag+' <span style="font-weight:400;">['+_a.rule+'] '+_a.why+'</span> <button data-holdop="open" data-code="'+_a.code+'" style="margin-left:6px;padding:4px 10px;border:none;border-radius:12px;background:'+col+';color:#fff;font-size:12px;">去操作</button></div>';
-      })(holdAdviceFor(h), cost, h.qty, lp)+'</div>';
+      '<div class="h-adv" id="adv_'+h.code+'">'+holdAdviceHtml(_a, cost, h.qty, lp)+'</div></div>';
+    var tmp=document.createElement('div'); tmp.innerHTML=html;
+    var node=tmp.firstElementChild; if(!node) return;
+    old=el.querySelector('.h-item[data-hcode="'+h.code+'"]');
+    if(old) el.replaceChild(node, old); else el.appendChild(node);
   });
-  el.innerHTML=html;
+  /* 顺序对齐（appendChild/insertBefore 只搬节点不销毁，画布内容跟着走）+ 清掉已清仓的卡 */
+  order.forEach(function(code,i){
+    var node=el.querySelector('.h-item[data-hcode="'+code+'"]'); if(!node) return;
+    var ref=el.children[i]||null;
+    if(ref!==node) el.insertBefore(node, ref);
+  });
+  Array.prototype.slice.call(el.children).forEach(function(k){
+    var cc=k&&k.className?String(k.className):'';
+    if(cc.indexOf('h-item')>-1 && !want[k.getAttribute('data-hcode')]) el.removeChild(k);
+  });
+  updateHoldLive();
+  _priceMap=null;
+}
+function escAttr(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+/* 2026-12-07 f：就地更新持仓数字（价格/涨跌/今日盈亏），不动 DOM 结构与K线画布 */
+function updateHoldLive(){
+  var hs=getHoldings();
+  hs.forEach(function(h){
+    var lp=_lastPrice[h.code], lc=_lastChg[h.code], pc0=_lastPrev[h.code];
+    var pe=document.querySelector('#holdingsList .price[data-code="'+h.code+'"]');
+    if(pe && lp) pe.textContent='¥'+lp.toFixed(2);
+    var ce=document.querySelector('#holdingsList .chg[data-code="'+h.code+'"]');
+    if(ce && lp && lc!==undefined && !isNaN(lc)){ ce.textContent=(lc>=0?'+':'')+lc.toFixed(2)+'%'; ce.style.color=lc>=0?'#d32f2f':'#2e7d32'; }
+    var te=document.getElementById('tdy_'+h.code);
+    if(te && lp && pc0>0){
+      var tv=(lp-pc0)*h.qty, tpc=(lp-pc0)/pc0*100;
+      te.textContent=(tv>=0?'+':'')+tv.toFixed(2)+'元（'+(tpc>=0?'+':'')+tpc.toFixed(2)+'%）';
+      te.style.color=tv>=0?'#d32f2f':'#2e7d32';
+    }
+    /* 建议块单独就地换内容：只是一小块 div，不碰K线画布 */
+    try{
+      var ae=document.getElementById('adv_'+h.code);
+      if(ae){
+        var _ah=holdAdviceHtml(holdAdviceFor(h), h.cost/h.qty, h.qty, lp);
+        if(ae.innerHTML!==_ah) ae.innerHTML=_ah;
+      }
+    }catch(e){}
+  });
   _priceMap=null;
 }
 function updatePnL(){
@@ -1351,11 +1399,11 @@ function refreshWatch(){
   var el=document.getElementById('watchList'); if(!el) return;
   var list=collectWatchCodes();
   if(!list.length){ el.innerHTML='<div class="h-empty">暂无关注标的</div>'; return; }
-  var html=''; var any=false;
+  var html=''; var any=false; var codes=[];
   list.forEach(function(x){
     var price=_lastPrice[x.code]; if(!price||isNaN(price)) return;
     var chg=_lastChg[x.code]||0; if(isNaN(chg)||Math.abs(chg)<4) return;
-    any=true;
+    any=true; codes.push(x.code);
     var up=chg>=0;
     var vol=_lastVol[x.code]||0;
     var tip=up?'放量上攻，短线可关注':(vol>=1.5?'放量回调，暂观望':'回调波动，暂观望');
@@ -1365,6 +1413,18 @@ function refreshWatch(){
       '<span class="w-chg" style="color:'+col+';">'+(up?'📈 大涨':'📉 大跌')+' '+price.toFixed(2)+'（'+(up?'+':'')+chg.toFixed(2)+'%）</span>'+
       '<span class="w-tip">'+tip+'</span></div>';
   });
+  /* 2026-12-07 f：名单没变就不重建，只改涨跌文字 —— 特别关注的K线同样不再跳 */
+  var _wsig=codes.join(',');
+  if(_wsig===window.__watchSig && el.querySelectorAll('.w-item').length===codes.length){
+    codes.forEach(function(c){
+      var n=el.querySelector('.w-item[data-watch="'+c+'"] .w-chg'); if(!n) return;
+      var p=_lastPrice[c]||0, g=_lastChg[c]||0, u=g>=0;
+      n.textContent=(u?'📈 大涨':'📉 大跌')+' '+p.toFixed(2)+'（'+(u?'+':'')+g.toFixed(2)+'%）';
+      n.style.color=u?'#c62828':'#2e7d32';
+    });
+    return;
+  }
+  window.__watchSig=_wsig;
   el.innerHTML=any?html:'<div class="h-empty">暂无波动异动：关注标的涨跌幅≥4%时自动推荐</div>';
 }
 // ===== 交易时段检测：闭市时整页灰色（持仓卡保持彩色） =====
@@ -2062,7 +2122,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261207e';
+  var BUILD='20261207f';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2086,7 +2146,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261207e'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261207f'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -2123,7 +2183,7 @@ function sellAll(code,name,price){
   setInterval(checkVer, 60000);
 })();
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-07 10:43"></script>
+<script src="./update-check.js" data-page-upd="2026-12-07 10:57"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
@@ -5054,7 +5114,8 @@ setInterval(_stCheck, 1000);
     var bars = (mem[code] && mem[code].bars) || [];
     var W = Math.max(150, Math.floor((wrap.clientWidth || 200) - 12));
     var dpr = window.devicePixelRatio || 1;
-    cv.width = Math.floor(W*dpr); cv.height = Math.floor(H*dpr);
+    var _cw = Math.floor(W*dpr), _ch = Math.floor(H*dpr);
+    if(cv.width !== _cw || cv.height !== _ch){ cv.width = _cw; cv.height = _ch; }
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     var ctx = cv.getContext('2d'); if(!ctx) return;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
@@ -5066,10 +5127,32 @@ setInterval(_stCheck, 1000);
     }
     wrap.__retry = 0;
     bars = bars.slice(-N);
+    /* 2026-12-07 f：末根吃实时价，图上跟着走（只改这一根，不整图重排） */
+    var live = 0;
+    try{ live = _lastPrice[code] || 0; }catch(e){ live = 0; }
+    if(live > 0){
+      var _tk = TODAY_KEY(), _li = bars.length - 1;
+      if(_li >= 0 && String(bars[_li][0]).replace(/-/g,'') === _tk){
+        bars[_li][2] = live;
+        bars[_li][3] = Math.max(+bars[_li][3], live);
+        bars[_li][4] = Math.min(+bars[_li][4], live);
+      } else {
+        var _o=0,_hh=0,_ll=0;
+        try{ _o=_lastO[code]||0; _hh=_lastHigh[code]||0; _ll=_lastLow[code]||0; }catch(e){}
+        bars.push([_tk.slice(0,4)+'-'+_tk.slice(4,6)+'-'+_tk.slice(6,8), (_o||live), live, (_hh||live), (_ll||live), 0]);
+      }
+    }
     var lo = Infinity, hi = -Infinity, entry = parseFloat(card.getAttribute('data-entry')) || 0;
     for(var i=0;i<bars.length;i++){ if(+bars[i][3] < lo) lo = +bars[i][3]; if(+bars[i][4] > hi) hi = +bars[i][4]; }
     if(entry > 0){ if(entry < lo) lo = entry; if(entry > hi) hi = entry; }
-    var span = (hi - lo) || 0.01, pad = span * 0.03; lo -= pad; hi += pad; span = hi - lo;
+    /* 稳定刻度：同一张卡 5 分钟内不因几分钱来回重排，价格没出界就沿用上一把尺 */
+    var _now = Date.now(), _sc = wrap.__sc;
+    if(!_sc || _now - _sc.t > 300000 || (live > 0 && (live < _sc.lo || live > _sc.hi))){
+      var _sp = (hi - lo) || 0.01, _pd = _sp * 0.04;
+      _sc = wrap.__sc = { lo: lo - _pd, hi: hi + _pd, t: _now };
+    }
+    lo = _sc.lo; hi = _sc.hi;
+    var span = (hi - lo) || 0.01;
     var top = 6, bottom = 6, plotH = H - top - bottom, plotW = W - 4;
     function y(v){ return top + plotH - (v - lo) / span * plotH; }
     var gap = plotW / bars.length, bw = Math.max(1.1, gap * 0.62);
@@ -5098,9 +5181,28 @@ setInterval(_stCheck, 1000);
     if(lab){
       var chgv = (+last[2]) - (+last[1]);
       lab.style.color = chgv >= 0 ? '#d32f2f' : '#2e7d32';
-      lab.textContent = '收 ' + (+last[2]).toFixed(2) + ' (' + (chgv>=0?'+':'') + (chgv/((+last[1])||1)*100).toFixed(2) + '%)';
+      lab.textContent = (live>0?'现 ':'收 ') + (+last[2]).toFixed(2) + ' (' + (chgv>=0?'+':'') + (chgv/((+last[1])||1)*100).toFixed(2) + '%)';
     }
   }
+
+  function TODAY_KEY(){ var d=new Date(); function p(n){ return ('0'+n).slice(-2); } return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()); }
+
+  /* 2026-12-07 f：3 秒原地重绘末根K（同一画布、同尺寸），价格不动就不画 */
+  function tickLive(){
+    if(document.hidden) return;
+    var c = document.getElementById('tabHold');
+    if(!c || String(c.className).indexOf('active') < 0) return;
+    var items = document.querySelectorAll('#holdingsList .h-item');
+    for(var i=0;i<items.length;i++){
+      var code = items[i].getAttribute('data-klcode'); if(!code) continue;
+      var wrap = items[i].querySelector('.mk-wrap'); if(!wrap || !wrap.querySelector('canvas')) continue;
+      var lp = 0; try{ lp = _lastPrice[code] || 0; }catch(e){ lp = 0; }
+      if(lp === wrap.__lp) continue;
+      wrap.__lp = lp;
+      try{ draw(items[i]); }catch(e){}
+    }
+  }
+  setInterval(tickLive, 3000);
 
   function findCode(card){
     var el = card.querySelector('.price[data-code], .st-price[data-code]');
