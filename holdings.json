@@ -1,31 +1,31 @@
 {
- "ts": 1796611452122,
+ "ts": 1796611694521,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3503.05,
- "mv": 5225.0,
+ "mv": 5249.0,
  "replay_cash": 3503.05,
- "total": 8728.05,
- "totalPnl": -1271.95,
+ "total": 8752.05,
+ "totalPnl": -1247.95,
  "holdings": [
   {
    "code": "sz000938",
    "name": "紫光股份",
    "qty": 100,
    "cost": 26.631,
-   "last_price": 25.95,
-   "mv": 2595.0
+   "last_price": 26.06,
+   "mv": 2606.0
   },
   {
    "code": "sz000603",
    "name": "盛达资源",
    "qty": 100,
    "cost": 26.641,
-   "last_price": 26.3,
-   "mv": 2630.0
+   "last_price": 26.43,
+   "mv": 2643.0
   }
  ],
  "trades_n": 6,
- "updated": "2026-12-07 10:44",
+ "updated": "2026-12-07 10:48",
  "_source": "guard_state.replay"
 }
