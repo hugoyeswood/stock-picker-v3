@@ -1,31 +1,31 @@
 {
- "ts": 1796621699992,
+ "ts": 1796621974294,
  "ver": 3,
  "principal": 10000.0,
- "cash": 3511.69,
- "mv": 5051.0,
- "replay_cash": 3511.69,
- "total": 8562.69,
- "totalPnl": -1437.31,
+ "cash": 4325.27,
+ "mv": 4232.0,
+ "replay_cash": 4325.27,
+ "total": 8557.27,
+ "totalPnl": -1442.73,
  "holdings": [
   {
    "code": "sz000603",
    "name": "盛达资源",
    "qty": 100,
    "cost": 26.641,
-   "last_price": 25.94,
-   "mv": 2594.0
+   "last_price": 25.88,
+   "mv": 2588.0
   },
   {
    "code": "sz002324",
    "name": "普利特",
-   "qty": 300,
+   "qty": 200,
    "cost": 8.517,
-   "last_price": 8.19,
-   "mv": 2457.0
+   "last_price": 8.22,
+   "mv": 1644.0
   }
  ],
- "trades_n": 8,
- "updated": "2026-12-07 13:34",
+ "trades_n": 9,
+ "updated": "2026-12-07 13:39",
  "_source": "guard_state.replay"
 }
