@@ -96,5 +96,5 @@
  "empty_reason": "",
  "alert_mode": "DEFENSE_THRESHOLD9",
  "halt": true,
- "halt_reason": "净值 8970.54 已跌破二次熔断线 9018.90，停止开新仓，等待手动恢复"
+ "halt_reason": "净值 8970.54 已跌破二次熔断线 9018.90（解除时净值 9202.96，再回撤 2.0%），停止开新仓，等待手动恢复"
 }
