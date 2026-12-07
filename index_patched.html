@@ -303,6 +303,13 @@ function _uiRemove(){ var m=document.getElementById('uiMask'); if(m&&m.parentNod
 var _uiCb=null;
 function uiPromptOk(){ var inp=document.getElementById('uiInp'); var v=inp?inp.value:''; _uiRemove(); if(_uiCb){ var c=_uiCb; _uiCb=null; c(v); } }
 function uiAlert(msg){ var old=document.getElementById('uiMask'); if(old&&old.parentNode) old.parentNode.removeChild(old);var mask=document.createElement('div'); mask.id='uiMask'; mask.className='ui-mask';mask.innerHTML='<div class="ui-box"><div class="ui-title">提示</div><div class="ui-msg">'+String(msg).replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="ui-btns"><button class="ui-btn ui-btn-ok" onclick="_uiRemove()">确定</button></div></div>';document.body.appendChild(mask); }
+var _uiConfirmCb=null;
+function uiConfirmOk(){ _uiRemove2(); var c=_uiConfirmCb; _uiConfirmCb=null; if(c) c(true); }
+function _uiRemove2(){ var m=document.getElementById('uiMask2'); if(m&&m.parentNode) m.parentNode.removeChild(m); }
+function uiConfirm(title,cb){ var old=document.getElementById('uiMask2'); if(old&&old.parentNode) old.parentNode.removeChild(old);
+  _uiConfirmCb=cb; var mask=document.createElement('div'); mask.id='uiMask2'; mask.className='ui-mask';
+  mask.innerHTML='<div class="ui-box"><div class="ui-title">确认</div><div class="ui-msg">'+String(title||'').replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div><div class="ui-btns"><button class="ui-btn ui-btn-cancel" onclick="_uiRemove2()">取消</button><button class="ui-btn ui-btn-ok" onclick="uiConfirmOk()">确定</button></div></div>';
+  document.body.appendChild(mask); }
 function uiPrompt(title,def,cb){ var old=document.getElementById('uiMask'); if(old&&old.parentNode) old.parentNode.removeChild(old);var mask=document.createElement('div'); mask.id='uiMask'; mask.className='ui-mask'; _uiCb=cb;mask.innerHTML='<div class="ui-box"><div class="ui-title">'+String(title||'').replace(/</g,'&lt;')+'</div><input class="ui-input" id="uiInp" type="text" value=""><div class="ui-btns"><button class="ui-btn ui-btn-cancel" onclick="_uiRemove()">取消</button><button class="ui-btn ui-btn-ok" onclick="uiPromptOk()">确定</button></div></div>';document.body.appendChild(mask);var inp=document.getElementById('uiInp'); inp.value=(def===undefined?'':def); inp.focus();inp.onkeydown=function(e){ if(e.key==='Enter'){ uiPromptOk(); } }; }
 function getBudget(){ try{ return parseFloat(localStorage.getItem('myBudget'))||1000; }catch(e){ return 1000; } }
 function setBudget(v){ localStorage.setItem('myBudget', v); refreshFundPanel(); }
@@ -702,18 +709,68 @@ function showStockDetail(code,name){
 function closeStockDetail(){ var m=document.getElementById('stockDetailModal'); if(m) m.style.display='none'; }
 
 // ===== 一键模拟买入 =====
+/* ===== 手动买卖 → 云端指令通道（2026-12-07）
+   背景：原来按钮只写浏览器 localStorage，而持仓/资金以云端 holdings.json + ledger.json 为准，
+        2 秒后就被云端真值覆盖，等于「点了没成交」。
+   现在：POST 到 ntfy 指令通道 → VM 上的 order_exec.py 按实时价成交 → 写云端账本 + 刷新 holdings.json → 回 ack。 */
+var ORDER_TOPIC='https://ntfy.sh/spv3ord-u81058-x7k2m9q-5c8e1f3a';
+function _orderId(){ return 'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
+function _cashNow(){ try{ var f=calcFund(); return f.cash||0; }catch(e){ return getBudget()||0; } }
+function postOrder(act,code,name,qty,px){
+  var id=_orderId();
+  var body=JSON.stringify({id:id,act:act,code:code,name:name,qty:qty,px:px,at:Date.now()});
+  var tip=act==='buy'?('已提交买入 '+name+' '+qty+'股'):('已提交卖出 '+name+' '+qty+'股');
+  var el=document.getElementById('orderToast');
+  if(!el){ el=document.createElement('div'); el.id='orderToast'; el.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10001;background:#1a237e;color:#fff;font-size:13px;padding:10px 14px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:90%;line-height:1.5;'; document.body.appendChild(el); }
+  el.style.display='block';
+  el.innerHTML='⏳ '+tip+'，云端受理中（约30~60秒成交）<div style="font-size:11px;opacity:.85;margin-top:2px;">成交后这里会变绿并更新持仓/资金</div>';
+  fetch(ORDER_TOPIC,{method:'POST',headers:{'Content-Type':'text/plain'},body:body})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); _waitAck(id,name,act,qty,el); })
+    .catch(function(e){
+      el.style.background='#c62828';
+      el.innerHTML='❌ 提交失败（'+e.message+'）。请检查网络后重试';
+      setTimeout(function(){ el.style.display='none'; },5000);
+    });
+  return id;
+}
+function _waitAck(id,name,act,qty,el){
+  var t0=Date.now(), hit=false;
+  var timer=setInterval(function(){
+    if(hit) return;
+    if(Date.now()-t0>100000){
+      clearInterval(timer); el.style.background='#ef6c00';
+      el.innerHTML='⏱ 云端还没回执（可能收盘或队列拥堵），下拉刷新再看账本';
+      setTimeout(function(){ el.style.display='none'; },6000); return;
+    }
+    fetch(ORDER_TOPIC+'/json?poll=1&since=3m&nc='+Date.now(),{cache:'no-store'})
+      .then(function(r){ return r.text(); })
+      .then(function(txt){
+        String(txt||'').split('\n').forEach(function(line){
+          if(hit||!line.trim()) return;
+          try{
+            var o=JSON.parse(line); if(o.event!=='message'||!o.message) return;
+            var p=JSON.parse(o.message);
+            if(!p||p.ack!==id) return;
+            hit=true; clearInterval(timer);
+            el.style.background=p.ok?'#2e7d32':'#c62828';
+            el.innerHTML=(p.ok?'✅ ':'❌ ')+p.msg+(p.ok?('<div style="font-size:11px;opacity:.9;margin-top:2px;">可用资金 ¥'+(p.cash||0).toFixed(2)+' · 正在刷新持仓…</div>'):'');
+            setTimeout(function(){ el.style.display='none'; },6000);
+            if(p.ok){ try{ pullHoldTruth(function(){ refreshHoldings(); refreshFundPanel(); }); }catch(e){} }
+          }catch(e){}
+        });
+      }).catch(function(){});
+  },3000);
+}
 function buyWithBudget(code,name,price){
-  var budget=getBudget();
-  var maxQty=Math.floor(Math.min(budget,3300)/price/100)*100;
-  if(maxQty<100){ uiAlert('可用资金不足！\n可用资金：¥'+budget.toFixed(2)+'\n当前价：¥'+price.toFixed(2)+'\n买1手(100股)需要：¥'+(price*100).toFixed(2)); return; }
-  var amount=price*maxQty, fee=calcFee(amount,'buy'), total=amount+fee;
-  if(total>budget){ var q2=maxQty-100; if(q2<100){ uiAlert('交易费用后资金不足，请调整'); return; } maxQty=q2; amount=price*maxQty; fee=calcFee(amount,'buy'); total=amount+fee; }
-  var trades=getTrades();
-  trades.push({type:'buy',code:code,name:name,price:price,qty:maxQty,amount:amount,fee:fee,time:new Date().toLocaleString('zh-CN'),auto:true});
-  saveTrades(trades);
-  setBudget(budget-total);
-  uiAlert('⚡ 模拟买入成功！\n'+name+' '+maxQty+'股 @ ¥'+price.toFixed(2)+'\n成交金额：¥'+amount.toFixed(2)+'\n交易费用：¥'+fee.toFixed(2)+'\n实际支出：¥'+total.toFixed(2)+'\n剩余资金：¥'+(budget-total).toFixed(2));
-  closeStockDetail();
+  price=parseFloat(price)||0;
+  if(!price){ uiAlert('暂无现价，请稍后重试'); return; }
+  var cash=_cashNow();
+  var qty=Math.floor(Math.min(cash,3300)/price/100)*100;
+  if(qty<100){ uiAlert('可用资金不足！\n可用资金：¥'+cash.toFixed(2)+'\n当前价：¥'+price.toFixed(2)+'\n买1手(100股)需要：¥'+(price*100).toFixed(2)); return; }
+  uiConfirm('确认买入 '+name+' ？\n\n现价 ¥'+price.toFixed(2)+' · 买 '+qty+'股（约¥'+(price*qty).toFixed(0)+'）\n单只上限 ¥3300 · 云端实时价成交', function(ok){
+    if(!ok) return;
+    postOrder('buy',code,name,qty,price);
+  });
 }
 
 // ===== 手动记录交易 =====
@@ -2051,7 +2108,7 @@ function openHoldOps(code){
     '<button data-holdop="buyMore" data-code="'+code+'" data-name="'+one.name+'" data-price="'+price+'" style="flex:1;padding:12px;background:#c62828;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;">➕ 加仓</button>'+
     '<button data-holdop="sellPart" data-code="'+code+'" data-name="'+one.name+'" data-price="'+price+'" style="flex:1;padding:12px;background:#ff7043;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;">➖ 减仓</button></div>'+
     '<div style="margin-top:8px;"><button data-holdop="sellAll" data-code="'+code+'" data-name="'+one.name+'" data-price="'+price+'" style="width:100%;padding:12px;background:#2e7d32;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;">🗑 清仓（全部卖出）</button></div>'+
-    '<div style="margin-top:12px;font-size:11px;color:#999;text-align:center;">⚠️ 模拟交易仅记录本地，不构成投资建议</div>'+
+    '<div style="margin-top:12px;font-size:11px;color:#999;text-align:center;">⚠️ 模拟交易·云端执行（约30~60秒成交），不构成投资建议</div>'+
     '</div></div>';
   var m=document.getElementById('holdOpsModal');
   if(!m){ m=document.createElement('div'); m.id='holdOpsModal'; document.body.appendChild(m); }
@@ -2060,20 +2117,14 @@ function openHoldOps(code){
 function closeHoldOps(){ var m=document.getElementById('holdOpsModal'); if(m) m.style.display='none'; }
 function buyMore(code,name,price){
   if(!price){ uiAlert('暂无现价，请稍后重试'); return; }
-  var budget=getBudget();
-  var maxQty=Math.floor(Math.min(budget,3300)/price/100)*100;
-  if(maxQty<100){ uiAlert('可用资金不足！可用 ¥'+budget.toFixed(2)+'，现价¥'+price.toFixed(2)+'，1手需¥'+(price*100).toFixed(2)); return; }
+  var cash=_cashNow();
+  var maxQty=Math.floor(Math.min(cash,3300)/price/100)*100;
+  if(maxQty<100){ uiAlert('可用资金不足！可用 ¥'+cash.toFixed(2)+'，现价¥'+price.toFixed(2)+'，1手需¥'+(price*100).toFixed(2)); return; }
   uiPrompt('加仓数量（股），可用资金最多可买 '+maxQty+'股：', maxQty, function(qi){
     if(!qi||isNaN(qi)||parseInt(qi)<=0) return;
     var q=Math.floor(parseInt(qi)/100)*100; if(q<100){ uiAlert('A股最少1手=100股'); return; }
-    var amount=price*q, fee=calcFee(amount,'buy'), total=amount+fee;
-    if(total>budget){ uiAlert('资金不足：需¥'+total.toFixed(2)+'，可用¥'+budget.toFixed(2)); return; }
-    var trades=getTrades();
-    trades.push({type:'buy',code:code,name:name,price:price,qty:q,amount:amount,fee:fee,time:new Date().toLocaleString('zh-CN'),auto:true});
-    saveTrades(trades);
-    setBudget(budget-total);
-    uiAlert('✅ 加仓成功：'+name+' '+q+'股 @ ¥'+price.toFixed(2)+'\n支出：¥'+total.toFixed(2)+'（含费用¥'+fee.toFixed(2)+'）\n剩余资金：¥'+(budget-total).toFixed(2));
-    closeHoldOps(); refreshHoldings();
+    if(q>maxQty){ uiAlert('超过额度：最多 '+maxQty+'股（可用¥'+cash.toFixed(2)+'，单只上限¥3300）'); return; }
+    closeHoldOps(); postOrder('buy',code,name,q,price);
   });
 }
 function sellPart(code,name,price){
@@ -2084,13 +2135,7 @@ function sellPart(code,name,price){
   uiPrompt('减仓数量（股），当前持仓 '+one.qty+'股：', one.qty, function(qi){
     if(!qi||isNaN(qi)||parseInt(qi)<=0) return;
     var q=parseInt(qi); if(q>one.qty){ uiAlert('超过持仓数量！当前持仓 '+one.qty+'股'); return; }
-    var amount=price*q, fee=calcFee(amount,'sell');
-    var trades=getTrades();
-    trades.push({type:'sell',code:code,name:name,price:price,qty:q,amount:amount,fee:fee,time:new Date().toLocaleString('zh-CN')});
-    saveTrades(trades);
-    setBudget(getBudget()+amount-fee);
-    uiAlert('✅ 减仓成功：'+name+' '+q+'股 @ ¥'+price.toFixed(2)+'\n回款：¥'+(amount-fee).toFixed(2)+'（扣费¥'+fee.toFixed(2)+'）');
-    closeHoldOps(); refreshHoldings();
+    closeHoldOps(); postOrder('sell',code,name,q,price);
   });
 }
 function sellAll(code,name,price){
@@ -2098,15 +2143,9 @@ function sellAll(code,name,price){
   hs.forEach(function(x){ if(x.code===code) one=x; });
   if(!one) return;
   if(!price){ uiAlert('暂无现价，请稍后重试'); return; }
-  uiPrompt('确认清仓全部卖出 '+name+' '+one.qty+'股？', '', function(v){
-    if(!v || v.trim()==='') return;
-    var q=one.qty, amount=price*q, fee=calcFee(amount,'sell');
-    var trades=getTrades();
-    trades.push({type:'sell',code:code,name:name,price:price,qty:q,amount:amount,fee:fee,time:new Date().toLocaleString('zh-CN')});
-    saveTrades(trades);
-    setBudget(getBudget()+amount-fee);
-    uiAlert('✅ 已清仓：'+name+' '+q+'股 @ ¥'+price.toFixed(2)+'\n回款：¥'+(amount-fee).toFixed(2)+'（扣费¥'+fee.toFixed(2)+'）');
-    closeHoldOps(); refreshHoldings();
+  uiConfirm('确认清仓全部卖出 '+name+' '+one.qty+'股？\n现价 ¥'+price.toFixed(2)+' · 云端实时价成交', function(ok){
+    if(!ok) return;
+    closeHoldOps(); postOrder('sell',code,name,one.qty,price);
   });
 }
 
@@ -2122,7 +2161,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261207i';
+  var BUILD='20261207j';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2146,7 +2185,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261207i'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261207j'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -2183,7 +2222,7 @@ function sellAll(code,name,price){
   setInterval(checkVer, 60000);
 })();
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-07 13:34"></script>
+<script src="./update-check.js" data-page-upd="2026-12-07 14:30"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
