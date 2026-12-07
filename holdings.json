@@ -1,23 +1,31 @@
 {
- "ts": 1796609653251,
+ "ts": 1796609716950,
  "ver": 3,
  "principal": 10000.0,
- "cash": 6398.17,
- "mv": 2476.0,
- "replay_cash": 6398.17,
- "total": 8874.17,
- "totalPnl": -1125.83,
+ "cash": 3735.12,
+ "mv": 5119.0,
+ "replay_cash": 3735.12,
+ "total": 8854.12,
+ "totalPnl": -1145.88,
  "holdings": [
   {
    "code": "sz000670",
    "name": "盈方微",
    "qty": 400,
    "cost": 6.273,
-   "last_price": 6.19,
-   "mv": 2476.0
+   "last_price": 6.17,
+   "mv": 2468.0
+  },
+  {
+   "code": "sz000938",
+   "name": "紫光股份",
+   "qty": 100,
+   "cost": 26.631,
+   "last_price": 26.51,
+   "mv": 2651.0
   }
  ],
- "trades_n": 20,
- "updated": "2026-12-07 10:14",
+ "trades_n": 21,
+ "updated": "2026-12-07 10:15",
  "_source": "guard_state.replay"
 }
