@@ -1820,8 +1820,18 @@ function waveTxt(w){
   return m[w]||'未标注';
 }
 function renderShortTerm(j){
-  var dateTxt=escHtml(j.date||''), tsTxt=escHtml(j.ts||'');
-  var html='<div class="card short-term"><div class="card-top"><div class="name">📈 今日短线推荐</div><div class="st-date">'+dateTxt+' 目录更新 '+(tsTxt?tsTxt:'最新')+' · 每3分钟刷新</div></div>';
+  var dateTxt=escHtml(j.date||'');
+  /* ts 可能是毫秒时间戳（1796...）或 HHMM，统一格式化成 HH:MM，避免把 13 位数字直接显示给用户 */
+  var tsTxt='';
+  (function(){
+    var raw=j.ts;
+    if(raw===null||raw===undefined||raw==='') return;
+    var n=parseFloat(raw);
+    if(!isNaN(n)&&n>1e11){ var d=new Date(n); tsTxt=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+    else if(!isNaN(n)&&n>100){ tsTxt=('0'+Math.floor(n/100)).slice(-2)+':'+('0'+Math.floor(n%100)).slice(-2); }
+    else { tsTxt=escHtml(String(raw)); }
+  })();
+  var html='<div class="card short-term"><div class="card-top"><div class="name">📈 今日短线推荐</div><div class="st-date">'+dateTxt+' · '+(tsTxt?tsTxt+' 更新':'最新')+' · 每3分钟刷新</div></div>';
   html+='<div class="st-summary"><b>市场综述：</b>'+escHtml(j.market_summary||'')+'</div>';
   var budget=getBudget();
   // 短期优选置顶：按“预判1-2天盈利空间”降序（涨值巅峰线相对现价空间），空间相同按当日涨幅
@@ -2204,7 +2214,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261207o';
+  var BUILD='20261207p';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2228,7 +2238,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261207o'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261207p'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -2265,7 +2275,7 @@ function sellAll(code,name,price){
   setInterval(checkVer, 60000);
 })();
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-07 15:03"></script>
+<script src="./update-check.js" data-page-upd="2026-12-07 15:07"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
