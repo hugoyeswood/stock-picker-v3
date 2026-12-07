@@ -4,8 +4,10 @@
  "total": 8506.3,
  "holdings": [],
  "trades_n": 9,
- "updated": "2026-12-07 14:51",
- "_source": "guard.calc_cash.replay",
+ "updated": "2026-12-07 15:00",
+ "_source": "sync_holdings_v3.replay（收盘）",
  "principal": 10000.0,
- "realized": -395.16
+ "realized": -395.16,
+ "totalPnl": -1493.7,
+ "last_price": null
 }
