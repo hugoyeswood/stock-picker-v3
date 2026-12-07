@@ -2204,7 +2204,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261207l';
+  var BUILD='20261207m';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2228,7 +2228,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261207l'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261207m'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -2265,7 +2265,7 @@ function sellAll(code,name,price){
   setInterval(checkVer, 60000);
 })();
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-07 14:44"></script>
+<script src="./update-check.js" data-page-upd="2026-12-07 14:59"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
@@ -3088,12 +3088,24 @@ setInterval(_stCheck, 1000);
       ind.textContent = t || '今日无连板高标，情绪偏冷';
     }
   }
-  function loadMood(){
-    fetch('market_mood.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
-      .then(paintMood).catch(function(){});
+  function loadMood(tries){
+    tries = tries||0;
+    fetch('market_mood.json?v='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    }).then(function(j){
+      if(!j || typeof j.score!=='number') throw new Error('bad payload');
+      paintMood(j);
+      try{ localStorage.setItem('moodCache',JSON.stringify(j)); }catch(e){}
+      window.__moodOk = true;
+    }).catch(function(){
+      if(tries<4){ setTimeout(function(){loadMood(tries+1);}, 700*(tries+1)); return; }
+      try{ var c=localStorage.getItem('moodCache'); if(c){ var o=JSON.parse(c); paintMood(o); var u=document.getElementById('moodUpd'); if(u&&o.updated) u.textContent=o.updated.slice(5)+' 缓存'; } }catch(e){}
+    });
   }
+  try{ var _mc=localStorage.getItem('moodCache'); if(_mc){ paintMood(JSON.parse(_mc)); } }catch(e){}
   loadMood();
-  setInterval(loadMood, 5*60*1000);
+  setInterval(function(){ loadMood(0); }, 3*60*1000);
 })();
 </script>
 <script>
