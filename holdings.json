@@ -1,23 +1,23 @@
 {
- "ts": 1796625161629,
+ "ts": 1796625218510,
  "ver": 3,
  "principal": 10000.0,
  "cash": 6886.96,
- "mv": 1628.0,
+ "mv": 1626.0,
  "replay_cash": 6886.96,
- "total": 8514.96,
- "totalPnl": -1485.04,
+ "total": 8512.96,
+ "totalPnl": -1487.04,
  "holdings": [
   {
    "code": "sz002324",
    "name": "普利特",
    "qty": 200,
    "cost": 8.517,
-   "last_price": 8.14,
-   "mv": 1628.0
+   "last_price": 8.13,
+   "mv": 1626.0
   }
  ],
- "trades_n": 10,
- "updated": "2026-12-07 14:32",
- "_source": "guard_state.replay"
+ "trades_n": 8,
+ "updated": "2026-12-07 14:33",
+ "_source": "order_exec.replay"
 }
