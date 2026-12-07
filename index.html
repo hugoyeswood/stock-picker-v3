@@ -2122,7 +2122,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261207f';
+  var BUILD='20261207g';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2146,7 +2146,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261207f'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261207g'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -2183,7 +2183,7 @@ function sellAll(code,name,price){
   setInterval(checkVer, 60000);
 })();
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-07 10:57"></script>
+<script src="./update-check.js" data-page-upd="2026-12-07 11:05"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
@@ -5179,9 +5179,12 @@ setInterval(_stCheck, 1000);
     }
     var last = bars[bars.length-1];
     if(lab){
-      var chgv = (+last[2]) - (+last[1]);
+      /* 2026-12-07 g：涨幅改按前一根收盘算（原来用当根开盘，数字和卡片上的日涨幅对不上） */
+      var _prevC = (bars.length > 1) ? (+bars[bars.length-2][2]) : (+last[1]);
+      if(!_prevC) _prevC = +last[1] || 1;
+      var chgv = (+last[2]) - _prevC;
       lab.style.color = chgv >= 0 ? '#d32f2f' : '#2e7d32';
-      lab.textContent = (live>0?'现 ':'收 ') + (+last[2]).toFixed(2) + ' (' + (chgv>=0?'+':'') + (chgv/((+last[1])||1)*100).toFixed(2) + '%)';
+      lab.textContent = (live>0?'现 ':'收 ') + (+last[2]).toFixed(2) + ' (' + (chgv>=0?'+':'') + (chgv/_prevC*100).toFixed(2) + '%)';
     }
   }
 
