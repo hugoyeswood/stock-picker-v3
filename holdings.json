@@ -1,5 +1,5 @@
 {
- "ts": 1796625068877,
+ "ts": 1796625161629,
  "ver": 3,
  "principal": 10000.0,
  "cash": 6886.96,
@@ -17,7 +17,7 @@
    "mv": 1628.0
   }
  ],
- "trades_n": 8,
- "updated": "2026-12-07 14:31",
- "_source": "order_exec.replay"
+ "trades_n": 10,
+ "updated": "2026-12-07 14:32",
+ "_source": "guard_state.replay"
 }
