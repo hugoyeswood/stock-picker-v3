@@ -285,10 +285,10 @@
     <button id="swAddBtn" style="flex:0 0 auto;min-height:44px;padding:0 16px;border:0;border-radius:9px;background:#1a237e;color:#fff;font-size:14px;font-weight:700;">＋ 加自选</button>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-    <button class="sw-q" data-swq="rec" style="min-height:40px;padding:0 12px;border:1px solid #c5cae9;border-radius:18px;background:#e8eaf6;color:#283593;font-size:12.5px;">⬇️ 今日推荐</button>
-    <button class="sw-q" data-swq="hold" style="min-height:40px;padding:0 12px;border:1px solid #c5e1a5;border-radius:18px;background:#f1f8e9;color:#33691e;font-size:12.5px;">⬇️ 持仓</button>
-    <button class="sw-q" data-swq="cand" style="min-height:40px;padding:0 12px;border:1px solid #ffe0b2;border-radius:18px;background:#fff8e1;color:#e65100;font-size:12.5px;">⬇️ 候选池</button>
-    <button class="sw-q" data-swq="clear" style="min-height:40px;padding:0 12px;border:1px solid #e0e0e0;border-radius:18px;background:#fafafa;color:#616161;font-size:12.5px;">🧹 清空</button>
+    <button class="sw-q" data-swq="rec" style="min-height:38px;padding:0 10px;border:1px solid #c5cae9;border-radius:18px;background:#e8eaf6;color:#283593;font-size:12px;">⬇️ 今日推荐</button>
+    <button class="sw-q" data-swq="hold" style="min-height:38px;padding:0 10px;border:1px solid #c5e1a5;border-radius:18px;background:#f1f8e9;color:#33691e;font-size:12px;">⬇️ 持仓</button>
+    <button class="sw-q" data-swq="cand" style="min-height:38px;padding:0 10px;border:1px solid #ffe0b2;border-radius:18px;background:#fff8e1;color:#e65100;font-size:12px;">⬇️ 候选池</button>
+    <button class="sw-q" data-swq="clear" style="min-height:38px;padding:0 10px;border:1px solid #e0e0e0;border-radius:18px;background:#fafafa;color:#616161;font-size:12px;">🧹 清空</button>
   </div>
   <div id="swList"><div class="h-empty">还没有自选股：上面输入代码，或点「今日推荐 / 持仓」一键导入</div></div>
   <div class="h-hint">自选股只存本机浏览器，不进推荐名单、不占仓位额度；点「买 / 卖」仍走云端实时价与全部风控闸门。</div>
@@ -2235,7 +2235,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261208f';
+  var BUILD='20261208g';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2448,9 +2448,14 @@ function swTickSub(){
   }
 }
 setInterval(function(){ if(document.hidden) return; try{ swTickSub(); }catch(e){} }, 3000);
+document.addEventListener('click', function(e){
+  var b=(e.target && e.target.closest) ? e.target.closest('.tab-btn[data-tab]') : null;
+  if(!b) return;
+  setTimeout(function(){ try{ b.scrollIntoView({inline:'center',block:'nearest'}); }catch(err){} }, 30);
+}, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-08 14:35"></script>
+<script src="./update-check.js" data-page-upd="2026-12-08 14:38"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
