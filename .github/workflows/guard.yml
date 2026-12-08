@@ -25,13 +25,9 @@ jobs:
       - name: 新鲜度探测（VM 活着就跳过，避免双份卖单）
         id: probe
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, urllib.request, datetime
-          try:
-              from zoneinfo import ZoneInfo
-              now = datetime.datetime.now(ZoneInfo('Asia/Shanghai'))
-          except Exception:
-              now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime
+          now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)   # 北京时间（naive）
           hm = now.hour * 100 + now.minute
           stale = '1'
           try:
@@ -39,14 +35,16 @@ jobs:
               d = json.load(urllib.request.urlopen(url, timeout=20))
               at = datetime.datetime.strptime(str(d.get('at')), '%Y-%m-%d %H:%M:%S')
               gap = (now - at).total_seconds() / 60
-              print('# 现有判定 at=%s 距现在 %.0f 分钟' % (at, gap))
+              print('现有判定 at=%s 距现在 %.0f 分钟' % (at, gap))
               stale = '0' if gap < 12 else '1'
           except Exception as e:
-              print('# 探测失败按陈旧处理：%s' % e)
+              print('探测失败，按陈旧处理：%s' % e)
           if not (925 <= hm <= 1450):
-              print('# 非交易时段 %d，不接管' % hm)
+              print('非交易时段 %d，不接管' % hm)
               stale = '0'
           print('stale=%s' % stale)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('stale=%s\n' % stale)
           PY
 
       - name: 接管跑一轮（与 VM 同一份代码、同一套口径）
