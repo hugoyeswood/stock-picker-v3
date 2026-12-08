@@ -1,28 +1,28 @@
 {
- "ts": 1796697974892,
+ "ts": 1796698175441,
  "ver": 3,
  "principal": 10000.0,
  "cash": 707.55,
- "mv": 7786.0,
+ "mv": 7802.0,
  "replay_cash": 707.55,
- "total": 8493.55,
- "totalPnl": -1506.45,
+ "total": 8509.55,
+ "totalPnl": -1490.45,
  "holdings": [
   {
    "code": "sh605208",
    "name": "永茂泰",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.0,
-   "mv": 2000.0
+   "last_price": 9.99,
+   "mv": 1998.0
   },
   {
    "code": "sz000798",
    "name": "中水渔业",
    "qty": 300,
    "cost": 9.057,
-   "last_price": 9.02,
-   "mv": 2706.0
+   "last_price": 9.08,
+   "mv": 2724.0
   },
   {
    "code": "sz002908",
@@ -34,6 +34,6 @@
   }
  ],
  "trades_n": 15,
- "updated": "2026-12-08 10:46",
+ "updated": "2026-12-08 10:49",
  "_source": "guard_state.replay"
 }
