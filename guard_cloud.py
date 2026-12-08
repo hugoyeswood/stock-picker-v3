@@ -41,6 +41,7 @@ DEC_PATH = os.path.join(BASE, 'guard_decisions.json')
 DEC_PUSH_PATH = 'guard_decisions.json'   # 推到 V3 仓库根，供页面读取（一套规则）
 GH_ENV = '/home/user/.doubao/github-creds/gh.env'
 GH_REPO = 'hugoyeswood/stock-picker-v3'
+_DRY = {'on': False}
 PEAKS_PATH = os.path.join(BASE, 'peaks.json')
 PEAKS_URL = 'https://raw.githubusercontent.com/hugoyeswood/stock-picker-v3/main/peaks.json'
 _PEAKS = {'at': 0.0, 'items': {}, 'last_push': 0.0}
@@ -79,7 +80,7 @@ def save_cloud_peaks(peaks):
     try:
         old = _PEAKS['items'] or {}
         changed = any(float(peaks.get(k) or 0) > float(old.get(k) or 0) + 1e-9 for k in peaks)
-        if changed and time.time() - _PEAKS['last_push'] > 120 and _gh_token():
+        if changed and not _DRY['on'] and time.time() - _PEAKS['last_push'] > 120 and _gh_token():
             txt = io.open(PEAKS_PATH, encoding='utf-8').read()
             gh_put_content('peaks.json', txt, 'peaks auto %s' % datetime.datetime.now().strftime('%m-%d %H:%M'))
             _PEAKS['last_push'] = time.time()
@@ -479,6 +480,9 @@ def _gh_token():
 
 
 def gh_put_content(path, text, msg):
+    if _DRY['on']:
+        log('gh_put(dry) 跳过 %s' % path)
+        return {'dry': True}
     """PUT 一个小文件到 V3（Contents API）。失败只记日志，不影响守卫主流程。"""
     tok = _gh_token()
     if not tok:
@@ -642,7 +646,11 @@ def build_holdings(trades):
                     amt = float(t.get('price') or 0) * q
                 except Exception:
                     amt = 0.0
-            h[code]['cost'] += amt
+            try:
+                _fee = float(t.get('fee') or 0)
+            except Exception:
+                _fee = 0.0
+            h[code]['cost'] += amt + _fee          # 与前端一致：成本含买入费用
             if t.get('tp'):
                 h[code]['tp'] = float(t['tp'])
             if t.get('sl'):
@@ -1130,10 +1138,12 @@ def decide(h, price, hm, is_friday, day, rules, intra=None, q=None):
                         _drop = float(_tr.get('peak_drop_pct', 3.0)) / 100.0
                         _be = float(_tr.get('breakeven_pct', 2.0)) / 100.0
                         _trail_sl = max(_peak * (1 - _drop), cost_avg * (1 + _be))
+                        h['sl'] = round(_trail_sl, 3)          # 展示/落盘与判定同一条线
                         if price <= _trail_sl:
                             return '峰值跟踪止损(峰值%+.1f%%→现%+.1f%%·3日空间%.1f%%·线%.2f)' % (
                                 (_peak / cost_avg - 1) * 100, (price / cost_avg - 1) * 100, _space, _trail_sl)
                     elif price <= cost_avg * (1 + _floor):
+                        h['sl'] = round(cost_avg * (1 + _floor), 3)
                         return '无3日空间·成本+2%%锁利(峰值%+.1f%%→现%+.1f%%·3日空间%.1f%%)' % (
                             (_peak / cost_avg - 1) * 100, (price / cost_avg - 1) * 100, _space)
             elif not _tr.get('require_weak', True):
@@ -1731,6 +1741,7 @@ def main():
     args = sys.argv[1:]
     dry = '--dry' in args
     force = '--force' in args
+    _DRY['on'] = dry
     if '--republish' in args:
         try:
             r = republish(dry)
