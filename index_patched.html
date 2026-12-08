@@ -1318,7 +1318,9 @@ function _slRoom(code,cost,p){   /* 返回 {room, space, tp, ma5} */
   if(!tp){ try{ tp=+(window.__TPMAP&&window.__TPMAP[code])||0; }catch(e){} }
   if(!tp) tp=cost*1.10;
   if(tp>0&&p>0) space=(tp-p)/p*100;
-  try{ var m=window.__fbMA&&window.__fbMA[code]; if(m&&+m.ma5>0) ma5=+m.ma5; }catch(e){}
+  /* 2026-12-08：优先读站点根 ma.json（本地同源，不依赖手机跨域 XHR），XHR 均线只作兜底 */
+  try{ var lm=window.__LOCAL_MA&&window.__LOCAL_MA[code]; if(lm&&+lm.ma5>0) ma5=+lm.ma5; }catch(e){}
+  if(!ma5){ try{ var m=window.__fbMA&&window.__fbMA[code]; if(m&&+m.ma5>0) ma5=+m.ma5; }catch(e){} }
   var room=(space>=SL_UP3_MIN) && (!ma5 || p>=ma5);
   return {room:room, space:Math.round(space*10)/10, tp:tp, ma5:ma5};
 }
@@ -1336,6 +1338,21 @@ function _slOf(cost,price,custom,code){
   }
   return Math.max(lock, v||0);
 }
+/* MA5/MA10 本地表：站点根 ma.json（由 tools/gen_ma.py 生成），供「站上MA5」判定使用 */
+(function(){
+  /* 先用上次缓存，避免首帧还没拉到 ma.json 时「站上MA5」判空 */
+  try{ window.__LOCAL_MA=JSON.parse(localStorage.getItem('spv3_ma')||'{}')||{}; }catch(e){ window.__LOCAL_MA={}; }
+  try{
+    var x=new XMLHttpRequest();
+    x.open('GET','./ma.json?_='+Date.now(),true);
+    x.onload=function(){
+      try{ var j=JSON.parse(x.responseText), it=(j&&j.items)||{};
+        if(it&&Object.keys(it).length){ window.__LOCAL_MA=it; localStorage.setItem('spv3_ma',JSON.stringify(it)); }
+      }catch(e){}
+    };
+    x.send();
+  }catch(e){}
+})();
 /* 自动卖出判定用：与 _slOf 同一套口径，带实时峰值更新 */
 function _slLive(h,p){
   var ca=(h&&h.qty>0)?(h.cost/h.qty):0;
@@ -2304,7 +2321,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261208j';
+  var BUILD='20261208k';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2524,7 +2541,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-08 15:08"></script>
+<script src="./update-check.js" data-page-upd="2026-12-08 15:10"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
