@@ -6,7 +6,22 @@
   "stop_loss": true,
   "friday_close": false,
   "hold_one_day": false,
-  "intraday": false
+  "intraday": false,
+  "trail": {
+   "enable": true,
+   "mode": "full",
+   "arm_pct": 2.0,
+   "floor_pct": 2.0,
+   "require_weak": false,
+   "since": "2026-12-08",
+   "sell_ratio": 0.34,
+   "peak_mode": "auto",
+   "up3_min_pct": 2.0,
+   "peak_drop_pct": 3.0,
+   "breakeven_pct": 2.0,
+   "note_1208b": "2026-12-08 用户新规：盈利后先判「后续3天有无上涨空间」。有空间（止盈目标空间≥2% 且未跌破MA5/MA10）→ 不用成本+2%硬线，改峰值跟踪 max(峰值×(1−3%), 成本×1.005)，止盈仍×1.10；无空间 → 止损＝成本×1.02，跌破立即清仓锁+2%。require_weak 在 peak_mode=auto 下不再生效。",
+   "note_1208c": "2026-12-08 15:52 用户口径回归：盈利后保底线＝成本×1.02（原 1.005 导致有空间票只锁+0.5%，与其「成本+2%」规则冲突）；峰值跟踪仍 max(峰值×0.97, 成本×1.02)"
+  }
  },
  "confirm_rounds": 2,
  "heartbeat_min": 0,
@@ -61,17 +76,13 @@
   "note": "2026-11-19 用户定稿：推荐≠必买。①现价低于推荐价1%以上→推荐失效放弃；②现价距止损线缓冲<1.5%→买进就贴止损（紫光教训）放弃；③日内跌≤-1.5%仍下坠→放弃。三闸只减少买入，不放大仓位。"
  },
  "circuit_breaker": {
-  "enable": true,
+  "enable": false,
   "principal": 10000.0,
   "max_drawdown_pct": 5.0,
   "daily_loss_cap": 150.0,
   "action": "halt_new_position",
   "resume": "manual",
-  "note": "PATCH-14 硬顶：净值跌破 9500（本金-5%）或当日实亏 150 即停止开新仓。2026-11-23 08:10 用户口头指令「解除熔断」→ 置 resume_token=manual-ok-20261123，以解除时净值 9422.60 为新基准，二次熔断线 9234.15（再回撤 2%）；恢复仍需手动。",
-  "resume_token": "manual-ok-20261123",
-  "resume_net": 9422.6,
-  "resume_at": "2026-11-23 08:10",
-  "rearm_drawdown_pct": 2.0
+  "note": "2026-12-07 10:35 用户指令「删除熔断机制」：circuit_breaker.enable=false，risk_guard 不再计算/写入 halt，页面与守卫不再有「只卖不买」闸门。原 12-01 二次线 9202.96/9018.90 体系随之失效。其余口径（3只/单只3300/TP×1.10/SL×0.95/−3%破位淘汰）不变。"
  },
  "_patched_20261123": "删除三项未启用尾盘锁利开关；hold_one_day 置 false（取消“持有满1日无条件卖”，已被 8 笔买入回放证伪：无条件 T+1 卖把入场亏损锁定为卖出亏损）；fee_gate 门槛 1200→1500 与 buy_gate G5 统一；regime_gate 与 tools/buy_gate.py G1/G1b 同源",
  "predict": {
@@ -87,13 +98,15 @@
     1445
    ]
   ],
-  "note": "2026-11-24 v3（依据 tools/backtest_predict.py 的 66+ 次样本回测）：①双线确认=同时跌破MA5与MA10；②分批=3分减半、>=4分清仓；③缩量豁免取消——回测显示缩量组(123次)后T+3 -1.01%/T+5 -1.22%，比放量组(-0.30%/-0.93%)更差，缩量下跌不是健康回踩；④窗口09:45-11:25/13:10-14:45；⑤2轮确认；⑥减半后若次日仍双线破，solds/lots闸门自然放行，清掉余仓。",
+  "note": "2026-11-24 v3（依据 tools/backtest_predict.py 的 66+ 次样本回测）：①双线确认=同时跌破MA5与MA10；②分批=3分减半、>=4分清仓；③缩量豁免取消——回测显示缩量组(123次)后T+3 -1.01%/T+5 -1.22%，比放量组(-0.30%/-0.93%)更差，缩量下跌不是健康回踩；④窗口09:45-11:25/13:10-14:45；⑤2轮确认；⑥减半后若次日仍双线破，solds/lots闸门自然放行，清掉余仓。 ｜2026-12-03 增：口径15「自高点回落≥2.5%且跌破MA5→直接清仓」优先于双线/评分闸，生效日 2026-12-04（避免盘中改规则当日来回）；需回滚把 ma5_drop_clear 置 false。",
   "need_double_ma": true,
   "shrink_exempt": false,
   "split": {
    "3": 0.5,
    "4": 1.0
-  }
+  },
+  "ma5_drop_clear": true,
+  "ma5_drop_clear_since": "2026-12-04"
  },
  "data_only": {
   "enable": true,
@@ -148,5 +161,40 @@
    "index.html 周五闸门已注掉"
   ],
   "rollback": "friday_close=true 并恢复 buy/sell gates 两条即可"
+ },
+ "trail_lock_20261203": {
+  "enable": true,
+  "rule": "三闸合一（用户 2026-12-03 16:12 定稿）：①盈利确立=持仓期最高≥成本×1.03；②回落至成本×1.02；③数据判弱=跌破MA5或MA10（取不到MA时用回撤≥2.5%/日内≤-1.5%兜底）。三条同时成立才卖：先卖三分之一（sell_ratio=0.34，整手向下，最少1手、至少留1手）、剩余半仓止损上移到成本线。若价格仍站上MA5且MA10（数据看有上行空间）→ 不处理，继续持有到止盈×1.10。未盈利过（峰值<+3%）仍以成本×0.95兜底。 ｜2026-12-03 17:40 用户定稿：锁利比例由 1/2 降到 1/3，剩余 2/3 继续跑 ×1.10，单笔大赚从 +5.45% 提到约 +6.8%。",
+  "landed_in": "tools/cloud_guard.py (PATCH-17/17b) + guard_config.rules.trail(mode=half) + index.html 口径文案",
+  "rollback": "rules.trail.enable=false 全关；mode=\"full\" 恢复整仓；require_weak=false 退化为纯价格触发",
+  "note": "arm 3% 与 floor 2% 间留 1% 缓冲，避免刚摸到 +2% 就卖出；峰值按日 high 与实时价滚动取大，自生效日起累积"
+ },
+ "max_hold": 3,
+ "swap": {
+  "enable": true,
+  "start_hm": 945,
+  "end_hm": 1400,
+  "weak_chg": -1.0,
+  "min_weak_score": 1,
+  "min_target_score": 7,
+  "target_max_chg": 2.0,
+  "note": "2026-12-03 用户『改 买』：满仓时若名单票进入买区（entry×0.97~×1.005、当日涨幅 -1.5%~+2%、评分≥7），且持仓中有一只当日≤-1%并跌破MA5（跌破MA10记2分），卖最弱那只腾位，下一轮 auto_watch 自动买入。每日最多 3 次、间隔≥30 分钟（2026-12-03 17:05 用户批注：数据有盈利空间可多次操作）；换入票须过盈利空间闸（近20日振幅≥4% 且 5日内到+10%概率≥12%），当日买入的票不换出（避免 T+0 来回），仅09:45~14:00，不追高。 弱票门槛定为 1 分（跌破MA5即可，配合当日≤-1%双确认）——2 分（双线破）在实盘太苛刻，今天特一破MA5但站上MA10就换不出去。",
+  "max_per_day": 3,
+  "min_gap_min": 30,
+  "require_ev": true
+ },
+ "hard_sl": {
+  "enable": true,
+  "pct": 3.0,
+  "arm_pct": 2.0,
+  "since": "2026-12-08",
+  "note": "2026-12-03 17:20 用户定稿：从未盈利过（持仓峰值<成本+3%）的仓位，硬止损由 −5% 收紧到 −3%；盈利过的仓位走 trail 三闸。落 guard 层，页面推荐卡仍显示 entry×0.95 作为建仓参考。"
+ },
+ "buy_gate_ok_20261203": {
+  "enable": true,
+  "rule": "建仓必须 gate_ok=1（60日位置≥0.10 且 次日上冲频率≥50%），未过或无标记一律不买；仅前端红标不够。",
+  "evidence": "48 样本规则回放：gate_ok=1 组 n=10 期望 -0.56%/胜率40%；未过+无标记 n=35 期望 -1.96%/胜率17%",
+  "landed_in": "tools/auto_watch.py build_cands ①",
+  "rollback": "删除该段或 gate_ok 判断去掉"
  }
 }
