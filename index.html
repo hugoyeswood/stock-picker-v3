@@ -1307,6 +1307,8 @@ var SL_UP3_MIN=2.0, SL_PEAK_DROP=0.03, SL_BREAKEVEN=1.02;
 function _peakOf(code,p){
   try{
     var m=JSON.parse(localStorage.getItem('spv3_peak')||'{}'), v=+m[code]||0;
+    var cp=0; try{ cp=+((window.__CLOUD_PEAK||{})[code])||0; }catch(e){}
+    if(cp>v) v=cp;                       /* 云端峰值优先，换设备/清缓存不丢 */
     if(p>v){ m[code]=Math.round(p*1000)/1000; localStorage.setItem('spv3_peak',JSON.stringify(m)); v=p; }
     return v>0?v:p;
   }catch(e){ return p; }
@@ -1348,6 +1350,20 @@ function _slOf(cost,price,custom,code){
     x.onload=function(){
       try{ var j=JSON.parse(x.responseText), it=(j&&j.items)||{};
         if(it&&Object.keys(it).length){ window.__LOCAL_MA=it; localStorage.setItem('spv3_ma',JSON.stringify(it)); }
+      }catch(e){}
+    };
+    x.send();
+  }catch(e){}
+})();
+/* 云端峰值表 peaks.json（守卫每轮写入）：清缓存/换设备后峰值不丢 */
+(function(){
+  try{ window.__CLOUD_PEAK=JSON.parse(localStorage.getItem('spv3_peak_cloud')||'{}')||{}; }catch(e){ window.__CLOUD_PEAK={}; }
+  try{
+    var x=new XMLHttpRequest();
+    x.open('GET','./peaks.json?_='+Date.now(),true);
+    x.onload=function(){
+      try{ var j=JSON.parse(x.responseText), it=(j&&j.items)||{};
+        if(it&&Object.keys(it).length){ window.__CLOUD_PEAK=it; localStorage.setItem('spv3_peak_cloud',JSON.stringify(it)); }
       }catch(e){}
     };
     x.send();
@@ -2321,7 +2337,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261208l';
+  var BUILD='20261208m';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2541,7 +2557,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-08 15:52"></script>
+<script src="./update-check.js" data-page-upd="2026-12-08 16:34"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
