@@ -2214,7 +2214,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261208b';
+  var BUILD='20261208c';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2238,7 +2238,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261208b'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v=20261208c'+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -5430,6 +5430,7 @@ setInterval(_stCheck, 1000);
   /* 版本哨兵：页面被浏览器/微信 WebView 缓存住时，自己发现新版本并硬跳一次 */
   var _vk=0;
   function verCheck(){
+    if(document.hidden) return; /* 后台不做版本探测 */
     if(Date.now()-_vk < 120000) return; _vk=Date.now();
     try{
       fetch('./version.json?nc='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(j){
@@ -5442,6 +5443,7 @@ setInterval(_stCheck, 1000);
     }catch(e){}
   }
   setInterval(verCheck, 30000); setTimeout(verCheck, 8000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) verCheck(); });
 
   /* 强制刷新：清缓存 + 注销 SW + 丢弃本机云端缓存指纹，再带新参数重进 */
   document.addEventListener('click', function(ev){
