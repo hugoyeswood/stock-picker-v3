@@ -424,8 +424,9 @@ function refreshHeadMeta(){
   try{
     var up=document.getElementById('pageUpd');
     var _pu=document.querySelector('[data-page-upd]');
-    if(up&&_pu&&_pu.getAttribute('data-page-upd')) up.textContent=_pu.getAttribute('data-page-upd');
-    else if(up && window.__dataUpdated) up.textContent=String(window.__dataUpdated);
+    // 优先用真实数据时间（data.json/rec 的 updated），静态 build 戳仅作兜底
+    if(up && window.__dataUpdated) up.textContent=String(window.__dataUpdated);
+    else if(up&&_pu&&_pu.getAttribute('data-page-upd')) up.textContent=_pu.getAttribute('data-page-upd');
     var hc=document.getElementById('headCash');
     if(hc){ var _cv=null; try{ _cv=(typeof calcFund==='function')?calcFund().cash:null; }catch(e){} hc.textContent=(_cv===null?(+getBudget()).toFixed(2):(+_cv).toFixed(2)); }
     try{ var _vb=document.getElementById('verBadge'); if(_vb) _vb.textContent='v'+String(window.__BUILD); }catch(e){}
@@ -2214,7 +2215,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261208c';
+  var BUILD='20261208d';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2238,7 +2239,7 @@ function sellAll(code,name,price){
     doSwitch();
   });
 
-  navigator.serviceWorker.register('./service-worker.js?v=20261208c'+BUILD, {updateViaCache:'none'}).then(function(reg){
+  navigator.serviceWorker.register('./service-worker.js?v='+BUILD, {updateViaCache:'none'}).then(function(reg){
     // n62：reg.update() 返回 Promise，必须 catch，否则拒绝会冒成未处理错误
     try{ if(reg.update){ var _u=reg.update(); if(_u&&_u.catch) _u.catch(function(){}); } }catch(e){}
     setInterval(function(){ if(document.hidden) return; try{ if(reg.update){ var _u2=reg.update(); if(_u2&&_u2.catch) _u2.catch(function(){}); } }catch(e){} }, 30000);
@@ -2275,7 +2276,7 @@ function sellAll(code,name,price){
   setInterval(checkVer, 60000);
 })();
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-08 07:36"></script>
+<script src="./update-check.js" data-page-upd="2026-12-08 09:56"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
