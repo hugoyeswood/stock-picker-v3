@@ -1,0 +1,67 @@
+name: guard-fallback
+
+# 兜底守卫（2026-12-08 上线）：VM 容器随时被回收，回收期间守卫全停。
+# 本工作流每 5 分钟探一次「守卫判定是否新鲜」：新鲜（<12 分钟）说明 VM 活着 → 什么都不做；
+# 陈旧/读不到 → 用与 VM 完全相同的 guard_cloud.py 跑一轮，卖出照样落账本、照样推 ntfy。
+on:
+  schedule:
+    - cron: '*/5 1-7 * * 1-5'      # UTC 01:00-07:55 = 北京 09:00-15:55
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cloud-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 新鲜度探测（VM 活着就跳过，避免双份卖单）
+        id: probe
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, urllib.request, datetime
+          try:
+              from zoneinfo import ZoneInfo
+              now = datetime.datetime.now(ZoneInfo('Asia/Shanghai'))
+          except Exception:
+              now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+          hm = now.hour * 100 + now.minute
+          stale = '1'
+          try:
+              url = 'https://hugoyeswood.github.io/stock-picker-v3/guard_decisions.json?nc=%d' % int(now.timestamp())
+              d = json.load(urllib.request.urlopen(url, timeout=20))
+              at = datetime.datetime.strptime(str(d.get('at')), '%Y-%m-%d %H:%M:%S')
+              gap = (now - at).total_seconds() / 60
+              print('# 现有判定 at=%s 距现在 %.0f 分钟' % (at, gap))
+              stale = '0' if gap < 12 else '1'
+          except Exception as e:
+              print('# 探测失败按陈旧处理：%s' % e)
+          if not (925 <= hm <= 1450):
+              print('# 非交易时段 %d，不接管' % hm)
+              stale = '0'
+          print('stale=%s' % stale)
+          PY
+
+      - name: 接管跑一轮（与 VM 同一份代码、同一套口径）
+        if: steps.probe.outputs.stale == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CG_TOPIC: ${{ secrets.NTFY_TOPIC_URL }}
+        run: python3 guard_cloud.py --once || true
+
+      - name: 回写状态（峰值/两轮确认/计数）
+        if: steps.probe.outputs.stale == '1'
+        run: |
+          git config user.name  "guard-bot"
+          git config user.email "guard-bot@users.noreply.github.com"
+          git add guard_state.json guard_pending.json peaks.json 2>/dev/null || true
+          git commit -m "guard state $(date -u +%FT%TZ)" || true
+          git pull --rebase origin main || true
+          git push || true
