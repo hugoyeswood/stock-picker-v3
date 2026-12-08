@@ -196,6 +196,8 @@
   body{max-width:640px;padding:14px 14px 96px;}
   #verBadge{display:none;}
 }
+.fp-mrow .fp-lab{font-size:12px;color:#777;font-weight:400;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fp-mrow .fp-val{flex:none;margin-left:8px;}
 </style><style id="touch44">button{min-height:44px;} .st-buy,.st-op,.st-ops button{min-height:44px;}</style>
 </head><body>
 <div id="wxTip" style="display:none;background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:10px;">📱 已在微信内打开，功能完整可用；如需全屏/横屏体验，点右上角「···」→「在浏览器打开」</div>
@@ -294,13 +296,13 @@
   <div class="h-hint">自选股只存本机浏览器，不进推荐名单、不占仓位额度；点「买 / 卖」仍走云端实时价与全部风控闸门。</div>
 </div>
 <div class="card">
-  <div class="card-top"><div class="name">⚙️ 账户设置</div><div class="st-date">模拟本金 · 长期盈亏基准</div></div>
+  <div class="card-top"><div class="name">⚙️ 账户设置</div><div class="st-date">模拟本金 · 月度盈亏口径</div></div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:8px;">
     <span style="color:#555;">模拟本金</span>
     <input id="priInput" type="number" min="100" step="100" style="width:120px;min-height:40px;padding:7px;border:1px solid #ddd;border-radius:8px;font-size:13px;">
     <button id="priBtn" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1a237e;color:#fff;font-size:13px;">保存本金</button>
   </div>
-  <div class="h-hint">可用资金点页面顶部「可用资金」数字即可改；本金只影响长期盈亏基准，不动持仓成本与成交。</div>
+  <div class="h-hint">可用资金点页面顶部「可用资金」数字即可改；本金只作总资产基准，不动持仓成本与成交；盈亏已改为按月统计、每月初自动归零。</div>
 </div>
 </div>
 <div class="foot">状态依据：现价 vs 20日均线、离5日均线远近；买入区间=现价与MA5之间。<br>
@@ -375,6 +377,8 @@ function isSellT(t){ return !!(t && (t.type==='sell' || (t.type===undefined && t
 function replayLedger(){
   var tr=getTrades().slice().sort(function(a,b){ return _tKey(a)-_tKey(b); });
   var cash=LT_BASE_ASSET, pos={}, dup=0, i;
+  /* 2026-12-08 用户口径：盈亏改按月统计。replay 里顺手累计「本月已平仓净盈亏」与「当前持仓浮动」 */
+  var _n=new Date(), _my=_n.getFullYear(), _mm=_n.getMonth(), monthReal=0, monthSells=0;
   for(i=0;i<tr.length;i++){
     var t=tr[i]; if(!t) continue;
     /* 2026-11-19 账本结转（PATCH-06）：已完全平仓的代码被守卫压缩成一条 adjust 记录，
@@ -399,6 +403,10 @@ function replayLedger(){
       var ratio=(q>0?qq/q:0);
       var avgAmt=h.amt/h.qty, avgFee=h.fee/h.qty;
       cash+=amt*ratio-fee*ratio;
+      /* 本月平仓盈亏（净费）：卖出回款 − 对应成本（含买入费） */
+      var _dt=new Date(_tKey(t));
+      if(_dt.getFullYear()===_my && _dt.getMonth()===_mm){
+        monthReal+=(amt*ratio-fee*ratio)-(avgAmt+avgFee)*qq; monthSells++; }
       h.amt-=avgAmt*qq; h.fee-=avgFee*qq; h.qty-=qq;
       if(h.qty<=0){ h.qty=0; h.amt=0; h.fee=0; }
     }
@@ -407,7 +415,11 @@ function replayLedger(){
   for(var k in pos){ var o2=pos[k]; if(!o2||o2.qty<=0) continue;
     mv+=(_lastPrice[k]||0)*o2.qty;
     held.push({code:o2.code,name:o2.name,qty:o2.qty,cost:Math.round(o2.amt*100)/100,fee:Math.round(o2.fee*100)/100}); }
-  return { cash:Math.round(cash*100)/100, mv:Math.round(mv*100)/100, dup:dup, holdings:held };
+  var unreal=0;
+  for(var k2 in pos){ var o3=pos[k2]; if(!o3||o3.qty<=0) continue;
+    unreal+=(_lastPrice[k2]||0)*o3.qty-(o3.amt+o3.fee); }
+  return { cash:Math.round(cash*100)/100, mv:Math.round(mv*100)/100, dup:dup, holdings:held,
+    monthReal:Math.round(monthReal*100)/100, monthSells:monthSells, unreal:Math.round(unreal*100)/100 };
 }
 function calcFund(){ var principal=getPrincipal();
   if(!(principal>=LT_BASE_ASSET*0.5 && principal<=LT_BASE_ASSET*1.2)){
@@ -428,7 +440,18 @@ function calcFund(){ var principal=getPrincipal();
       total=cash+mv; }
   } }catch(e){}
   try{ if(Math.abs((parseFloat(localStorage.getItem('myBudget'))||0)-cash)>1){ localStorage.setItem('myBudget',String(cash)); } }catch(e){}
-  return { cash:cash, principal:principal, mv:mv, total:total, totalPnl:total-LT_BASE_ASSET, dupBad:lg.dup, todayPnl:calcTodayPnL() }; }
+  /* 云端持仓优先时，浮动按云端成本重算，避免本地账本分叉导致浮动失真 */
+  var _unreal=lg.unreal, _real=lg.monthReal;
+  try{ if(window.__HT && window.__HT.ok && window.__HT.use && (window.__HT.holdings||[]).length>0){
+    var _u=0, _okc=false;
+    window.__HT.holdings.forEach(function(h){ var q=+h.qty||0, c=+h.cost||0;
+      var p=(typeof _lastPrice!=='undefined' && _lastPrice && _lastPrice[h.code])||(+h.last_price||c);
+      if(c>0){ _u+=(p-c)*q; _okc=true; } });
+    if(_okc) _unreal=Math.round(_u*100)/100; } }catch(e){}
+  var _ml=(new Date().getMonth()+1);
+  return { cash:cash, principal:principal, mv:mv, total:total, totalPnl:total-LT_BASE_ASSET, dupBad:lg.dup,
+    todayPnl:calcTodayPnL(), monthPnl:Math.round((_real+_unreal)*100)/100, monthReal:_real, monthUnreal:_unreal,
+    monthSells:lg.monthSells, monthLabel:_ml }; }
 function pnlClass(v,kind){ if(v>0) return kind==='today'?'fp-gold':'fp-blackgold'; if(v<0) return 'fp-darkgreen'; return ''; }
 function pnlTxt(v){ return (v>0?'+':'')+v.toFixed(2)+'元'; }
 // ===== 顶部"更新于/可用资金"动态化（原先写死 2026-11-06 07:40 / ¥1000.00，与实际资金面板矛盾）=====
@@ -450,7 +473,9 @@ function refreshFundPanel(){ refreshHeadMeta(); var el=document.getElementById('
   h+='<div class="fp-row"><span class="fp-lab">可用资金</span><span class="fp-val" onclick="editBudget()" title="点击编辑可用资金">¥'+f.cash.toFixed(2)+'</span></div>';
   h+='<div class="fp-row"><span class="fp-lab">持仓市值</span><span class="fp-val">¥'+f.mv.toFixed(2)+'</span></div>';
   h+='<div class="fp-row"><span class="fp-lab">今日盈亏</span><span class="fp-val '+pnlClass(f.todayPnl,'today')+'">'+pnlTxt(f.todayPnl)+'</span></div>';
-  h+='<div class="fp-row"><span class="fp-lab" title="历史数据已清零，基准 = 2026-11-16 开市前总资产 ¥'+LT_BASE_ASSET.toFixed(2)+'">长期盈亏（自 2026-11-16 起）</span><span class="fp-val '+pnlClass(f.totalPnl,'total')+'">'+pnlTxt(f.totalPnl)+'</span></div>';
+  /* 2026-12-08 用户口径：长期盈亏改为「当月盈亏」，每月初自动归零重算，不再累计历史 */
+  h+='<div class="fp-row"><span class="fp-lab" title="口径：本月已平仓净盈亏（含手续费）+ 当前持仓浮动（实时价）。每月 1 日自动归零重算。">当月盈亏（'+f.monthLabel+'月）</span><span class="fp-val '+pnlClass(f.monthPnl,'total')+'">'+pnlTxt(f.monthPnl)+'</span></div>';
+  h+='<div class="fp-row fp-mrow"><span class="fp-lab">↳ 已平 '+f.monthSells+' 笔 '+pnlTxt(f.monthReal)+' · 持仓浮动 '+pnlTxt(f.monthUnreal)+'</span><span class="fp-val" style="font-size:11px;color:#9e9e9e;font-weight:400;">月初自动更新</span></div>';
   var _cn=(typeof window.__cloudCount==='number')?window.__cloudCount:null, _ca=window.__cloudAt?new Date(window.__cloudAt):null;
   var _ct=_ca?(_ca.getMonth()+1)+'-'+_ca.getDate()+' '+('0'+_ca.getHours()).slice(-2)+':'+('0'+_ca.getMinutes()).slice(-2):'';
   var _bad=!!window.__cloudStale;
@@ -465,6 +490,7 @@ function _holdReport(){
     var hs=getHoldings(); if(!hs||!hs.length) return;
     var f=calcFund();
     var p={ts:Date.now(),ver:3,principal:f.principal,cash:f.cash,mv:f.mv,total:f.total,totalPnl:f.totalPnl,todayPnl:f.todayPnl,
+      monthPnl:f.monthPnl,monthReal:f.monthReal,monthUnreal:f.monthUnreal,monthLabel:f.monthLabel,
       holdings:hs.map(function(h){ return {code:h.code,name:h.name,qty:h.qty,cost:Math.round((h.cost/h.qty)*1000)/1000,amount:h.cost,fee:h.fee||0}; })};
     fetch('https://ntfy.sh/'+HOLD_TOPIC,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).catch(function(){});
   }catch(e){}
@@ -2235,7 +2261,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261208g';
+  var BUILD='20261208h';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2455,7 +2481,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-08 14:38"></script>
+<script src="./update-check.js" data-page-upd="2026-12-08 14:52"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
