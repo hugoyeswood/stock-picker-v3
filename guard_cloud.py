@@ -41,6 +41,53 @@ DEC_PATH = os.path.join(BASE, 'guard_decisions.json')
 DEC_PUSH_PATH = 'guard_decisions.json'   # 推到 V3 仓库根，供页面读取（一套规则）
 GH_ENV = '/home/user/.doubao/github-creds/gh.env'
 GH_REPO = 'hugoyeswood/stock-picker-v3'
+PEAKS_PATH = os.path.join(BASE, 'peaks.json')
+PEAKS_URL = 'https://raw.githubusercontent.com/hugoyeswood/stock-picker-v3/main/peaks.json'
+_PEAKS = {'at': 0.0, 'items': {}, 'last_push': 0.0}
+
+
+def load_cloud_peaks():
+    """2026-12-08：峰值上云（peaks.json），换设备/清缓存不丢，Actions 兜底同源"""
+    if time.time() - _PEAKS['at'] < 120 and _PEAKS['items']:
+        return _PEAKS['items']
+    items = {}
+    try:
+        items = json.load(io.open(PEAKS_PATH, encoding='utf-8')).get('items') or {}
+    except Exception:
+        pass
+    try:
+        r = http_get(PEAKS_URL + '?nc=%d' % int(time.time()), timeout=10)
+        j = json.loads(r) if isinstance(r, (str, bytes)) else {}
+        cl = j.get('items') or {}
+        for k, v in cl.items():
+            if float(v or 0) > float(items.get(k) or 0):
+                items[k] = v
+    except Exception:
+        pass
+    _PEAKS['items'] = items
+    _PEAKS['at'] = time.time()
+    return items
+
+
+def save_cloud_peaks(peaks):
+    try:
+        io.open(PEAKS_PATH, 'w', encoding='utf-8').write(json.dumps(
+            {'updated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+             'source': 'cloud_guard', 'items': peaks}, ensure_ascii=False))
+    except Exception as e:
+        log('peaks 本地写失败：%s' % e)
+    try:
+        old = _PEAKS['items'] or {}
+        changed = any(float(peaks.get(k) or 0) > float(old.get(k) or 0) + 1e-9 for k in peaks)
+        if changed and time.time() - _PEAKS['last_push'] > 120 and _gh_token():
+            txt = io.open(PEAKS_PATH, encoding='utf-8').read()
+            gh_put_content('peaks.json', txt, 'peaks auto %s' % datetime.datetime.now().strftime('%m-%d %H:%M'))
+            _PEAKS['last_push'] = time.time()
+            _PEAKS['items'] = dict(peaks)
+            _PEAKS['at'] = time.time()
+    except Exception as e:
+        log('peaks 推送失败：%s' % e)
+
 
 DEFAULTS = {
     "enable": True,
@@ -77,11 +124,14 @@ def cfg():
     return c
 
 
-def http_get(url, timeout=25):
+def http_get(url, timeout=25, headers=None):
     """2026-11-26 修：本机全局 http(s)_proxy 会把 ntfy.sh / 东财打成 502、Tunnel 断连，
     导致守卫读不到云端账本（看见 33 笔旧账本 → ROLLBACK 拦截 → 守卫空转）。
     改为**先直连**、失败再走代理。"""
-    req = urllib.request.Request(url, headers={'User-Agent': 'cloudguard/1.0'})
+    hdr = {'User-Agent': 'cloudguard/1.0'}
+    if headers:
+        hdr.update(headers)
+    req = urllib.request.Request(url, headers=hdr)
     try:
         with _OPENER_DIRECT.open(req, timeout=timeout) as r:
             return r.read()
@@ -107,10 +157,15 @@ def _ledger_snapshot(now_ms):
     urls = [LEDGER_URL,
             'https://hugoyeswood.github.io/stock-picker-v3/ledger.json',
             'https://api.github.com/repos/hugoyeswood/stock-picker-v3/contents/ledger.json?ref=main']
+    tok = _gh_token()
     cands = []
     for i, u in enumerate(urls):
+        # 2026-11-27 修：API 源未带 token 必吃 60/hr 匿名限额的 403（刷屏 WARN），无 token 直接跳过
+        if i == 2 and not tok:
+            continue
         try:
-            raw = http_get(u + ('&' if '?' in u else '?') + 'nc=' + str(int(time.time() * 1000)), 20)
+            hd = {'Authorization': 'Bearer ' + tok} if (i == 2 and tok) else None
+            raw = http_get(u + ('&' if '?' in u else '?') + 'nc=' + str(int(time.time() * 1000)), 20, headers=hd)
             b = json.loads(raw) if i < 2 else json.loads(
                 base64.b64decode(json.loads(raw).get('content') or '').decode('utf-8'))
             if isinstance(b, dict) and 'd' in b and b.get('at', 0) <= now_ms + 120000 and str(b.get('lock')) != '0':
@@ -130,6 +185,16 @@ def _pick_best(a, b, now_ms):
     if a is None:
         return b
     if b is None:
+        return a
+    # 2026-11-30 PATCH-18：人工结转的权威账本（d.canonical=1）优先于一切自动快照。
+    # 当日事故：守卫反复把 lastGood（含重复买入的 20 笔）回灌 ntfy，压掉 5 笔权威账本，
+    # 导致持仓里复活已清仓的贝因美、现金虚高 460 元。
+    def _cn(x):
+        return 1 if (x.get('d') or {}).get('canonical') else 0
+    ca2, cb2 = _cn(a), _cn(b)
+    if cb2 and not ca2:
+        return b
+    if ca2 and not cb2:
         return a
     # 2026-11-19 PATCH-08：结转快照(compact=1)优先。
     # 原规则「笔数最多者胜」在 PATCH-06 账本结转后失效：结转把 37 笔压到 10 笔，
@@ -218,6 +283,15 @@ def _pick_master(raw, now_ms):
             v = (x or {}).get('compact')
             return 1 if (v is True or str(v) in ('1', 'true', 'True')) else 0
         c_new, c_old = _ck(body), _ck(best)
+        # 2026-11-30 PATCH-18b：d.canonical=1 的人工权威账本压倒一切（含笔数多的回灌快照）
+        cn_new = 1 if body['d'].get('canonical') else 0
+        cn_old = 1 if (best and best.get('d', {}).get('canonical')) else 0
+        if cn_new > cn_old:
+            body['_n'] = n
+            best = body
+            continue
+        if cn_new < cn_old:
+            continue
         if (best is None or c_new > c_old
                 or (c_new == c_old and (n > best_n or (n == best_n and at > (best.get('at') or 0))))):
             body['_n'] = n
@@ -234,7 +308,22 @@ def calc_fee(amount, kind):
 
 
 def calc_cash(d, trades):
-    """按成交流水推算可用资金：本金 + 卖出回款 - 买入支出"""
+    """按成交流水推算可用资金：本金 + 卖出回款 - 买入支出。
+
+    2026-12-07 PATCH-11（资金安全）：改为持仓校验重放——超卖记录一律跳过。
+    原实现无条件累加卖出回款，守卫把 13:48:16 的重复卖单（盛达资源 100 股 @25.68，
+    与 13:45:20 同名同价同量）当成真成交，可用资金从 8506.30 凭空涨到 11067.99，
+    并据错误流水回写账本、推 holdings（普利特已清仓却仍显示持仓 200 股）。
+    """
+    try:
+        from sync_holdings_v3 import replay as _replay
+        _pos, _cash, _ = _replay(trades or [])
+        p0 = float(parse_val(d.get('myPrincipal'), 10000) or 10000)
+        if abs(p0 - 10000) > 0.01:
+            _cash = _cash - 10000 + p0
+        return round(_cash, 2)
+    except Exception as _e:
+        log('calc_cash replay fallback: %s' % _e)
     p0 = float(parse_val(d.get('myPrincipal'), 10000) or 10000)
     buy = sell = 0.0
     for t in trades or []:
@@ -323,7 +412,29 @@ def norm_trades(trs):
             except Exception:
                 pass
         out.append(t)
-    return out
+    # 2026-11-30 去重（PATCH-17）：ntfy 与 ledger.json 双源合并、压缩账本重复回写，
+    # 会把同一笔买入写成两条 → 持仓翻倍、现金转负（当日实测 725 变 800 股、cash -4479）。
+    # 同一 (type, code, qty, price, amount, 时间) 只保留一条；时间按 到分钟 归一。
+    import re as _re
+    def _tk(x):
+        s = str(x.get('time') or x.get('ts') or '')
+        n = _re.findall(r'\d+', s)
+        if n and len(n[0]) <= 2:
+            n = ['2026'] + n
+        hm = tuple(int(i) for i in n[:5])
+        return (x.get('type') or '', x.get('code') or '', int(float(x.get('qty') or 0)),
+                round(float(x.get('price') or 0), 3), round(float(x.get('amount') or 0), 2), hm)
+    seen = set(); uniq = []
+    for t in out:
+        # adjust（无 code，资金结转）不舍并：两条 -462.8 都是真实结转，合并会让现金虚高
+        if not t.get('code'):
+            uniq.append(t)
+            continue
+        k = _tk(t)
+        if k in seen:
+            continue
+        seen.add(k); uniq.append(t)
+    return uniq
 
 
 def _compact_trade(t, level=1):
@@ -587,7 +698,7 @@ def build_holdings(trades):
     # 根因：云端账本的 buy 记录普遍不带 tp/sl（建仓时前端没写进流水），于是
     # build_holdings 得到的 sl=0，止损判定 `h['sl'] > 0` 恒为假 —— 持仓全程裸奔、
     # 永不止损。飞乐音响亏超止损范围的真实原因在此，不是"操作慢"。
-    # 兜底顺序：① 今日推荐名单的 stop_loss/take_profit → ② 成本均价×0.95 / ×1.10
+    # 兜底顺序：① 今日推荐名单的 stop_loss/take_profit → ② 成本均价×1.02 / ×1.10
     _filled = 0
     try:
         _rec = {}
@@ -609,7 +720,7 @@ def build_holdings(trades):
                     _sl = float(_r.get('stop_loss') or 0)
                 except Exception:
                     _sl = 0.0
-                _v['sl'] = _sl if _sl > 0 else round(_avg * 0.95, 3)
+                _v['sl'] = _sl if _sl > 0 else round(_avg * 1.02, 3)
                 _filled += 1
             if _v['tp'] <= 0:
                 try:
@@ -623,6 +734,49 @@ def build_holdings(trades):
                 except Exception:
                     _e = 0.0
                 _v['entry'] = _e if _e > 0 else _avg
+        # PATCH-14 名称兜底（2026-12-03 14:09）：账本 buy 记录普遍缺 name（ledger_tool 只写代码），
+        # 导致持仓卡/决策卡出现空名称或代码串（特一 sz002728 即此）。
+        # 顺序：账本 name → 今日推荐名单 → candidates.json → holdings.json 旧名 → 代码。
+        _nm = {}
+        try:
+            _c = json.load(io.open(os.path.join(os.path.dirname(BASE), 'stock-picker-v3-repo', 'candidates.json'), encoding='utf-8'))
+            for _it in ((_c.get('candidates') if isinstance(_c, dict) else _c) or []):
+                if _it.get('code') and _it.get('name'):
+                    _nm[_it['code']] = _it['name']
+        except Exception:
+            pass
+        try:
+            _h0 = json.load(io.open(os.path.join(BASE, 'holdings.json'), encoding='utf-8'))
+            for _p in (_h0.get('holdings') or []):
+                if _p.get('code') and _p.get('name') and _p['name'] != _p['code']:
+                    _nm.setdefault(_p['code'], _p['name'])
+        except Exception:
+            pass
+        for _s in (_rec or {}).values():
+            if _s.get('code') and _s.get('name'):
+                _nm[_s['code']] = _s['name']
+        try:
+            _sc = json.load(io.open(os.path.join(BASE, 'selfcheck.json'), encoding='utf-8'))
+            for _k in ('holdings', 'positions'):
+                for _p in (_sc.get(_k) or []):
+                    if _p.get('code') and _p.get('name'):
+                        _nm.setdefault(_p['code'], _p['name'])
+        except Exception:
+            pass
+        # 静态兜底：账本历史 buy 缺名且已不在任何名单里的持仓（如 11-26 建仓的特一）
+        _STATIC = {'sz002728': '特一药业', 'sh600858': '银座股份', 'sh600379': '宝光股份',
+                   'sh600610': '中毅达', 'sz000725': '京东方Ａ', 'sh601116': '三江购物'}
+        for _k, _v2 in _STATIC.items():
+            _nm.setdefault(_k, _v2)
+        _nf = 0
+        for _c, _v in h.items():
+            if _v['qty'] > 0 and (not _v.get('name') or _v['name'] == _c):
+                _g = _nm.get(_c)
+                if _g:
+                    _v['name'] = _g
+                    _nf += 1
+        if _nf:
+            log('PATCH-14 名称兜底：%d 只补名' % _nf)
         if _filled:
             log('PATCH-13 止损兜底：%d 只补齐 sl/tp（账本未带，按推荐名单/成本推算）' % _filled)
     except Exception as _e:
@@ -757,6 +911,21 @@ def predict_down(h, q, pcfg, idx_pct):
     below10 = bool(ma10 and price < ma10)
     chg = (price / prev - 1) * 100
     vr = float(q.get('vr') or 0)
+    # PATCH-15（2026-12-03）口径对齐：用户定义「自高点回落≥2.5% 且跌破MA5 → 清仓」，
+    # 优先于双线闸/评分闸；命中即整仓清（不做二次裁决）。为避免盘中改规则造成当日来回，
+    # 用 ma5_drop_clear_since 指定生效日（默认次日）。
+    try:
+        _drop0 = ((high - price) / high * 100) if high > 0 else 0.0
+    except Exception:
+        _drop0 = 0.0
+    _since = str(pcfg.get('ma5_drop_clear_since') or '')
+    _today = datetime.datetime.now().strftime('%Y-%m-%d')
+    if (bool(pcfg.get('ma5_drop_clear', False)) and below5 and _drop0 >= 2.5
+            and (not _since or _today >= _since)):
+        _d15 = ['距高点-%.1f%%' % _drop0, '跌破MA5(%.2f)' % ma5, '口径15：回落≥2.5%+破MA5→清仓']
+        log('PATCH-15 清仓信号 %s px=%.2f ma5=%.2f high=%.2f 回落%.1f%%'
+            % (h['code'], price, ma5, high, _drop0))
+        return max(score, 3), _d15, 1.0
     # 闸2：缩量回踩豁免（量没放大、跌得也不狠 → 看作正常回调，别卖飞）
     if bool(pcfg.get('shrink_exempt', True)) and vr > 0 and vr < 1.0 and chg > -2.0:
         return 0, ['缩量回踩豁免(量比%.2f)' % vr], 0.0
@@ -786,7 +955,138 @@ def predict_down(h, q, pcfg, idx_pct):
     return score, det, ratio
 
 
-def decide(h, price, hm, is_friday, day, rules, intra=None):
+def _trail_weak(h, price, q, tcfg):
+    """PATCH-17c（2026-12-03 用户口径）：盈利回撤锁利必须先「数据判弱」才动手。
+    用户原话：如果数据判断有增长空间就不处理；只有数据分析会下跌、且确实盈利后
+    掉到指定线，才直接卖出。故本闸返回 (weak, detail)：
+      - 站上 MA5 且站上 MA10（上升结构）→ 不弱，继续持有，交给止盈×1.10；
+      - 跌破 MA5 或 MA10 → weak；
+      - MA 取不到时兜底：自高点回落≥2.5% 或 当日跌幅≤-1.5% 视为弱。
+    """
+    try:
+        kl = get_kl_ma(h['code'])
+    except Exception:
+        kl = {}
+    ma5 = float(kl.get('ma5') or 0)
+    ma10 = float(kl.get('ma10') or 0)
+    if ma5 > 0 and ma10 > 0:
+        if price >= ma5 and price >= ma10:
+            return False, '站上MA5/MA10·仍有上行空间'
+        if price < ma5 and price < ma10:
+            return True, '跌破MA5+MA10'
+        return True, ('跌破MA5(%.2f)' % ma5 if price < ma5 else '跌破MA10(%.2f)' % ma10)
+    try:
+        _hi = float(q.get('high') or 0)
+        _drop = ((_hi - price) / _hi * 100) if _hi > 0 else 0.0
+        _prev = float(q.get('prev') or 0)
+        _chg = ((price / _prev - 1) * 100) if _prev > 0 else 0.0
+    except Exception:
+        _drop, _chg = 0.0, 0.0
+    if _drop >= 2.5:
+        return True, '无MA·距高点-%.1f%%' % _drop
+    if _chg <= -1.5:
+        return True, '无MA·日内%.1f%%' % _chg
+    return False, '无MA·无下行证据'
+
+
+def pick_swap(holds, quotes, state, c, day, bought_today=None):
+    """PATCH-18（2026-12-03 用户指令「改 买」）：满仓时不再一律不动。
+    若名单里出现「现价进入买区」的票，而持仓中有一只当日走弱（当日 ≤-1%、跌破MA5、评分≥2），
+    就卖掉最弱那只腾出仓位，下一轮 auto_watch 自动买入买区票。
+    硬约束：每日最多 1 次换股；仅 09:45~14:00；换入票评分≥7 且买入区触达；不追高（当日涨幅≤+2%）。
+    返回 (code, why) 或 (None, '')。
+    """
+    sc = c.get('swap') or {}
+    if not sc.get('enable', False):
+        return None, ''
+    hm = now_hm()
+    if not (int(sc.get('start_hm', 945)) <= hm <= int(sc.get('end_hm', 1400))):
+        return None, '换股时段外'
+    # 2026-12-03 17:05 用户批注：数据有盈利空间可多次换股。改为每日上限 + 间隔闸。
+    _done = (state.get('swap_done') or {}).get(day)
+    if isinstance(_done, str):
+        _done = [{'code': _done, 'at': 0}]
+    _done = list(_done or [])
+    _max = int(sc.get('max_per_day', 3))
+    if len(_done) >= _max:
+        return None, '今日已换股 %d 次达上限' % len(_done)
+    if _done:
+        _gap = (time.time() - float(_done[-1].get('at') or 0)) / 60.0
+        if _gap < float(sc.get('min_gap_min', 30)):
+            return None, '距上次换股 %.0f 分钟 < %d 分钟' % (_gap, int(sc.get('min_gap_min', 30)))
+    _bought_today = set(bought_today or [])
+    try:
+        _rec = json.load(io.open(os.path.join(BASE, 'short_term_rec.json'), encoding='utf-8'))
+    except Exception:
+        return None, '无名单'
+    held = set(h['code'] for h in holds)
+    # 找买区触达的换入标的
+    target = None
+    for s in (_rec.get('stocks') or []):
+        code = str(s.get('code') or '')
+        if not code or code in held:
+            continue
+        q = quotes.get(code[-6:])
+        if not q:
+            continue
+        try:
+            px = float(q['now']); entry = float(s.get('entry') or 0); chg = float(q.get('chg') or 0)
+        except Exception:
+            continue
+        if entry <= 0 or not (entry * 0.97 <= px <= entry * 1.005):
+            continue
+        if chg > float(sc.get('target_max_chg', 2.0)) or chg <= -1.5:
+            continue
+        if int(s.get('score') or 0) < int(sc.get('min_target_score', 7)):
+            continue
+        if sc.get('require_ev', True):
+            try:
+                import importlib.util as _ilu
+                _spec = _ilu.spec_from_file_location('_aw', os.path.join(BASE, 'auto_watch.py'))
+                if 'aw' not in sys.modules:
+                    _m = _ilu.module_from_spec(_spec); sys.modules['aw'] = _m; _spec.loader.exec_module(_m)
+                _ok_ev, _ev_why = sys.modules['aw'].ev_gate(code)
+                if not _ok_ev:
+                    log('PATCH-18 换入票 %s 未过盈利空间闸：%s' % (code, _ev_why)); continue
+            except Exception as _e:
+                log('PATCH-18 EV 闸读取失败(放行)：%s' % _e)
+        target = (code, s.get('name') or q.get('name') or code, px, chg)
+        break
+    if not target:
+        return None, '无买区票'
+    # 找最弱的持仓
+    worst = None
+    for h in holds:
+        if h['code'] in _bought_today:
+            continue          # 当日买入的票不换出，避免 T+0 来回吃手续费
+        q = quotes.get(h['code'][-6:])
+        if not q:
+            continue
+        try:
+            px = float(q['now']); chg = float(q.get('chg') or 0)
+        except Exception:
+            continue
+        ca = (h['cost'] / h['qty']) if h['qty'] else 0
+        if ca <= 0:
+            continue
+        if chg > float(sc.get('weak_chg', -1.0)):
+            continue
+        kl = get_kl_ma(h['code']) or {}
+        ma5 = float(kl.get('ma5') or 0)
+        if not (ma5 > 0 and px < ma5):
+            continue
+        score = 2 if px < float(kl.get('ma10') or 0) else 1
+        if score < int(sc.get('min_weak_score', 2)):
+            continue
+        cand = {'code': h['code'], 'score': score, 'chg': chg, 'gain': px / ca - 1}
+        if worst is None or (cand['score'], -cand['chg'], -cand['gain']) > (worst['score'], -worst['chg'], -worst['gain']):
+            worst = cand
+    if not worst:
+        return None, '无弱票可换'
+    return worst['code'], '换股腾位→%s(%s) 现价%.2f 入买区' % (target[1], target[0], target[2])
+
+
+def decide(h, price, hm, is_friday, day, rules, intra=None, q=None):
     """返回卖出原因；顺序与前端 autoTick 完全一致（关闭的规则跳过）"""
     cost_avg = (h['cost'] / h['qty']) if h['qty'] > 0 else 0
     # 日内快进快出：按成本价百分比止盈止损，覆盖双边费用后仍有净利才落袋
@@ -804,6 +1104,52 @@ def decide(h, price, hm, is_friday, day, rules, intra=None):
                 return '日内止损%.2f%%' % (ret * 100)
     if rules.get('take_profit') and h['tp'] > 0 and price >= h['tp']:
         return '止盈'
+    # PATCH-17（2026-12-03 用户指令）："止损-5% 改成 盈利后 下跌到成本*2%"
+    # 语义：持仓期内最高价曾达 成本×(1+arm_pct) 视为"盈利确立"，此后价格回落至
+    # 成本×(1+floor_pct) 即整仓清仓，锁定利润；未盈利过的仓位仍保留 -5% 硬止损兜底。
+    _tr = (rules.get('trail') or {})
+    if _tr.get('enable') and cost_avg > 0:
+        _since = str(_tr.get('since') or '')
+        _day = datetime.datetime.now().strftime('%Y-%m-%d')
+        if not _since or _day >= _since:
+            _peak = float(h.get('peak') or 0)
+            _arm = float(_tr.get('arm_pct', 3.0)) / 100.0
+            _floor = float(_tr.get('floor_pct', 2.0)) / 100.0
+            _weak, _wdet = _trail_weak(h, price, (q or {}), _tr)
+            _pmode = str(_tr.get('peak_mode') or '')
+            if _pmode == 'auto':
+                # 2026-12-08 用户新口径：盈利后按「后续 3 天还有没有上涨空间」分流
+                #   有空间 → 最大盈利点跟踪：SL = max(峰值×(1-peak_drop), 成本×(1+breakeven))
+                #   无空间 → 回到成本×1.02 硬线，跌破立即锁 +2%
+                _up3_min = float(_tr.get('up3_min_pct', 2.0))
+                _tp = float(h.get('tp') or 0) or cost_avg * 1.10
+                _space = ((_tp / price - 1) * 100) if price > 0 else 0.0
+                _room = (_space >= _up3_min) and (not _weak)
+                if _peak >= cost_avg * (1 + _arm):
+                    if _room:
+                        _drop = float(_tr.get('peak_drop_pct', 3.0)) / 100.0
+                        _be = float(_tr.get('breakeven_pct', 2.0)) / 100.0
+                        _trail_sl = max(_peak * (1 - _drop), cost_avg * (1 + _be))
+                        if price <= _trail_sl:
+                            return '峰值跟踪止损(峰值%+.1f%%→现%+.1f%%·3日空间%.1f%%·线%.2f)' % (
+                                (_peak / cost_avg - 1) * 100, (price / cost_avg - 1) * 100, _space, _trail_sl)
+                    elif price <= cost_avg * (1 + _floor):
+                        return '无3日空间·成本+2%%锁利(峰值%+.1f%%→现%+.1f%%·3日空间%.1f%%)' % (
+                            (_peak / cost_avg - 1) * 100, (price / cost_avg - 1) * 100, _space)
+            elif not _tr.get('require_weak', True):
+                _weak, _wdet = True, '硬止损线·不看均线'
+            if _pmode != 'auto' and _peak >= cost_avg * (1 + _arm) and _weak:
+                if str(_tr.get('mode') or 'full') == 'half':
+                    # 分批版（2026-12-03 16:00 用户同意）：首触 成本+2% 只卖一半，
+                    # 剩余半仓止损上移到成本线（保本），继续跑 ×1.10 止盈。
+                    if not h.get('trail_half_done') and price <= cost_avg * (1 + _floor):
+                        return '盈利回撤锁利-半仓(峰值%+.1f%%→现%+.1f%%·%s)' % (
+                            (_peak / cost_avg - 1) * 100, (price / cost_avg - 1) * 100, _wdet)
+                    if h.get('trail_half_done') and price <= cost_avg:
+                        return '锁利半仓后回落至成本线(保本清余仓)'
+                elif price <= cost_avg * (1 + _floor):
+                    return '盈利回撤锁利(峰值%+.1f%%→现%+.1f%%·%s)' % (
+                        (_peak / cost_avg - 1) * 100, (price / cost_avg - 1) * 100, _wdet)
     if rules.get('stop_loss') and h['sl'] > 0 and price <= h['sl']:
         return '止损'
     # 2026-11-26 用户指令：周五正常买卖，本条默认关闭（rules.friday_close=false）
@@ -967,6 +1313,11 @@ def run_once(dry=False):
         return {'skipped': 'rollback', 'trades': len(trades), 'seen': prev_cnt}
     counts[day] = total_cnt
     state['counts'] = counts
+    # PATCH-16（2026-12-03）空窗补算：容器回收会让守卫断档（今日 68 分钟 + 18 分钟两次），
+    # 断档期内的止损/止盈触价无人处理，事后必须留痕，避免"亏了不知道为什么"。
+    _prev_ts = float(state.get('last_run_ts') or 0)
+    _gap_min = ((time.time() - _prev_ts) / 60.0) if _prev_ts > 0 else 0.0
+    state['last_run_ts'] = time.time()
     # PATCH-16：lastGood 必须携带 compact/src/lock/owner，否则下一次比对时
     # 该快照会被 GitHub 上的旧非 compact 快照按「笔数优先」压掉（11-20 卖出丢失同源）
     state['lastGood'] = {'at': time.time(), 'd': d, 'compact': 1, 'src': SRC, 'lock': 1, 'owner': OWNER}
@@ -1000,6 +1351,20 @@ def run_once(dry=False):
     if not quotes:
         log('no quotes')
         return {'skipped': 'no_quotes'}
+    # PATCH-16 空窗触价核对（只读留痕，不追单）
+    if _gap_min >= 5:
+        _hits = []
+        for _h in holds:
+            _q = quotes.get(_h['code'][-6:]) or {}
+            _lo = float(_q.get('low') or 0)
+            _hi = float(_q.get('high') or 0)
+            if _h['sl'] > 0 and _lo and _lo <= _h['sl']:
+                _hits.append('%s %s 低点%.2f 曾破止损%.2f' % (_h['code'], _h.get('name') or '', _lo, _h['sl']))
+            if _h['tp'] > 0 and _hi and _hi >= _h['tp']:
+                _hits.append('%s %s 高点%.2f 曾触止盈%.2f' % (_h['code'], _h.get('name') or '', _hi, _h['tp']))
+        log('PATCH-16 空窗%.1f分钟（上次 %s）：%s'
+            % (_gap_min, time.strftime('%H:%M:%S', time.localtime(_prev_ts)),
+               '；'.join(_hits) if _hits else '区间内未触任何止损/止盈，无漏单'))
     # 大盘涨跌幅（用于「跑输大盘」判定）
     idx_pct = None
     try:
@@ -1018,6 +1383,71 @@ def run_once(dry=False):
     actions = []
     dec_rows = []
     new_pend = {}
+    # PATCH-17：持仓期峰值跟踪（每日 high 与实时价取大），供盈利回撤锁利用
+    peaks = state.get('peaks') or {}
+    try:
+        for _k, _v in (load_cloud_peaks() or {}).items():
+            if float(_v or 0) > float(peaks.get(_k) or 0):
+                peaks[_k] = _v
+    except Exception:
+        pass
+    _codes_now = set(x['code'] for x in holds)
+    peaks = {k: v for k, v in peaks.items() if k in _codes_now}
+    for h in holds:
+        q = quotes.get(h['code'][-6:])
+        if not q:
+            continue
+        try:
+            _hi = max(float(q.get('high') or 0), float(q.get('now') or 0), float(peaks.get(h['code']) or 0))
+        except Exception:
+            _hi = float(peaks.get(h['code']) or 0)
+        peaks[h['code']] = round(_hi, 3)
+        h['peak'] = _hi
+    state['peaks'] = peaks
+    try:
+        save_cloud_peaks(peaks)
+    except Exception as _e:
+        log('peaks 保存异常：%s' % _e)
+    # PATCH-19（2026-12-03 17:20 用户定稿）：从未盈利过（峰值<成本×1.03）的仓位，
+    # 硬止损由 −5% 收到 −3%，压平均亏损；已盈利过的仓位走 trail 三闸，不受此条影响。
+    _hs = c.get('hard_sl') or {}
+    if _hs.get('enable') and str(_hs.get('since') or '') <= day:
+        for h in holds:
+            if h['qty'] <= 0 or h.get('trail_half_done'):
+                continue
+            _ca = h['cost'] / h['qty']
+            _pk = float(h.get('peak') or 0)
+            if _pk < _ca * (1 + float(_hs.get('arm_pct', 3.0)) / 100.0):
+                _newsl = round(_ca * (1 - float(_hs.get('pct', 3.0)) / 100.0), 3)
+                if float(h.get('sl') or 0) < _newsl:
+                    log('PATCH-19 硬止损收紧 %s %.3f -> %.3f（未盈利过，成本-%.0f%%）'
+                        % (h['code'], h['sl'], _newsl, float(_hs.get('pct', 3.0))))
+                    h['sl'] = _newsl
+    # PATCH-17b 半仓锁利后的保本止损：已卖半仓的票，止损上移到成本价
+    th = state.get('trail_half') or {}
+    th = {k: v for k, v in th.items() if k in _codes_now}
+    for h in holds:
+        _v = th.get(h['code'])
+        if _v:
+            _c = float(_v.get('sl') or _v.get('cost') or 0)
+            if _c > 0:
+                h['trail_half_done'] = True
+                if float(h.get('sl') or 0) < _c:
+                    h['sl'] = round(_c, 3)
+    state['trail_half'] = th
+
+    # PATCH-18 满仓换股：先算是否有买区票 + 弱票可换
+    _swap_code, _swap_why = (None, '')
+    try:
+        if len(holds) >= int((c.get('max_hold') or 3)):
+            _swap_code, _swap_why = pick_swap(holds, get_quotes([s['code'] for s in (json.load(io.open(os.path.join(BASE, 'short_term_rec.json'), encoding='utf-8')).get('stocks') or [])] + [h['code'] for h in holds]), state, c, day, bought_today=set(lots_today.keys()))
+            if _swap_code:
+                log('PATCH-18 换股候选：卖出 %s（%s）' % (_swap_code, _swap_why))
+            elif _swap_why:
+                log('PATCH-18 换股未触发：%s' % _swap_why)
+    except Exception as e:
+        log('PATCH-18 换股计算异常：%s' % e)
+
     for h in holds:
         q = quotes.get(h['code'][-6:])
         if not q:
@@ -1027,7 +1457,7 @@ def run_once(dry=False):
         _rt = 0.0
         _sc = 0
         _det = []
-        reason = decide(h, price, hm, is_friday, day, c.get('rules', {}), c.get('intraday') or {})
+        reason = decide(h, price, hm, is_friday, day, c.get('rules', {}), c.get('intraday') or {}, q=q)
         # 2026-11-24：无硬规则触发时，再跑一次「预判下行」技术卖出（浮亏/浮盈都会卖）
         pcfg = c.get('predict') or {}
         if not reason and pcfg.get('enable'):
@@ -1039,6 +1469,8 @@ def run_once(dry=False):
                         % (h['code'], _sc, _rt * 100, '/'.join(_det)))
             except Exception as e:
                 log('  predict fail %s: %s' % (h['code'], e))
+        if not reason and _swap_code and h['code'] == _swap_code:
+            reason = '换股腾位(%s)' % _swap_why
         pct = (price / cost_avg - 1) * 100 if cost_avg else 0
         intra = c.get('intraday') or {}
         note = ''
@@ -1078,11 +1510,16 @@ def run_once(dry=False):
                     _ratio = float(_rt or 1.0)
                 except Exception:
                     _ratio = 1.0
+            elif reason.startswith('盈利回撤锁利-半仓'):
+                _ratio = float((c.get('rules', {}).get('trail') or {}).get('sell_ratio', 0.34))
             _q = float(h['qty'])
             if _ratio < 1.0:
                 _q = float(int(_q * _ratio / 100) * 100)   # 整手向下
                 if _q <= 0:
                     _q = min(100.0, float(h['qty']))
+                # 2026-12-03 17:40：锁利只卖 1/3，剩余必须留足 1 手，否则退化为半仓
+                if float(h['qty']) - _q < 100:
+                    _q = max(100.0, float(h['qty']) - 100)
             actions.append({'h': h, 'price': price, 'reason': reason, 'qty': _q})
         else:
             new_pend[key] = {'reason': reason, 'cnt': cnt, 'at': time.time()}
@@ -1190,6 +1627,30 @@ def run_once(dry=False):
     # 记录本日已卖出代码，防止旧快照回滚后被重复卖出
     try:
         st = load_state()
+        _th = st.get('trail_half') or {}
+        for a in actions:
+            if str(a.get('reason') or '').startswith('盈利回撤锁利-半仓'):
+                _h = a['h']
+                _ca = (_h['cost'] / _h['qty']) if _h['qty'] else 0
+                _px0 = float(a.get('price') or _ca)
+                # 保本止损：仍在成本上方→成本线；已跌破成本→给剩余半仓 1% 缓冲，避免下一轮瞬清
+                _sl0 = round(_ca, 3) if _px0 >= _ca else round(_px0 * 0.99, 3)
+                _th[_h['code']] = {'cost': round(_ca, 3), 'sl': _sl0,
+                                   'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
+                                   'qty_sold': a.get('qty')}
+                log('PATCH-17b 半仓锁利登记 %s 成本%.3f 剩余仓止损上移至成本线' % (_h['code'], _ca))
+        st['trail_half'] = _th
+        for a in actions:
+            if str(a.get('reason') or '').startswith('换股腾位'):
+                sw = st.get('swap_done') or {}
+                _lst = sw.get(day)
+                if isinstance(_lst, str):
+                    _lst = [{'code': _lst, 'at': 0}]
+                _lst = list(_lst or [])
+                _lst.append({'code': a['h']['code'], 'at': time.time()})
+                sw[day] = _lst
+                st['swap_done'] = sw
+                log('PATCH-18 今日换股第 %d 次：卖出 %s' % (len(_lst), a['h']['code']))
         sold = st.get('sold') or {}
         lst = list(sold.get(day) or [])
         for a in actions:
