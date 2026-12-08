@@ -1,6 +1,6 @@
 /* 离线缓存：HTML/JSON 永不落缓存，静态资源 network-first 兜底 */
-var VER='20261208g';
-var CACHE='sp-v3-20261208g';
+var VER='20261208h';
+var CACHE='sp-v3-20261208h';
 var STATIC = [
   './manifest.json',
   './icons/icon-192.png',
