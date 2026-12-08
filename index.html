@@ -1424,6 +1424,9 @@ function refreshHoldings(){
     var lcTxt=lp?((lc>=0?'+':'')+lc.toFixed(2)+'%'):'', lcCol=lp?(lc>=0?'color:#d32f2f;':'color:#2e7d32;'):'';
     var tp=s[h.code]&&s[h.code].tp?parseFloat(s[h.code].tp):cost*1.10;
     var sl=s[h.code]&&s[h.code].sl?parseFloat(s[h.code].sl):_slOf(cost,lp||0,0,h.code);
+    /* 2026-12-08：止损线标注口径——有3日空间=峰值跟踪，无空间=成本+2%锁利 */
+    var _rmTag='';
+    if(lp&&cost>0&&lp>=cost*1.02){ var _rm=_slRoom(h.code,cost,lp); _rmTag=_rm.room?' ·峰值跟踪':' ·成本+2%锁利'; }
     var tpPct=((tp-cost)/cost*100).toFixed(1), slPct=((sl-cost)/cost*100).toFixed(1);
     var pc0=_lastPrev[h.code];
     var tdyTxt='--', tdyCol='color:#999;font-weight:700;';
@@ -1442,7 +1445,7 @@ function refreshHoldings(){
       '<div class="h-row">成本 <b>¥'+cost.toFixed(2)+'</b> · 现价 <b class="price" data-code="'+h.code+'">'+(lp?'¥'+lp.toFixed(2):'--')+'</b> <span class="chg" data-code="'+h.code+'" style="'+lcCol+'">'+lcTxt+'</span></div>'+
       '<div class="h-row">📅 今日盈亏：<b id="tdy_'+h.code+'" style="'+tdyCol+'">'+tdyTxt+'</b>'+(pc0?' <span style="color:#999;font-size:12px;">（昨收 ¥'+pc0.toFixed(2)+'）</span>':'')+'</div>'+
       '<div class="h-row">📈 止盈线：<b style="color:#2e7d32;" data-edit="'+h.code+':tp" title="点击修改">¥'+tp.toFixed(2)+'（+'+tpPct+'%）</b></div>'+
-      '<div class="h-row">🛡 止损线：<b style="color:#c62828;" data-edit="'+h.code+':sl" title="点击修改">¥'+sl.toFixed(2)+'（'+slPct+'%）</b></div>'+
+      '<div class="h-row">🛡 止损线：<b style="color:#c62828;" data-edit="'+h.code+':sl" title="点击修改">¥'+sl.toFixed(2)+'（'+slPct+'%）</b><span style="font-size:12px;color:#777;">'+_rmTag+'</span></div>'+
       '<div class="h-pnl" id="pnl_'+h.code+'">--</div>'+
       '<div class="h-vol" data-volcode="'+h.code+'"></div>'+
       '<div class="h-adv" id="adv_'+h.code+'">'+holdAdviceHtml(_a, cost, h.qty, lp)+'</div></div>';
@@ -2301,7 +2304,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261208i';
+  var BUILD='20261208j';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2521,7 +2524,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-08 15:05"></script>
+<script src="./update-check.js" data-page-upd="2026-12-08 15:08"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
