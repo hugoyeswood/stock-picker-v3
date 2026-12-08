@@ -1,20 +1,20 @@
 {
- "ts": 1796712159565,
+ "ts": 1796712342611,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3464.14,
- "mv": 5188.0,
+ "mv": 5184.0,
  "replay_cash": 3464.14,
- "total": 8652.14,
- "totalPnl": -1347.86,
+ "total": 8648.14,
+ "totalPnl": -1351.86,
  "holdings": [
   {
    "code": "sh605208",
    "name": "永茂泰",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.19,
-   "mv": 2038.0
+   "last_price": 10.17,
+   "mv": 2034.0
   },
   {
    "code": "sz002908",
@@ -26,6 +26,6 @@
   }
  ],
  "trades_n": 16,
- "updated": "2026-12-08 14:42",
+ "updated": "2026-12-08 14:45",
  "_source": "guard_state.replay"
 }
