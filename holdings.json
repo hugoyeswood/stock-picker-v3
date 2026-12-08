@@ -1,39 +1,39 @@
 {
- "ts": 1796695695034,
+ "ts": 1796697114348,
  "ver": 3,
  "principal": 10000.0,
  "cash": 707.55,
- "mv": 7767.0,
+ "mv": 7772.0,
  "replay_cash": 707.55,
- "total": 8474.55,
- "totalPnl": -1525.45,
+ "total": 8479.55,
+ "totalPnl": -1520.45,
  "holdings": [
   {
    "code": "sh605208",
    "name": "永茂泰",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.01,
-   "mv": 2002.0
+   "last_price": 10.0,
+   "mv": 2000.0
   },
   {
    "code": "sz000798",
    "name": "中水渔业",
    "qty": 300,
    "cost": 9.057,
-   "last_price": 8.95,
-   "mv": 2685.0
+   "last_price": 9.04,
+   "mv": 2712.0
   },
   {
    "code": "sz002908",
    "name": "德生科技",
    "qty": 500,
    "cost": 6.11,
-   "last_price": 6.16,
-   "mv": 3080.0
+   "last_price": 6.12,
+   "mv": 3060.0
   }
  ],
  "trades_n": 15,
- "updated": "2026-12-08 10:08",
+ "updated": "2026-12-08 10:31",
  "_source": "guard_state.replay"
 }
