@@ -213,7 +213,7 @@
   <button class="tab-btn active" data-tab="tabRec">📈 今日推荐</button>
   <button class="tab-btn" data-tab="tabCand">⭐ 特别关注</button>
   <button class="tab-btn" data-tab="tabHold">📊 我的持仓</button>
-  <button class="tab-btn" data-tab="tabFund">💰 资金账户</button>
+  <button class="tab-btn" data-tab="tabFav">📌 自选股</button>
   <a class="tab-btn" href="plan-202612.html" style="text-decoration:none;">📅 12月计划</a>
 </div>
 <div class="search-box">
@@ -276,23 +276,35 @@
   <div class="h-hint">点击标的名查看详情与买卖建议 · 模拟交易仅记录本地，不构成投资建议</div>
 </div>
 </div>
-<div class="tab-page" id="tabFund">
-
-<div class="card wallet">
-  <div class="card-top"><div class="name">资金账户</div>
-    <div class="w-total">当前可用 <b>¥1000.00</b></div></div>
-  <div class="w-rows"><div class="w-row"><span class="w-date">2026-10-31</span><span class="w-amt">+¥1000.00</span><span class="w-note">初始转入</span></div></div>
-  <div class="w-hint">要转入资金？本地运行 <b>python add_fund.py</b>，然后重新部署即可。</div>
-  <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #e5e5e5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;">
-    <span style="color:#555;">模拟本金</span>
-    <input id="priInput" type="number" min="100" step="100" style="width:120px;padding:7px;border:1px solid #ddd;border-radius:8px;font-size:13px;">
-    <button id="priBtn" style="padding:7px 14px;border:0;border-radius:8px;background:#1a237e;color:#fff;font-size:13px;">保存本金</button>
-    <span style="color:#888;font-size:12px;">只改本机模拟本金，不动持仓成本</span>
+<style>#tabFav .sw-item button{min-height:34px;}#tabFav .sw-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}</style>
+<div class="tab-page" id="tabFav">
+<div class="card">
+  <div class="card-top"><div class="name">📌 我的自选股</div><div class="st-date" id="swMeta">--</div></div>
+  <div style="display:flex;gap:8px;margin:8px 0 8px;">
+    <input id="swInput" type="text" inputmode="text" placeholder="代码或名称，如 600354 / 敦煌种业" style="flex:1;min-width:0;min-height:44px;padding:9px 11px;border:1px solid #dcdcdc;border-radius:9px;font-size:14px;">
+    <button id="swAddBtn" style="flex:0 0 auto;min-height:44px;padding:0 16px;border:0;border-radius:9px;background:#1a237e;color:#fff;font-size:14px;font-weight:700;">＋ 加自选</button>
   </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+    <button class="sw-q" data-swq="rec" style="min-height:40px;padding:0 12px;border:1px solid #c5cae9;border-radius:18px;background:#e8eaf6;color:#283593;font-size:12.5px;">⬇️ 今日推荐</button>
+    <button class="sw-q" data-swq="hold" style="min-height:40px;padding:0 12px;border:1px solid #c5e1a5;border-radius:18px;background:#f1f8e9;color:#33691e;font-size:12.5px;">⬇️ 持仓</button>
+    <button class="sw-q" data-swq="cand" style="min-height:40px;padding:0 12px;border:1px solid #ffe0b2;border-radius:18px;background:#fff8e1;color:#e65100;font-size:12.5px;">⬇️ 候选池</button>
+    <button class="sw-q" data-swq="clear" style="min-height:40px;padding:0 12px;border:1px solid #e0e0e0;border-radius:18px;background:#fafafa;color:#616161;font-size:12.5px;">🧹 清空</button>
+  </div>
+  <div id="swList"><div class="h-empty">还没有自选股：上面输入代码，或点「今日推荐 / 持仓」一键导入</div></div>
+  <div class="h-hint">自选股只存本机浏览器，不进推荐名单、不占仓位额度；点「买 / 卖」仍走云端实时价与全部风控闸门。</div>
+</div>
+<div class="card">
+  <div class="card-top"><div class="name">⚙️ 账户设置</div><div class="st-date">模拟本金 · 长期盈亏基准</div></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:8px;">
+    <span style="color:#555;">模拟本金</span>
+    <input id="priInput" type="number" min="100" step="100" style="width:120px;min-height:40px;padding:7px;border:1px solid #ddd;border-radius:8px;font-size:13px;">
+    <button id="priBtn" style="min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#1a237e;color:#fff;font-size:13px;">保存本金</button>
+  </div>
+  <div class="h-hint">可用资金点页面顶部「可用资金」数字即可改；本金只影响长期盈亏基准，不动持仓成本与成交。</div>
 </div>
 </div>
 <div class="foot">状态依据：现价 vs 20日均线、离5日均线远近；买入区间=现价与MA5之间。<br>
-资金账户：本地 python add_fund.py 转入资金后重新部署 · 添加到主屏幕即可像App一样用 · 每天收盘后自动更新<br>
+自选股：本机浏览器保存 · 添加到主屏幕即可像App一样用 · 每天收盘后自动更新<br>
 <span id="selfCheck">自检中...</span></div>
 <script>
 
@@ -2223,7 +2235,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261208e';
+  var BUILD='20261208f';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2284,7 +2296,161 @@ function sellAll(code,name,price){
   setInterval(checkVer, 60000);
 })();
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-08 13:22"></script>
+<script>
+/* ===== 📌 自选股（2026-12-08：原「💰 资金账户」标签页改造；资金数据仍看页面顶部面板） ===== */
+var SW_KEY = 'spv3_selfWatch';
+function swLoad(){ try{ var a=JSON.parse(localStorage.getItem(SW_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function swSave(a){ try{ localStorage.setItem(SW_KEY, JSON.stringify((a||[]).slice(0,50))); }catch(e){} }
+function swHas(c){ return swLoad().some(function(x){ return x && x.code===c; }); }
+function swAdd(code,name,px){
+  try{ code = normCode(code); }catch(e){}
+  if(!code || swHas(code)) return false;
+  var a=swLoad(); a.push({code:code,name:name||code,px:(+px)||0,at:Date.now()}); swSave(a); return true;
+}
+function swDel(code){ swSave(swLoad().filter(function(x){ return x && x.code!==code; })); }
+function swShort(ts){ var d=new Date(ts||Date.now()); function z(n){ return (n<10?'0':'')+n; } return z(d.getMonth()+1)+'-'+z(d.getDate()); }
+function swFmt(ts){ var d=new Date(ts||Date.now()); function z(n){ return (n<10?'0':'')+n; } return (d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()); }
+function swRow(x){
+  var lp=0; try{ lp=(_lastPrice && _lastPrice[x.code])||0; }catch(e){}
+  var pxTxt = lp ? ('¥'+lp.toFixed(2)) : (x.px ? ('¥'+(+x.px).toFixed(2)) : '¥--');
+  var sub='';
+  if(lp && x.px){
+    var r=(lp/x.px-1)*100;
+    sub = '自选后 <b style="color:'+(r>=0?'#d32f2f':'#2e7d32')+';">'+(r>=0?'+':'')+r.toFixed(2)+'%</b>';
+  } else {
+    sub = '加入 '+swShort(x.at);
+  }
+  return '<div class="sw-item" data-swrow="'+escHtml(x.code)+'" style="padding:10px 0;border-bottom:1px dashed #ececec;">'
+    + '<div style="display:flex;align-items:baseline;gap:7px;">'
+    +   '<b style="color:#1a237e;font-size:15px;">'+escHtml(x.name||x.code)+'</b>'
+    +   '<span style="font-size:11px;color:#8a929b;">'+escHtml(x.code)+'</span>'
+    +   '<span class="price" data-code="'+escHtml(x.code)+'" style="margin-left:auto;font-size:16px;font-weight:700;color:#333;">'+pxTxt+'</span>'
+    +   '<span class="chg" data-code="'+escHtml(x.code)+'" style="font-size:12px;min-width:54px;text-align:right;color:#8a929b;">--</span>'
+    + '</div>'
+    + '<div style="display:flex;align-items:center;gap:6px;margin-top:6px;">'
+    +   '<span class="sw-meta" title="加入 '+swFmt(x.at)+(x.px?(' @'+(+x.px).toFixed(2)):'')+'" style="flex:1;min-width:0;font-size:11px;color:#9aa3ad;line-height:1.4;">'+sub+'</span>'
+    +   '<span style="flex:0 0 auto;display:inline-flex;gap:6px;align-items:center;">'
+    +     qaBtns(x.code, x.name||x.code, 0, true)
+    +     '<button data-swdel="'+escHtml(x.code)+'" style="padding:5px 9px;font-size:12px;border:0;border-radius:8px;background:#eceff1;color:#546e7a;">删</button>'
+    +   '</span>'
+    + '</div></div>';
+}
+function swRender(){
+  var box=document.getElementById('swList'); if(!box) return;
+  var a=swLoad(); var meta=document.getElementById('swMeta');
+  if(meta) meta.textContent = a.length ? (a.length+' 只 · 本机保存') : '空';
+  if(!a.length){ box.innerHTML='<div class="h-empty">还没有自选股：上面输入代码/名称，或点「今日推荐 / 持仓 / 候选池」一键导入</div>'; return; }
+  var h=''; for(var i=0;i<a.length;i++) h+=swRow(a[i]);
+  box.innerHTML=h;
+  try{ _priceMap=null; }catch(e){}
+  try{ if(typeof refreshRealtime==='function') refreshRealtime(); }catch(e){}
+}
+function swImport(kind){
+  if(kind==='clear'){
+    if(!swLoad().length){ uiAlert('自选股已经是空的'); return; }
+    uiConfirm('清空全部自选股？（不动持仓、不动推荐名单）', function(){ swSave([]); swRender(); });
+    return;
+  }
+  if(kind==='hold'){
+    var n=0; try{ (getHoldings()||[]).forEach(function(h){ if(h&&swAdd(h.code,h.name||h.code,0)) n++; }); }catch(e){}
+    swRender(); uiAlert(n?('已加入 '+n+' 只持仓'):'持仓都已经在自选里了'); return;
+  }
+  var f = (kind==='rec') ? './short_term_rec.json' : './candidates.json';
+  fetch(f+'?ts='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+    var arr=(d && (d.stocks||d.candidates||d.list))||[]; var n=0;
+    var cap = (kind==='rec')?10:20;
+    for(var i=0;i<arr.length && i<cap;i++){
+      var s=arr[i]; if(!s||!s.code) continue;
+      if(swAdd(s.code, s.name, s.price||s.entry||0)) n++;
+    }
+    swRender(); uiAlert(n?('已加入 '+n+' 只'):'这些都已经在自选里了');
+  }).catch(function(){ uiAlert('读取数据失败，请稍后重试'); });
+}
+function swResolve(q, cb){
+  var s=String(q||'').replace(/\s+/g,''); if(!s) return;
+  if(/^(sh|sz|bj)?\d{6}$/i.test(s)){
+    var code=normCode(s);
+    if(swHas(code)){ uiAlert('「'+code+'」已经在自选里'); return; }
+    var cb2='swq'+Date.now();
+    window[cb2]=function(){
+      var d=window['v_'+code], nm=code, px=0;
+      try{ if(d&&typeof d==='string'){ var p=d.split('~'); nm=p[1]||code; px=parseFloat(p[3])||0; } }catch(e){}
+      cb(code,nm,px); try{ delete window[cb2]; }catch(e){}
+    };
+    var sc=document.createElement('script'); sc.src='https://qt.gtimg.cn/q='+code;
+    sc.onload=function(){ try{ window[cb2](); }catch(e){} if(sc.parentNode) sc.parentNode.removeChild(sc); };
+    sc.onerror=function(){ cb(code,code,0); if(sc.parentNode) sc.parentNode.removeChild(sc); };
+    document.body.appendChild(sc); return;
+  }
+  var cb3='sws'+Date.now();
+  window[cb3]=function(){
+    var raw=window.v_hint||''; var hit=null;
+    String(raw).split('^').forEach(function(it){ var p=it.split('~'); if(!hit && p.length>=5 && p[4] && p[4].indexOf('GP')===0){ hit={code:p[0]+p[1],name:p[2]}; } });
+    try{ delete window[cb3]; }catch(e){}
+    if(!hit){ uiAlert('没搜到「'+s+'」，可直接输入 6 位代码'); return; }
+    if(swHas(hit.code)){ uiAlert('「'+hit.name+'」已经在自选里'); return; }
+    var cb4='swp'+Date.now();
+    window[cb4]=function(){
+      var d=window['v_'+hit.code], px=0;
+      try{ if(d&&typeof d==='string') px=parseFloat(d.split('~')[3])||0; }catch(e){}
+      cb(hit.code,hit.name,px); try{ delete window[cb4]; }catch(e){}
+    };
+    var sc2=document.createElement('script'); sc2.src='https://qt.gtimg.cn/q='+hit.code;
+    sc2.onload=function(){ try{ window[cb4](); }catch(e){} if(sc2.parentNode) sc2.parentNode.removeChild(sc2); };
+    sc2.onerror=function(){ cb(hit.code,hit.name,0); if(sc2.parentNode) sc2.parentNode.removeChild(sc2); };
+    document.body.appendChild(sc2);
+  };
+  var s1=document.createElement('script'); s1.src='https://smartbox.gtimg.cn/s3/?v=2&q='+encodeURIComponent(s)+'&t=all';
+  s1.onload=function(){ try{ window[cb3](); }catch(e){} if(s1.parentNode) s1.parentNode.removeChild(s1); };
+  s1.onerror=function(){ uiAlert('搜索失败，请直接输入 6 位代码'); if(s1.parentNode) s1.parentNode.removeChild(s1); };
+  document.body.appendChild(s1);
+}
+function swDoAdd(){
+  var inp=document.getElementById('swInput'); if(!inp) return;
+  var v=inp.value; if(!v || !String(v).trim()){ uiAlert('请输入代码或名称'); return; }
+  swResolve(v, function(code,name,px){
+    if(swAdd(code,name,px)){ inp.value=''; inp.blur(); swRender(); }
+    else { uiAlert('「'+(name||code)+'」已经在自选里'); }
+  });
+}
+document.addEventListener('click', function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var d=t.closest('[data-swdel]');
+  if(d){ swDel(d.getAttribute('data-swdel')); swRender(); e.preventDefault(); return; }
+  var q=t.closest('[data-swq]');
+  if(q){ swImport(q.getAttribute('data-swq')); e.preventDefault(); }
+}, false);
+document.addEventListener('keydown', function(e){
+  if(e.key==='Enter' && e.target && e.target.id==='swInput'){ e.preventDefault(); swDoAdd(); }
+});
+function swBoot(){
+  var btn=document.getElementById('swAddBtn'); if(btn) btn.onclick=swDoAdd;
+  swRender();
+  try{
+    if(!localStorage.getItem('spv3_swSeeded')){
+      fetch('./short_term_rec.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(function(d){
+        var a=swLoad(); (d.stocks||[]).forEach(function(s){ if(s&&s.code && !a.some(function(x){ return x.code===s.code; })) a.push({code:s.code,name:s.name,px:(+s.price)||0,at:Date.now()}); });
+        swSave(a); localStorage.setItem('spv3_swSeeded','1'); swRender();
+      }).catch(function(){ try{ localStorage.setItem('spv3_swSeeded','1'); }catch(e){} });
+    }
+  }catch(e){}
+}
+function swTickSub(){
+  var box=document.getElementById('swList'); if(!box) return;
+  var a=swLoad();
+  for(var i=0;i<a.length;i++){
+    var x=a[i], lp=0; try{ lp=_lastPrice[x.code]||0; }catch(e){}
+    var el=box.querySelector('.sw-item[data-swrow="'+x.code+'"] .sw-meta'); if(!el) continue;
+    if(lp && x.px){
+      var r=(lp/x.px-1)*100;
+      el.innerHTML='自选后 <b style="color:'+(r>=0?'#d32f2f':'#2e7d32')+';">'+(r>=0?'+':'')+r.toFixed(2)+'%</b>';
+    }
+  }
+}
+setInterval(function(){ if(document.hidden) return; try{ swTickSub(); }catch(e){} }, 3000);
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
+</script>
+<script src="./update-check.js" data-page-upd="2026-12-08 14:35"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
