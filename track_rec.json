@@ -1,143 +1,6 @@
 {
  "days": [
   {
-   "date": "2026-12-02",
-   "stocks": [
-    {
-     "code": "sh600237",
-     "name": "铜峰电子",
-     "entry": 7.52,
-     "close": 7.59,
-     "day1_close": null,
-     "chg": 0.93,
-     "score": 11,
-     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz002212",
-     "name": "天融信",
-     "entry": 5.78,
-     "close": 6.23,
-     "day1_close": null,
-     "chg": 7.79,
-     "score": 10,
-     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sh601975",
-     "name": "招商南油",
-     "entry": 3.7,
-     "close": 3.58,
-     "day1_close": null,
-     "chg": -3.24,
-     "score": 10,
-     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
-     "gate_ok": 1
-    }
-   ],
-   "note": "收盘价回填（12-03 08:25）：3只收盘 7.59/6.23/22.58，等权+3.07%；招商南油破位淘汰 3.58(-3.24%)"
-  },
-  {
-   "date": "2026-12-01",
-   "stocks": [
-    {
-     "code": "sh603387",
-     "name": "基蛋生物",
-     "entry": 8.64,
-     "close": 8.49,
-     "day1_close": null,
-     "chg": -1.74,
-     "score": 9,
-     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz002041",
-     "name": "登海种业",
-     "entry": 8.56,
-     "close": 8.48,
-     "day1_close": null,
-     "chg": -0.93,
-     "score": 9,
-     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sh603090",
-     "name": "宏盛股份",
-     "entry": 27.87,
-     "close": 27.58,
-     "day1_close": null,
-     "chg": -1.04,
-     "score": 9,
-     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
-     "gate_ok": 1
-    }
-   ]
-  },
-  {
-   "date": "2026-11-26",
-   "stocks": [
-    {
-     "code": "sh601116",
-     "name": "三江购物",
-     "entry": 8.61,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz002103",
-     "name": "广博股份",
-     "entry": 5.88,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz000100",
-     "name": "TCL科技",
-     "entry": 4.92,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 0
-    },
-    {
-     "code": "sz000525",
-     "name": "红太阳",
-     "entry": 4.26,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 1
-    },
-    {
-     "code": "sz002321",
-     "name": "华英农业",
-     "entry": 1.78,
-     "close": null,
-     "day1_close": null,
-     "chg": null,
-     "score": 9,
-     "src": "2026-11-26 07:33 收盘选股（门槛8）",
-     "gate_ok": 1
-    }
-   ]
-  },
-  {
    "date": "2026-11-16",
    "stocks": [
     {
@@ -513,6 +376,143 @@
    ]
   },
   {
+   "date": "2026-11-26",
+   "stocks": [
+    {
+     "code": "sh601116",
+     "name": "三江购物",
+     "entry": 8.61,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz002103",
+     "name": "广博股份",
+     "entry": 5.88,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz000100",
+     "name": "TCL科技",
+     "entry": 4.92,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 0
+    },
+    {
+     "code": "sz000525",
+     "name": "红太阳",
+     "entry": 4.26,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz002321",
+     "name": "华英农业",
+     "entry": 1.78,
+     "close": null,
+     "day1_close": null,
+     "chg": null,
+     "score": 9,
+     "src": "2026-11-26 07:33 收盘选股（门槛8）",
+     "gate_ok": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "stocks": [
+    {
+     "code": "sh603387",
+     "name": "基蛋生物",
+     "entry": 8.64,
+     "close": 8.49,
+     "day1_close": null,
+     "chg": -1.74,
+     "score": 9,
+     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz002041",
+     "name": "登海种业",
+     "entry": 8.56,
+     "close": 8.48,
+     "day1_close": null,
+     "chg": -0.93,
+     "score": 9,
+     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sh603090",
+     "name": "宏盛股份",
+     "entry": 27.87,
+     "close": 27.58,
+     "day1_close": null,
+     "chg": -1.04,
+     "score": 9,
+     "src": "2026-12-01 08:25 开市前选股（门槛8·防守期，盘中 11:32 中联重科换宏盛）",
+     "gate_ok": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "stocks": [
+    {
+     "code": "sh600237",
+     "name": "铜峰电子",
+     "entry": 7.52,
+     "close": 7.59,
+     "day1_close": null,
+     "chg": 0.93,
+     "score": 11,
+     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sz002212",
+     "name": "天融信",
+     "entry": 5.78,
+     "close": 6.23,
+     "day1_close": null,
+     "chg": 7.79,
+     "score": 10,
+     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
+     "gate_ok": 1
+    },
+    {
+     "code": "sh601975",
+     "name": "招商南油",
+     "entry": 3.7,
+     "close": 3.58,
+     "day1_close": null,
+     "chg": -3.24,
+     "score": 10,
+     "src": "2026-12-02 08:30 开市前选股（门槛8·防守期）",
+     "gate_ok": 1
+    }
+   ],
+   "note": "收盘价回填（12-03 08:25）：3只收盘 7.59/6.23/22.58，等权+3.07%；招商南油破位淘汰 3.58(-3.24%)"
+  },
+  {
    "date": "2026-12-03",
    "src": "2026-12-03 08:30 开市前选股（门槛8·防守期）",
    "stocks": [
@@ -667,6 +667,44 @@
     }
    ],
    "note": "07:33 建仓前写入，收盘回填"
+  },
+  {
+   "date": "2026-12-09",
+   "stocks": [
+    {
+     "code": "sh603162",
+     "name": "海通发展",
+     "entry": 10.29,
+     "shares": 300,
+     "stop": 9.78,
+     "tp": 11.32,
+     "qty": "3手（300股）",
+     "close": 10.29,
+     "prev_close": null
+    },
+    {
+     "code": "sz002396",
+     "name": "星网锐捷",
+     "entry": 25.3,
+     "shares": 100,
+     "stop": 24.04,
+     "tp": 27.83,
+     "qty": "1手（100股）",
+     "close": 25.3,
+     "prev_close": null
+    },
+    {
+     "code": "sz002457",
+     "name": "青龙管业",
+     "entry": 10.37,
+     "shares": 300,
+     "stop": 9.85,
+     "tp": 11.41,
+     "qty": "3手（300股）",
+     "close": 10.37,
+     "prev_close": null
+    }
+   ]
   }
  ],
  "rows": [
@@ -751,5 +789,5 @@
    ]
   }
  ],
- "updated": "2026-12-09 07:45"
+ "updated": "2026-12-09 08:30"
 }
