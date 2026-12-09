@@ -1,20 +1,20 @@
 {
- "ts": 1796785440851,
+ "ts": 1796785579103,
  "ver": 3,
  "principal": 10000.0,
- "cash": 3551.45,
- "mv": 5197.0,
- "replay_cash": 3551.45,
- "total": 8748.45,
- "totalPnl": -1251.55,
+ "cash": 1020.4,
+ "mv": 7718.0,
+ "replay_cash": 1020.4,
+ "total": 8738.4,
+ "totalPnl": -1261.6,
  "holdings": [
   {
    "code": "sh605208",
    "name": "sh605208",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.34,
-   "mv": 2068.0
+   "last_price": 10.32,
+   "mv": 2064.0
   },
   {
    "code": "sz002457",
@@ -23,9 +23,17 @@
    "cost": 10.437,
    "last_price": 10.43,
    "mv": 3129.0
+  },
+  {
+   "code": "sz002396",
+   "name": "星网锐捷",
+   "qty": 100,
+   "cost": 25.311,
+   "last_price": 25.25,
+   "mv": 2525.0
   }
  ],
- "trades_n": 19,
- "updated": "2026-12-09 11:04",
+ "trades_n": 20,
+ "updated": "2026-12-09 11:06",
  "_source": "guard_state.replay"
 }
