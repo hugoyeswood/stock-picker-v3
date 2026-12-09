@@ -1,12 +1,12 @@
 {
- "ts": 1796780652681,
+ "ts": 1796780836521,
  "ver": 3,
  "principal": 10000.0,
  "cash": 479.68,
- "mv": 8340.0,
+ "mv": 8360.0,
  "replay_cash": 479.68,
- "total": 8819.68,
- "totalPnl": -1180.32,
+ "total": 8839.68,
+ "totalPnl": -1160.32,
  "holdings": [
   {
    "code": "sh605208",
@@ -21,19 +21,19 @@
    "name": "sz002908",
    "qty": 500,
    "cost": 6.11,
-   "last_price": 6.33,
-   "mv": 3165.0
+   "last_price": 6.31,
+   "mv": 3155.0
   },
   {
    "code": "sh603162",
    "name": "海通发展",
    "qty": 300,
    "cost": 10.187,
-   "last_price": 10.33,
-   "mv": 3099.0
+   "last_price": 10.43,
+   "mv": 3129.0
   }
  ],
  "trades_n": 16,
- "updated": "2026-12-09 09:44",
+ "updated": "2026-12-09 09:47",
  "_source": "guard_state.replay"
 }
