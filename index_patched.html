@@ -1951,7 +1951,7 @@ function renderShortTerm(j){
     if(raw===null||raw===undefined||raw==='') return;
     var n=parseFloat(raw);
     if(!isNaN(n)&&n>1e11){ var d=new Date(n); tsTxt=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
-    else if(!isNaN(n)&&n>100){ tsTxt=('0'+Math.floor(n/100)).slice(-2)+':'+('0'+Math.floor(n%100)).slice(-2); }
+    else if(/^\d{3,4}$/.test(String(raw).trim())){ tsTxt=('0'+Math.floor(n/100)).slice(-2)+':'+('0'+Math.floor(n%100)).slice(-2); }  /* 2026-12-09 修：仅纯 3~4 位数字按 HHMM 解析，日期串原样显示，避免 2026→20:26 */
     else { tsTxt=escHtml(String(raw)); }
   })();
   var html='<div class="card short-term"><div class="card-top"><div class="name">📈 今日短线推荐</div><div class="st-date">'+dateTxt+' · '+(tsTxt?tsTxt+' 更新':'最新')+' · 每3分钟刷新</div></div>';
@@ -2337,7 +2337,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261209b';
+  var BUILD='20261209c';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
