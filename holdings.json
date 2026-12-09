@@ -4,7 +4,7 @@
  "principal": 10000.0,
  "cash": 3535.74,
  "mv": 5193.0,
- "replay_cash": 3464.14,
+ "replay_cash": 3535.74,
  "total": 8728.74,
  "totalPnl": -1271.26,
  "holdings": [
@@ -26,7 +26,7 @@
   }
  ],
  "trades_n": 16,
- "updated": "2026-12-08 16:56",
+ "updated": "2026-12-09 08:41",
  "_source": "guard_state.replay",
  "last_price": null
 }
