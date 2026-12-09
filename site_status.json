@@ -1,17 +1,13 @@
 {
- "at": "2026-12-09 02:55 UTC",
- "ok": false,
- "msgs": [
-  {
-   "main": "最近一次 failure，主站数据已停止更新"
-  }
- ],
+ "at": "2026-12-09 02:56 UTC",
+ "ok": true,
+ "msgs": [],
  "main": {
-  "ok": false,
-  "run": 48216772178,
-  "conclusion": "failure",
-  "at": "2026-12-09T02:54:40Z",
-  "note": "最近一次 failure，主站数据已停止更新"
+  "ok": true,
+  "run": 48216952578,
+  "conclusion": "success",
+  "at": "2026-12-09T02:56:12Z",
+  "note": "最近一次构建成功（0.0 小时前）"
  },
  "v3": {
   "ok": true,
