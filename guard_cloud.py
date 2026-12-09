@@ -429,7 +429,18 @@ def norm_trades(trs):
     for t in out:
         # adjust（无 code，资金结转）不舍并：两条 -462.8 都是真实结转，合并会让现金虚高
         if not t.get('code'):
-            uniq.append(t)
+            # 2026-12-09 加固：同额、同时间（到分钟）的 adjust 重复结转只留一条。
+            # 历史事故：2026-11-16 同一笔 -71.60 被记了两次，现金凭空少 71.60。
+            # 注意：不同额的真实结转（如 -462.8 与 -1026.94）照常保留。
+            try:
+                _d = round(float(t.get('delta') or 0), 2)
+            except Exception:
+                _d = 0.0
+            _tm = str(t.get('time') or '')[:14]
+            k = ('ADJ', _d, _tm)
+            if k in seen:
+                continue
+            seen.add(k); uniq.append(t)
             continue
         k = _tk(t)
         if k in seen:
