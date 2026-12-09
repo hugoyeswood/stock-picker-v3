@@ -1,12 +1,12 @@
 {
- "ts": 1796787379022,
+ "ts": 1796787423682,
  "ver": 3,
  "principal": 10000.0,
- "cash": 3516.46,
+ "cash": 3539.11,
  "mv": 5154.0,
- "replay_cash": 3516.46,
- "total": 8670.46,
- "totalPnl": -1329.54,
+ "replay_cash": 3539.11,
+ "total": 8693.11,
+ "totalPnl": -1306.89,
  "holdings": [
   {
    "code": "sh605208",
@@ -25,7 +25,7 @@
    "mv": 3102.0
   }
  ],
- "trades_n": 19,
- "updated": "2026-12-09 11:36",
+ "trades_n": 21,
+ "updated": "2026-12-09 11:37",
  "_source": "guard_state.replay"
 }
