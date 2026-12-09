@@ -1,12 +1,12 @@
 {
- "ts": 1796783899877,
+ "ts": 1796783911576,
  "ver": 3,
  "principal": 10000.0,
- "cash": 3584.09,
- "mv": 5182.0,
- "replay_cash": 3584.09,
- "total": 8766.09,
- "totalPnl": -1233.91,
+ "cash": 453.03,
+ "mv": 8287.0,
+ "replay_cash": 453.03,
+ "total": 8740.03,
+ "totalPnl": -1259.97,
  "holdings": [
   {
    "code": "sh605208",
@@ -23,9 +23,17 @@
    "cost": 6.11,
    "last_price": 6.22,
    "mv": 3110.0
+  },
+  {
+   "code": "sz002457",
+   "name": "青龙管业",
+   "qty": 300,
+   "cost": 10.437,
+   "last_price": 10.35,
+   "mv": 3105.0
   }
  ],
- "trades_n": 17,
+ "trades_n": 18,
  "updated": "2026-12-09 10:38",
  "_source": "guard_state.replay"
 }
