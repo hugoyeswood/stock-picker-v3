@@ -2355,7 +2355,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261210e';
+  var BUILD='20261210f';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2575,7 +2575,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-10 09:55"></script>
+<script src="./update-check.js" data-page-upd="2026-12-10 10:46"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
@@ -3549,9 +3549,39 @@ setInterval(_stCheck, 1000);
         if(!j||!j.hold) throw new Error('empty');
         window.__guardDec=j; window.__guardDecAt=Date.now();
         try{ renderGuardDec(); }catch(e){}
+        try{ if(window.__updateHealth) window.__updateHealth(); }catch(e){}
       }).catch(function(){ next(i+1); });
     })(0);
   }
+  /* PATCH-27（2026-12-10）：顶部守护心跳条。
+     容器被回收时守卫会静默停摆（今天 10:07 断过 26 分钟），以前只能靠异常通知才发现。
+     这里用「guard_decisions.json 的 at 是否还在变」判断存活：不看绝对时间，避免本机与云端
+     时钟差 8~10 分钟造成误报。连续 3 分钟不更新=黄，7 分钟=红（并提示自愈中）。 */
+  var _gLastAt='', _gLastChange=0;
+  function healthBar(){
+    var el=document.getElementById('hdrHealth');
+    if(!el){ el=document.createElement('div'); el.id='hdrHealth';
+      el.style.cssText='font-size:11px;line-height:1.6;padding:3px 10px;text-align:center;font-family:-apple-system,sans-serif;';
+      try{ document.body.insertBefore(el, document.body.firstChild); }catch(e){ try{document.body.appendChild(el);}catch(e2){} }
+    }
+    return el;
+  }
+  function updateHealth(){
+    try{
+      var el=healthBar(), j=window.__guardDec, at=(j&&j.at)?String(j.at):'';
+      if(at && at!==_gLastAt){ _gLastAt=at; _gLastChange=Date.now(); }
+      var n=(typeof window.__cloudCount==='number')?window.__cloudCount:0;
+      var tail=n?(' · 账本 '+n+' 笔'):'';
+      if(!_gLastChange){ el.textContent='⚪ 守护心跳：等待首次同步'; el.style.background='#f5f5f5'; el.style.color='#757575'; return; }
+      var idle=Math.round((Date.now()-_gLastChange)/1000);
+      if(idle<=180){ el.textContent='🟢 守护在线 · 刚刚更新'+tail; el.style.background='#e8f5e9'; el.style.color='#2e7d32'; }
+      else if(idle<=420){ el.textContent='🟡 守护 '+(Math.round(idle/60))+' 分钟未更新 · 自愈中'+tail; el.style.background='#fff8e1'; el.style.color='#ef6c00'; }
+      else { el.textContent='🔴 守护 '+(Math.round(idle/60))+' 分钟无心跳 · 卖出转本地兜底'+tail; el.style.background='#ffebee'; el.style.color='#c62828'; }
+    }catch(e){}
+  }
+  window.__updateHealth=updateHealth;
+  setTimeout(updateHealth,1200); setInterval(updateHealth,5000);
+
   window.__pullGuardDec=pullGuardDec;
   window.__renderGuardDec=function(){ try{ renderGuardDec(); }catch(e){} };
   setTimeout(pullGuardDec, 900);
