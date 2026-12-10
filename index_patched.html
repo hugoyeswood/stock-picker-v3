@@ -2355,7 +2355,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261210d';
+  var BUILD='20261210e';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2575,7 +2575,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-09 15:00"></script>
+<script src="./update-check.js" data-page-upd="2026-12-10 09:55"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
@@ -3637,7 +3637,17 @@ setInterval(_stCheck, 1000);
   }
 
   var _ntSeen={};
-  function notify(text,color){
+  /* PATCH-24（2026-12-10）：拦截类提示降噪。本机账本落后于云端时，页面会每轮尝试卖出
+     云端已清仓的票，安全门拦下——这属于同步状态、不需要用户处理，因此只进页内记录，
+     不弹手机系统通知，且同代码同原因 6 小时内只记一次。 */
+  var _ntOnce={};
+  function notifyQuietOnce(key,text,color,ms){
+    var now=Date.now(), prev=_ntOnce[key];
+    if(prev && now-prev < (ms||21600000)) return;
+    _ntOnce[key]=now;
+    notify(text,color,true);
+  }
+  function notify(text,color,quiet){
     var t=new Date();
     /* 同一条文案 25 秒内只提醒一次：避免刷屏式重复提示 */
     var _nkey=String(text).replace(/[0-9]+\.[0-9]+/g,'#');
@@ -3649,7 +3659,7 @@ setInterval(_stCheck, 1000);
     renderLog();
     toast(text,color);
     try{
-      if(window.__nbNotify){ window.__nbNotify('🤖 自动交易', {body:text, tag:'auto-'+t.getTime()}); }
+      if(!quiet && window.__nbNotify){ window.__nbNotify('🤖 自动交易', {body:text, tag:'auto-'+t.getTime()}); }
     }catch(e){}
   }
 
@@ -3727,6 +3737,21 @@ setInterval(_stCheck, 1000);
       }catch(e){ if(window.console) console.log('手动仓并入失败', e); }
     }
     var out=[]; for(var k in h){ if(h[k]&&h[k].qty>0) out.push(h[k]); }
+    /* PATCH-24：云端账本是唯一真值。云端已清仓的票不再进入自动卖出评估（防止每秒发废单被拦）；
+       云端股数更少时以云端为上限。 */
+    try{
+      var _ch=window.__cloudHold, _ca2=window.__cloudAt||0;
+      if(_ch && (Date.now()-_ca2)<10*60*1000){
+        var _out2=[];
+        for(var _i2=0;_i2<out.length;_i2++){
+          var _x2=out[_i2], _cq=+_ch[_x2.code]||0;
+          if(_cq<=0) continue;
+          if(_cq<_x2.qty) _x2.qty=_cq;
+          _out2.push(_x2);
+        }
+        out=_out2;
+      }
+    }catch(e){}
     return out;
   }
 
@@ -3773,14 +3798,18 @@ setInterval(_stCheck, 1000);
     var _hs=getHoldings(), _held=0;
     _hs.forEach(function(x){ if(x&&x.code===code) _held=+x.qty||0; });
     if(_held<=0){
-      notify('🤖 卖出拦截 '+name+'：本机账户已无该持仓，本轮不发单','#c62828');
+      /* PATCH-24：云端已清仓/本机旧流水残留 → 直接跳过，不弹系统通知 */
+      notifyQuietOnce('nh-'+code,'🤖 卖出跳过 '+name+'：本机已无该持仓（账本同步中）','#9e9e9e');
       return false;
     }
     if(qty>_held) qty=_held;
     /* 闸门②：必须以云端账本为准。云端该股持仓为 0 或云端快照超过 10 分钟未同步 → 拒发 */
     var _ch=window.__cloudHold, _cat=window.__cloudAt||0;
     if(!_ch || (Date.now()-_cat)>10*60*1000 || !_ch[code] || +_ch[code]<=0){
-      notify('🤖 卖出拦截 '+name+'：云端账本未确认该持仓（本地多为旧账本），已暂停发单','#c62828');
+      /* PATCH-24：先带 nc 强拉一次云端权威账本（15s 内不重复拉），再判；提示降级为灰条 */
+      try{ if(window.__forcePull && !(window.__forcePullAt && (Date.now()-window.__forcePullAt)<15000)){
+        window.__forcePullAt=Date.now(); window.__forcePull(); } }catch(e){}
+      notifyQuietOnce('nc-'+code,'🤖 卖出待对账 '+name+'：云端账本暂未确认该持仓，已重新对账','#ef6c00',1800000);
       return false;
     }
     if(qty>+_ch[code]) qty=+_ch[code];
@@ -4710,6 +4739,7 @@ setInterval(_stCheck, 1000);
       push();
     },4500);
   },900);
+  window.__forcePull=function(){ try{ pull(); }catch(e){} };
   setInterval(function(){ if(!document.hidden) pull(); },20000);
   setInterval(function(){ if(!busy) push(); },1800000);
 })();
