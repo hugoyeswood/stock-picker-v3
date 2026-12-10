@@ -2337,7 +2337,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261210a';
+  var BUILD='20261210b';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -3521,12 +3521,18 @@ setInterval(_stCheck, 1000);
     box.innerHTML=h;
   }
   function pullGuardDec(){
-    var u='https://raw.githubusercontent.com/hugoyeswood/stock-picker-v3/main/guard_decisions.json?nc='+Date.now();
-    _gFetch(u, 8000).then(function(r){ return r.json(); }).then(function(j){
-      if(!j||!j.hold) return;
-      window.__guardDec=j; window.__guardDecAt=Date.now();
-      try{ renderGuardDec(); }catch(e){}
-    }).catch(function(){});
+    /* n62（2026-12-10）：同源 Pages 优先，raw.githubusercontent 退为兜底。
+       raw 在国内常被限流返回无 CORS 头的错误页 → 控制台 CORS 报错且守卫卡空白。 */
+    var urls=['guard_decisions.json?nc='+Date.now(),
+              'https://raw.githubusercontent.com/hugoyeswood/stock-picker-v3/main/guard_decisions.json?nc='+Date.now()];
+    (function next(i){
+      if(i>=urls.length) return;
+      _gFetch(urls[i], 8000).then(function(r){ return r.json(); }).then(function(j){
+        if(!j||!j.hold) throw new Error('empty');
+        window.__guardDec=j; window.__guardDecAt=Date.now();
+        try{ renderGuardDec(); }catch(e){}
+      }).catch(function(){ next(i+1); });
+    })(0);
   }
   window.__pullGuardDec=pullGuardDec;
   window.__renderGuardDec=function(){ try{ renderGuardDec(); }catch(e){} };
