@@ -1,23 +1,23 @@
 {
- "ts": 1796870737134,
+ "ts": 1796870957653,
  "ver": 3,
  "principal": 10000.0,
  "cash": 6408.22,
- "mv": 2132.0,
+ "mv": 2146.0,
  "replay_cash": 6408.22,
- "total": 8540.22,
- "totalPnl": -1459.78,
+ "total": 8554.22,
+ "totalPnl": -1445.78,
  "holdings": [
   {
    "code": "sh605208",
    "name": "sh605208",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.66,
-   "mv": 2132.0
+   "last_price": 10.73,
+   "mv": 2146.0
   }
  ],
  "trades_n": 30,
- "updated": "2026-12-10 10:45",
+ "updated": "2026-12-10 10:49",
  "_source": "guard_state.replay"
 }
