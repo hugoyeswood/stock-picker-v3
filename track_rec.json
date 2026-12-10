@@ -713,34 +713,19 @@
      "code": "sz002849",
      "name": "威星智能",
      "entry": 14.47,
-     "shares": 200,
-     "stop": 13.75,
-     "tp": 15.92,
-     "qty": "2手（200股）",
-     "close": 14.47,
-     "prev_close": null
+     "close": 14.76
     },
     {
      "code": "sz002249",
      "name": "大洋电机",
      "entry": 6.43,
-     "shares": 500,
-     "stop": 6.11,
-     "tp": 7.07,
-     "qty": "5手（500股）",
-     "close": 6.43,
-     "prev_close": null
+     "close": 6.36
     },
     {
-     "code": "sh603031",
-     "name": "安孚科技",
-     "entry": 25.8,
-     "shares": 100,
-     "stop": 24.51,
-     "tp": 28.38,
-     "qty": "1手（100股）",
-     "close": 25.8,
-     "prev_close": null
+     "code": "sh600192",
+     "name": "长城电工",
+     "entry": 6.13,
+     "close": 6.13
     }
    ]
   }
