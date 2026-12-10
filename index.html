@@ -2355,7 +2355,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261210f';
+  var BUILD='20261210g';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2575,7 +2575,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js" data-page-upd="2026-12-10 10:46"></script>
+<script src="./update-check.js" data-page-upd="2026-12-10 10:57"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
@@ -4060,7 +4060,14 @@ setInterval(_stCheck, 1000);
         else if(ret<=-INTRADAY_SL) reason='日内止损('+(ret*100).toFixed(2)+'%)';
       }
       if(!reason){
-      if(h.tp>0 && p>=h.tp) reason='止盈';
+      /* PATCH-28（2026-12-10）：价格触到止盈先看服务端判定——守卫认为还有上涨空间
+         （act=hold）就不卖，交给服务端的移动止盈（峰值回撤2.5个点离场）；
+         守卫没数据时才本地落袋，避免页面比守卫先跑导致"卖早了"。 */
+      if(h.tp>0 && p>=h.tp){
+        var _gtp=(typeof guardRow==='function')?guardRow(h.code):null;
+        if(_gtp && _gtp.act==='hold'){ /* 止盈延展：继续持有 */ }
+        else reason='止盈';
+      }
       else if(_slLive(h,p)>0 && p<=_slLive(h,p)) reason=(p>=ca*1.02?('止损·成本+2%锁利线'+_slLive(h,p).toFixed(2)):('止损'+_slLive(h,p).toFixed(2)));
       /* 2026-11-16 与云端守卫统一：三条尾盘锁利默认关闭（TAIL_LOCK=false），避免误砍微赚票 */
       /* 2026-11-26 用户指令：以后周五正常买卖，周五清仓闸门关闭 */
