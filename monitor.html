@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>盯盘哨兵 · 实时</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0b1220;color:#e8eefc;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5;padding:10px 12px 26px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hd h1{font-size:17px;font-weight:700;letter-spacing:.5px}
+.hd .t{font-size:11px;color:#7d8aa8;text-align:right}
+.pill{border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#13203a;border:1px solid #24365c;position:relative;overflow:hidden}
+.pill.green{background:linear-gradient(135deg,#0d3b2a,#0f2c3d);border-color:#1e7a54}
+.pill.yellow{background:linear-gradient(135deg,#3d330d,#2c2410);border-color:#8a6b1e}
+.pill.red{background:linear-gradient(135deg,#3d1111,#2c1414);border-color:#a33}
+.pill .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:2px;background:#22d37a;box-shadow:0 0 0 4px rgba(34,211,122,.15)}
+.pill.yellow .dot{background:#f2c341;box-shadow:0 0 0 4px rgba(242,195,65,.15)}
+.pill.red .dot{background:#ff5a5a;box-shadow:0 0 0 4px rgba(255,90,90,.18);animation:bp 1.1s infinite}
+@keyframes bp{50%{opacity:.35}}
+.pill .big{font-size:21px;font-weight:800;letter-spacing:.5px}
+.pill .sub{font-size:12.5px;color:#9fb0cf;margin-top:4px}
+.pill .age{position:absolute;right:14px;top:14px;font-size:11px;color:#8fa1c2;text-align:right;line-height:1.35}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:#111d33;border:1px solid #1e2c4a;border-radius:12px;padding:9px 11px}
+.kpi .k{font-size:11px;color:#7d8aa8}
+.kpi .v{font-size:17px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v.up{color:#ff6b6b}.kpi .v.down{color:#2ee08a}
+.sec{font-size:12px;color:#7d8aa8;margin:14px 2px 7px;letter-spacing:.6px}
+.row{display:flex;align-items:center;padding:9px 11px;background:#111d33;border:1px solid #1e2c4a;border-radius:11px;margin-bottom:6px}
+.row .n{flex:0 0 68px;font-size:13px;color:#c9d6ee}
+.row .d{flex:1;font-size:11.5px;color:#8fa1c2;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .s{flex:0 0 8px;height:8px;border-radius:50%;margin-right:9px;background:#22d37a}
+.row.yellow .s{background:#f2c341}.row.red .s{background:#ff5a5a}.row.idle .s{background:#4a5a78}
+.row.idle .d{color:#5f6d88}
+.card{background:#111d33;border:1px solid #1e2c4a;border-radius:12px;padding:11px}
+.ev{font-size:12px;color:#9fb0cf;padding:6px 0;border-bottom:1px dashed #1c2a45;display:flex;gap:8px}
+.ev:last-child{border:0}
+.ev .tm{color:#6b7a96;flex:0 0 74px}
+.ev.h{color:#ffb27a}.ev.v{color:#ff8f8f}
+.empty{color:#5f6d88;font-size:12px;padding:6px 0}
+.foot{text-align:center;color:#4e5c78;font-size:10.5px;margin-top:16px;line-height:1.6}
+.tag{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10px;background:#1b2a46;color:#8fa1c2;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="hd">
+  <h1>盯盘哨兵 <span class="tag" id="ver">—</span></h1>
+  <div class="t" id="host">—<br><span id="clock">—</span></div>
+</div>
+
+<div class="pill" id="pill">
+  <div><span class="dot"></span><span class="big" id="big">读取中</span></div>
+  <div class="sub" id="sub">正在拉取哨兵状态…</div>
+  <div class="age" id="age"></div>
+</div>
+
+<div class="grid">
+  <div class="kpi"><div class="k">总资产</div><div class="v" id="equity">—</div></div>
+  <div class="kpi"><div class="k">今日盈亏</div><div class="v" id="daypnl">—</div></div>
+  <div class="kpi"><div class="k">今日停摆</div><div class="v" id="down">—</div></div>
+  <div class="kpi"><div class="k">心跳轮次</div><div class="v" id="ticks">—</div></div>
+</div>
+
+<div class="sec">九项实时体检</div>
+<div id="layers"></div>
+
+<div class="sec">今日停摆窗口</div>
+<div class="card" id="gaps"><span class="empty">暂无</span></div>
+
+<div class="sec">今日名单</div>
+<div class="card" id="rec"><span class="empty">—</span></div>
+
+<div class="sec">哨兵事件</div>
+<div class="card" id="events"><span class="empty">暂无事件</span></div>
+
+<div class="foot">
+  数据源：VM 哨兵自报（心跳 2 秒 / 上云 5 分钟）<br>
+  模拟交易，不连券商，不构成投资建议
+</div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var STALE = 600;   /* 超过 10 分钟没上报判失联 */
+
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+function fmtAge(s){
+  if (s < 0) s = 0;
+  if (s < 60) return s + ' 秒前';
+  if (s < 3600) return Math.floor(s/60) + ' 分钟前';
+  return Math.floor(s/3600) + ' 小时 ' + Math.floor((s%3600)/60) + ' 分前';
+}
+function money(v, sign){
+  if (v === null || v === undefined || isNaN(v)) return '—';
+  var s = (sign && v > 0 ? '+' : '') + v.toFixed(2);
+  return '¥' + s.replace('¥','');
+}
+
+function render(d){
+  var nowS = Math.floor(Date.now()/1000);
+  var age = d.beat_epoch ? nowS - d.beat_epoch : 99999;
+  var stale = age > STALE;
+  var v = stale ? 'red' : (d.verdict === 'GREEN' ? 'green' : (d.verdict === 'YELLOW' ? 'yellow' : 'red'));
+  $('pill').className = 'pill ' + v;
+  $('big').textContent = stale ? '已失联' : (d.verdict === 'GREEN' ? '运行正常' : (d.verdict === 'YELLOW' ? '有告警' : '有故障'));
+  $('sub').textContent = stale ? ('最后一次上报 ' + fmtAge(age) + '，VM 可能已被回收') : (d.summary || '');
+  $('age').innerHTML = (d.session && d.session.label ? d.session.label : '') + '<br>' + fmtAge(age);
+  $('ver').textContent = d.app || '—';
+  $('host').innerHTML = (d.host || '—') + '<br><span id="clock">' + (d.beat || '—').slice(11) + '</span>';
+
+  var a = d.account || {};
+  $('equity').textContent = a.equity ? ('¥' + Number(a.equity).toFixed(2)) : '—';
+  var dp = a.day_pnl;
+  var dpEl = $('daypnl');
+  if (dp === null || dp === undefined) { dpEl.textContent = '—'; dpEl.className='v'; }
+  else { dpEl.textContent = (dp>0?'+':'') + Number(dp).toFixed(2); dpEl.className = 'v ' + (dp>=0?'up':'down'); }
+
+  var t = d.today || {};
+  $('down').textContent = (t.segments||0) + ' 段 / ' + (t.minutes||0) + ' 分';
+  $('down').className = 'v' + ((t.minutes||0) > 60 ? ' up' : '');
+  $('ticks').textContent = (t.ticks||0) + ' 次';
+
+  var L = d.layers || [], h = '';
+  for (var i=0;i<L.length;i++){
+    var x = L[i];
+    var cls = x.level === 'ok' ? '' : (x.level === 'warn' ? ' yellow' : (x.level === 'idle' ? ' idle' : ' red'));
+    h += '<div class="row'+cls+'"><span class="s"></span><span class="n">'+x.name+'</span><span class="d">'+x.detail+'</span></div>';
+  }
+  $('layers').innerHTML = h || '<div class="empty">无数据</div>';
+
+  var g = (t.last_gaps||[]), gh = '';
+  for (var j=0;j<g.length;j++){
+    gh += '<div class="ev"><span class="tm">'+g[j].start+'→'+g[j].end+'</span><span>停摆 '+g[j].min+' 分钟</span></div>';
+  }
+  $('gaps').innerHTML = gh || '<span class="empty">今日无停摆</span>';
+
+  var r = d.rec || {}, rh = '';
+  if (r.stocks && r.stocks.length){
+    for (var k=0;k<r.stocks.length;k++){
+      var s = r.stocks[k];
+      var chg = (s.chg===null||s.chg===undefined) ? '' : (Number(s.chg)>0?' +':' ') + s.chg + '%';
+      rh += '<div class="ev"><span class="tm">'+s.name+'</span><span>推荐 '+ (s.entry||'—') +' → 现 '+(s.price||'—')+chg+'</span></div>';
+    }
+  } else { rh = '<span class="empty">'+(r.date||'')+' 暂无名单</span>'; }
+  $('rec').innerHTML = rh;
+
+  var e = d.events || [], eh = '';
+  for (var m=0;m<e.length;m++){
+    var cls = e[m].level === 'heal' ? ' h' : (e[m].level === 'verdict' ? ' v' : '');
+    eh += '<div class="ev'+cls+'"><span class="tm">'+String(e[m].ts||'').slice(11)+'</span><span>'+e[m].text+'</span></div>';
+  }
+  $('events').innerHTML = eh || '<span class="empty">暂无事件</span>';
+}
+
+function fail(msg){
+  $('pill').className = 'pill red';
+  $('big').textContent = '读不到状态';
+  $('sub').textContent = msg;
+  $('age').innerHTML = '网络或文件异常';
+}
+
+function load(){
+  var url = 'monitor_data.json?nc=' + Date.now();
+  fetch(url, {cache:'no-store'}).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(d){
+    window.__d = d; render(d);
+  }).catch(function(e){
+    if (window.__d) { render(window.__d); $('sub').textContent = '刷新失败，显示上次数据：' + e.message; }
+    else fail('拉取 monitor_data.json 失败：' + e.message);
+  });
+}
+load();
+setInterval(load, 5000);
+</script>
+</body>
+</html>
