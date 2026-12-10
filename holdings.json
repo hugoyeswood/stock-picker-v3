@@ -1,39 +1,31 @@
 {
- "ts": 1796868005473,
+ "ts": 1796870040134,
  "ver": 3,
  "principal": 10000.0,
- "cash": 518.23,
- "mv": 8070.0,
- "replay_cash": 518.23,
- "total": 8588.23,
- "totalPnl": -1411.77,
+ "cash": 3219.85,
+ "mv": 5363.0,
+ "replay_cash": 3219.85,
+ "total": 8582.85,
+ "totalPnl": -1417.15,
  "holdings": [
-  {
-   "code": "sz000603",
-   "name": "盛达资源",
-   "qty": 100,
-   "cost": 27.501,
-   "last_price": 27.07,
-   "mv": 2707.0
-  },
   {
    "code": "sh605208",
    "name": "sh605208",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.64,
-   "mv": 2128.0
+   "last_price": 10.69,
+   "mv": 2138.0
   },
   {
    "code": "sz002908",
    "name": "德生科技",
    "qty": 500,
    "cost": 6.49,
-   "last_price": 6.47,
-   "mv": 3235.0
+   "last_price": 6.45,
+   "mv": 3225.0
   }
  ],
- "trades_n": 28,
- "updated": "2026-12-10 10:00",
+ "trades_n": 29,
+ "updated": "2026-12-10 10:34",
  "_source": "guard_state.replay"
 }
