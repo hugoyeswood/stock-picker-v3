@@ -636,7 +636,7 @@
      "code": "sh605208",
      "name": "永茂泰",
      "entry": 9.73,
-     "close": 10.19,
+     "close": null,
      "day1_close": null,
      "chg": 1.04,
      "score": 13,
@@ -647,7 +647,7 @@
      "code": "sz002908",
      "name": "德生科技",
      "entry": 6.19,
-     "close": 6.31,
+     "close": null,
      "day1_close": null,
      "chg": 0.98,
      "score": 13,
@@ -658,7 +658,7 @@
      "code": "sh600354",
      "name": "敦煌种业",
      "entry": 7.0,
-     "close": 7.3,
+     "close": null,
      "day1_close": null,
      "chg": 0.86,
      "score": 12,
@@ -679,7 +679,7 @@
      "stop": 9.78,
      "tp": 11.32,
      "qty": "3手（300股）",
-     "close": 10.79,
+     "close": 10.29,
      "prev_close": null
     },
     {
@@ -690,7 +690,7 @@
      "stop": 24.04,
      "tp": 27.83,
      "qty": "1手（100股）",
-     "close": 25.42,
+     "close": 25.3,
      "prev_close": null
     },
     {
@@ -701,7 +701,7 @@
      "stop": 9.85,
      "tp": 11.41,
      "qty": "3手（300股）",
-     "close": 10.17,
+     "close": 10.37,
      "prev_close": null
     }
    ]
@@ -726,6 +726,29 @@
      "name": "长城电工",
      "entry": 6.13,
      "close": 6.13
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "stocks": [
+    {
+     "code": "sh600192",
+     "name": "长城电工",
+     "entry": 6.13,
+     "close": null
+    },
+    {
+     "code": "sh601208",
+     "name": "东材科技",
+     "entry": 29.55,
+     "close": null
+    },
+    {
+     "code": "sh603090",
+     "name": "宏盛股份",
+     "entry": 27.21,
+     "close": null
     }
    ]
   }
