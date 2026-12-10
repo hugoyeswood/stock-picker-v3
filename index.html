@@ -352,9 +352,21 @@ document.addEventListener('DOMContentLoaded',function(){ try{ bindPrincipalUI();
 function editPrincipal(){ uiPrompt('请输入本金（元）：', getPrincipal(), function(v){ if(!v||isNaN(v)||parseFloat(v)<=0) return; setPrincipal(parseFloat(v)); }); }
 function editBudget(){ uiPrompt('请输入可用资金（元）：', getBudget(), function(v){ if(!v||isNaN(v)||parseFloat(v)<=0) return; setBudget(parseFloat(v)); }); }
 function todayKey(){ var d=new Date(); return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(); }
-function calcTodayPnL(){ var tk=todayKey(), pnl=0;
-  getTrades().forEach(function(t){ if((t.time||'').indexOf(tk)!==0) return; var pc=_lastPrev[t.code]; if(t.type==='sell'&&pc) pnl+=(t.price-pc)*t.qty; });
-  getHoldings().forEach(function(h){ var p=_lastPrice[h.code], pc=_lastPrev[h.code]; if(p&&pc) pnl+=(p-pc)*h.qty; });
+function calcTodayPnL(){
+  /* 2026-12-10 15:40 修：原实现 ①按 time 前缀字符串匹配当日，'MM/DD HH:MM' 格式的守卫单被漏掉；
+     ②卖出一律用「昨收」作基准，当天买入当天卖出的票（盛达/德生/长城/威星）被算成隔夜盈亏 → 页面今日盈亏虚高。
+     现口径：当日买入过的票以当日买入均价为基准，否则用昨收；日期用 _tKey 解析后比年月日。 */
+  var _n=new Date(), pnl=0, trs=getTrades();
+  function _sameDay(t){ var k=_tKey(t); if(!k) return false; var d=new Date(k);
+    return d.getFullYear()===_n.getFullYear() && d.getMonth()===_n.getMonth() && d.getDate()===_n.getDate(); }
+  var bt={};
+  trs.forEach(function(t){ if(!_sameDay(t)) return; if(!isBuyT(t)) return;
+    var b=bt[t.code]||{q:0,amt:0}; b.q+=(+t.qty||0); b.amt+=(+t.price||0)*(+t.qty||0); bt[t.code]=b; });
+  function _base(code){ var b=bt[code]; if(b&&b.q>0) return b.amt/b.q; return _lastPrev[code]; }
+  trs.forEach(function(t){ if(!_sameDay(t)) return; if(!isSellT(t)) return;
+    var base=_base(t.code); if(base) pnl+=(t.price-base)*(+t.qty||0); });
+  getHoldings().forEach(function(h){ var p=_lastPrice[h.code], base=_base(h.code);
+    if(p&&base) pnl+=(p-base)*(+h.qty||0); });
   return pnl; }
 /* 长期盈亏口径（2026-11-17 定稿）：历史一律清零，只从 2026-11-16（昨天）开市前资产起算。
    基准写成固定常量，不由各设备 localStorage 的 myPrincipal 推导，否则换设备/旧本金会把历史累计带出来。 */
@@ -2355,7 +2367,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261210P';
+  var BUILD='20261210Q';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
