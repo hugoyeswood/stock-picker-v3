@@ -1,23 +1,31 @@
 {
- "ts": 1796883298261,
+ "ts": 1796883422606,
  "ver": 3,
  "principal": 10000.0,
- "cash": 5317.06,
- "mv": 3210.0,
- "replay_cash": 5317.06,
- "total": 8527.06,
- "totalPnl": -1472.94,
+ "cash": 2888.01,
+ "mv": 5640.0,
+ "replay_cash": 2888.01,
+ "total": 8528.01,
+ "totalPnl": -1471.99,
  "holdings": [
   {
    "code": "sh605208",
    "name": "永茂泰",
    "qty": 300,
    "cost": 10.797,
-   "last_price": 10.7,
-   "mv": 3210.0
+   "last_price": 10.72,
+   "mv": 3216.0
+  },
+  {
+   "code": "sh600192",
+   "name": "长城电工",
+   "qty": 400,
+   "cost": 6.073,
+   "last_price": 6.06,
+   "mv": 2424.0
   }
  ],
- "trades_n": 32,
- "updated": "2026-12-10 14:14",
+ "trades_n": 33,
+ "updated": "2026-12-10 14:17",
  "_source": "guard_state.replay"
 }
