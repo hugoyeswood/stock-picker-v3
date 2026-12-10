@@ -47,7 +47,7 @@ body{background:#0b1220;color:#e8eefc;font-family:-apple-system,"PingFang SC","M
 <body>
 <div class="hd">
   <h1>盯盘哨兵 <span class="tag" id="ver">—</span></h1>
-  <div class="t" id="host">—<br><span id="clock">—</span></div>
+  <div class="t" id="host">—</div>
 </div>
 
 <div class="pill" id="pill">
@@ -107,7 +107,8 @@ function render(d){
   $('sub').textContent = stale ? ('最后一次上报 ' + fmtAge(age) + '，VM 可能已被回收') : (d.summary || '');
   $('age').innerHTML = (d.session && d.session.label ? d.session.label : '') + '<br>' + fmtAge(age);
   $('ver').textContent = d.app || '—';
-  $('host').innerHTML = (d.host || '—') + '<br><span id="clock">' + (d.beat || '—').slice(11) + '</span>';
+  var hn = (d.host || '云端').split('-')[0];
+  $('host').innerHTML = hn + ' · 哨兵<br><span id="clock">' + (d.beat || '—').slice(11) + ' 上报</span>';
 
   var a = d.account || {};
   $('equity').textContent = a.equity ? ('¥' + Number(a.equity).toFixed(2)) : '—';
