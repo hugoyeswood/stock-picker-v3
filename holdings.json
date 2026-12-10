@@ -1,39 +1,31 @@
 {
- "ts": 1796867178169,
+ "ts": 1796867595148,
  "ver": 3,
  "principal": 10000.0,
- "cash": 619.91,
- "mv": 8003.0,
- "replay_cash": 619.91,
- "total": 8622.91,
- "totalPnl": -1377.09,
+ "cash": 3763.3,
+ "mv": 4848.0,
+ "replay_cash": 3763.3,
+ "total": 8611.3,
+ "totalPnl": -1388.7,
  "holdings": [
   {
    "code": "sz000603",
    "name": "盛达资源",
    "qty": 100,
    "cost": 27.501,
-   "last_price": 27.19,
-   "mv": 2719.0
+   "last_price": 27.26,
+   "mv": 2726.0
   },
   {
    "code": "sh605208",
    "name": "sh605208",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.67,
-   "mv": 2134.0
-  },
-  {
-   "code": "sz002249",
-   "name": "大洋电机",
-   "qty": 500,
-   "cost": 6.38,
-   "last_price": 6.3,
-   "mv": 3150.0
+   "last_price": 10.61,
+   "mv": 2122.0
   }
  ],
- "trades_n": 26,
- "updated": "2026-12-10 09:46",
+ "trades_n": 27,
+ "updated": "2026-12-10 09:53",
  "_source": "guard_state.replay"
 }
