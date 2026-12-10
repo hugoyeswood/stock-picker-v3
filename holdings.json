@@ -1,31 +1,31 @@
 {
- "ts": 1796866122890,
+ "ts": 1796866316688,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3539.11,
- "mv": 5123.0,
+ "mv": 5114.0,
  "replay_cash": 3539.11,
- "total": 8662.11,
- "totalPnl": -1337.89,
+ "total": 8653.11,
+ "totalPnl": -1346.89,
  "holdings": [
   {
    "code": "sh605208",
    "name": "sh605208",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.45,
-   "mv": 2090.0
+   "last_price": 10.51,
+   "mv": 2102.0
   },
   {
    "code": "sz002457",
    "name": "sz002457",
    "qty": 300,
    "cost": 10.437,
-   "last_price": 10.11,
-   "mv": 3033.0
+   "last_price": 10.04,
+   "mv": 3012.0
   }
  ],
  "trades_n": 21,
- "updated": "2026-12-10 09:28",
+ "updated": "2026-12-10 09:31",
  "_source": "guard_state.replay"
 }
