@@ -1,31 +1,39 @@
 {
- "ts": 1796866567031,
+ "ts": 1796866640513,
  "ver": 3,
  "principal": 10000.0,
- "cash": 3680.5,
- "mv": 5018.0,
- "replay_cash": 3680.5,
- "total": 8698.5,
- "totalPnl": -1301.5,
+ "cash": 490.43,
+ "mv": 8187.0,
+ "replay_cash": 490.43,
+ "total": 8677.43,
+ "totalPnl": -1322.57,
  "holdings": [
   {
    "code": "sh605208",
    "name": "sh605208",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.68,
-   "mv": 2136.0
+   "last_price": 10.62,
+   "mv": 2124.0
   },
   {
    "code": "sz002849",
    "name": "威星智能",
    "qty": 200,
    "cost": 14.425,
-   "last_price": 14.41,
-   "mv": 2882.0
+   "last_price": 14.44,
+   "mv": 2888.0
+  },
+  {
+   "code": "sz002249",
+   "name": "大洋电机",
+   "qty": 500,
+   "cost": 6.38,
+   "last_price": 6.35,
+   "mv": 3175.0
   }
  ],
- "trades_n": 23,
- "updated": "2026-12-10 09:36",
+ "trades_n": 24,
+ "updated": "2026-12-10 09:37",
  "_source": "guard_state.replay"
 }
