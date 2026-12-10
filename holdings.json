@@ -1,31 +1,23 @@
 {
- "ts": 1796870233872,
+ "ts": 1796870737134,
  "ver": 3,
  "principal": 10000.0,
- "cash": 3219.85,
- "mv": 5346.0,
- "replay_cash": 3219.85,
- "total": 8565.85,
- "totalPnl": -1434.15,
+ "cash": 6408.22,
+ "mv": 2132.0,
+ "replay_cash": 6408.22,
+ "total": 8540.22,
+ "totalPnl": -1459.78,
  "holdings": [
   {
    "code": "sh605208",
    "name": "sh605208",
    "qty": 200,
    "cost": 9.775,
-   "last_price": 10.68,
-   "mv": 2136.0
-  },
-  {
-   "code": "sz002908",
-   "name": "德生科技",
-   "qty": 500,
-   "cost": 6.49,
-   "last_price": 6.42,
-   "mv": 3210.0
+   "last_price": 10.66,
+   "mv": 2132.0
   }
  ],
- "trades_n": 29,
- "updated": "2026-12-10 10:37",
+ "trades_n": 30,
+ "updated": "2026-12-10 10:45",
  "_source": "guard_state.replay"
 }
