@@ -205,7 +205,7 @@
 (function(){ try{ if(/MicroMessenger/i.test(navigator.userAgent)){ var t=document.getElementById('wxTip'); if(t) t.style.display='block'; } }catch(e){} })();
 </script>
 <h1>短线决策台 <span class="ver-badge brand">大师逻辑 V3</span></h1>
-<div class="sub">更新于 <span id="pageUpd">2026-11-17 08:44</span> · 数据源：腾讯 · 当前可用资金 ¥<span id="headCash">--</span> <span class="ver-badge" id="verBadge">v20261125l</span></div>
+<div class="sub">更新于 <span id="pageUpd">2026-12-11 13:45</span> · 数据源：腾讯 · 当前可用资金 ¥<span id="headCash">--</span> <span class="ver-badge" id="verBadge">v20261211i</span></div>
 <div id="errBanner" class="err-banner"></div>
 <div id="marketStatus" class="market-badge" style="display:none"></div>
 <div class="tip"><b>怎么用：</b>看卡片【状态】——"可买"按【建议买入区间】挂限价单，单只不超过3300元买足手数；"等回踩"别追高；"观望"先别碰。<br>
@@ -2367,7 +2367,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261211h';
+  var BUILD='20261211i';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
