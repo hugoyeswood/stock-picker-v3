@@ -2000,7 +2000,7 @@ function renderShortTerm(j){
     var canBuy=!isNaN(p)&&p*100<=budget;
     var _held=String(s.qty||'').indexOf('已持仓')>=0;
     var _gateBlocked=(s.gate_ok===0);
-    var badge=_held?'<span class="st-badge">✓ 持仓中</span>':(_gateBlocked?'<span class="st-badge" style="background:#c62828;">⛔ 闸门未过·禁建仓</span>':(canBuy?'<span class="st-badge" style="background:#c62828;">⛔ 开盘破线·暂停建仓</span>':'<span class="st-badge" style="background:#ef6c00;">⚠️ 资金不足</span>'));
+    var badge=_held?'<span class="st-badge">✓ 持仓中</span>':(_gateBlocked?'<span class="st-badge" style="background:#c62828;">⛔ 闸门未过·禁建仓</span>':(canBuy?'<span class="st-badge">✓ 可买</span>':'<span class="st-badge" style="background:#ef6c00;">⚠️ 资金不足</span>'));
     var priceTxt=isNaN(p)?'--':'¥'+p.toFixed(2);
     var chgTxt=isNaN(chg)?'--':((up?'+':'')+chg.toFixed(2)+'%');
     var held=hasHolding(s.code);
@@ -2020,7 +2020,7 @@ function renderShortTerm(j){
       '<div class="st-advice" data-code="'+escHtml(s.code)+'" data-tp="'+escHtml(s.take_profit||'0')+'" data-sl="'+escHtml(s.stop_loss||'0')+'"></div>'+
       '<div class="st-warn" data-stwarn="'+escHtml(s.code)+'" data-gate="'+(_gateBlocked?'0':'1')+'" data-tp="'+escHtml(s.take_profit||'0')+'" data-sl="'+escHtml(s.stop_loss||'0')+'" data-tp0="'+escHtml(s.take_profit||'0')+'" data-sl0="'+escHtml(s.stop_loss||'0')+'"></div>'+
       '<div class="st-ops">'+
-      '<button class="st-buy" disabled style="background:#9e9e9e;opacity:0.6;" data-stbuy="1" data-code="'+escHtml(s.code)+'" data-name="'+escHtml(s.name)+'" data-price="'+(isNaN(p)?'0':p)+'" '+(held?'style="opacity:0.5;" title="'+(window.__isBL&&window.__isBL(s.code)?'已在黑名单，只许减不许加':'已持有，可加仓')+'"':(_gateBlocked?'disabled style="background:#9e9e9e;opacity:0.6;" title="闸门未过，禁止建仓"':''))+'>'+((held&&window.__isBL&&window.__isBL(s.code))?'⛔ 已拉黑·只减不加':(held?'➕ 已持有·加仓':(_gateBlocked?'⛔ 闸门未过':'📥 买入')))+'</button><button class="st-buy" style="background:#1565c0;" data-kl="1" data-code="'+escHtml(s.code)+'" data-name="'+escHtml(s.name)+'">📈 K线</button>'+
+      '<button class="st-buy" data-stbuy="1" data-code="'+escHtml(s.code)+'" data-name="'+escHtml(s.name)+'" data-price="'+(isNaN(p)?'0':p)+'" '+(held?'style="opacity:0.5;" title="'+(window.__isBL&&window.__isBL(s.code)?'已在黑名单，只许减不许加':'已持有，可加仓')+'"':(_gateBlocked?'disabled style="background:#9e9e9e;opacity:0.6;" title="闸门未过，禁止建仓"':''))+'>'+((held&&window.__isBL&&window.__isBL(s.code))?'⛔ 已拉黑·只减不加':(held?'➕ 已持有·加仓':(_gateBlocked?'⛔ 闸门未过':'📥 买入')))+'</button><button class="st-buy" style="background:#1565c0;" data-kl="1" data-code="'+escHtml(s.code)+'" data-name="'+escHtml(s.name)+'">📈 K线</button>'+
       '<button class="st-sell" data-stsell="1" data-code="'+escHtml(s.code)+'" data-name="'+escHtml(s.name)+'">📤 卖出</button>'+
       '</div></div>';
   });
@@ -2367,7 +2367,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261211i';
+  var BUILD='20261211j';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
