@@ -2367,7 +2367,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261211a';
+  var BUILD='20261211b';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2752,6 +2752,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     try{
       var x = new XMLHttpRequest();
       x.open('GET', url + (url.indexOf('?')<0?'?':'&') + 't=' + Date.now(), true);
+      try{ x.timeout = 8000; x.ontimeout = function(){ cb(null); }; }catch(e){}
       x.onreadystatechange = function(){
         if(x.readyState!==4) return;
         var d = null;
@@ -2763,17 +2764,22 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   }
 
   function boot(){
+    /* 2026-12-11 补丁：track_rec.json 的 XHR 偶发挂起会让跟踪卡长时间停在「加载中…」，
+       改为拿到当日名单就先渲染，track_rec 回来再升级；XHR 8 秒超时兜底。 */
+    var started = false;
+    function start(){
+      if(started) return; started = true;
+      normalize(); ensureToday(); renderTrack();
+      setInterval(renderTrack, 5000);
+      setInterval(function(){ loadJson('./short_term_rec.json', function(r){ if(r){ recToday=r; ensureToday(); renderTrack(); } }); }, 180000);
+    }
     loadJson('./short_term_rec.json', function(rec){
-      recToday = rec;
+      recToday = rec; start();
       loadJson('./track_rec.json', function(tr){
-        server = tr;
-        normalize();
-        ensureToday();
-        renderTrack();
-        setInterval(renderTrack, 5000);
-        setInterval(function(){ loadJson('./short_term_rec.json', function(r){ if(r){ recToday=r; ensureToday(); } }); }, 180000);
+        if(tr){ server = tr; normalize(); ensureToday(); renderTrack(); }
       });
     });
+    setTimeout(start, 6000);   /* 双保险：名单请求也卡住时按本地缓存渲染，不长期空卡 */
   }
   if(document.readyState==='complete') setTimeout(boot, 200);
   else document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 200); });
