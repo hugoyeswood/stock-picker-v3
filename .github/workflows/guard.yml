@@ -1,15 +1,15 @@
 name: guard-primary
 
 # 云端主守卫（2026-12-11 升级）：一个 job 常驻到收盘，内部每 45 秒判定一轮。
-# 与旧版区别：不再"每 5 分钟醒一次看 VM 是否活着"（GitHub 定时任务常被丢，
-# 12-11 一整天一次没跑）。现在改为"开盘起一个 job 守着，直到 15:05 才退"。
-# 仲裁：先探 VM 心跳（guard_decisions.json 的 at）。VM 活着 → 只旁观；
+# 与旧版区别：旧版"每 5 分钟醒一次看 VM 是否活着"，但 GitHub 定时任务常被丢弃
+# （12-11 全天一次没跑），兜底形同虚设。现在改为开盘起一个 job 守着，直到 15:05 才退。
+# 仲裁：先探 VM 心跳（guard_decisions.json.at）。VM 活着 → 只旁观（VM 第一顺位）；
 # VM 停摆 ≥4 分钟 → 立刻接管，写 guard_lease.json（VM 侧看到就让位），并发一条 ntfy 告警。
 
 on:
   schedule:
-    - cron: '5 1 * * 1-5'    # 北京 09:05（覆盖 09:25-12:55）
-    - cron: '50 4 * * 1-5'   # 北京 12:50（覆盖 12:55-15:05）
+    - cron: '5 1 * * 1-5'    # 北京 09:05（值守到 12:57）
+    - cron: '50 4 * * 1-5'   # 北京 12:50（值守到 15:06）
   workflow_dispatch:
     inputs:
       minutes:
@@ -53,70 +53,11 @@ jobs:
           print('值守到北京时间 %s（%d 分钟）' % (dl.strftime('%H:%M'), left))
           PY
 
-      - name: 主循环
+      - name: 值守（VM 活着旁观 / 停摆即接管）
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CG_TOPIC: ${{ secrets.NTFY_TOPIC_URL }}
-        run: |
-          set -u
-          LEASE_AT=0
-          ALERTED=0
-          ITER=0
-          while [ "$(date +%s)" -lt "$DEADLINE" ]; do
-            ITER=$((ITER+1))
-
-            FRESH=$(python3 - <<'PY'
-          import json, urllib.request, datetime, random
-          now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
-          hm = now.hour * 100 + now.minute
-          if not (915 <= hm <= 1505):
-              print('CLOSED'); raise SystemExit
-          try:
-              u = ('https://raw.githubusercontent.com/hugoyeswood/stock-picker-v3/main/'
-                   'guard_decisions.json?nc=%d' % random.randint(1, 10 ** 9))
-              d = json.load(urllib.request.urlopen(u, timeout=12))
-              at = datetime.datetime.strptime(str(d.get('at')), '%Y-%m-%d %H:%M:%S')
-              gap = (now - at).total_seconds() / 60
-              print('FRESH' if gap < 4 else 'STALE:%.0f' % gap)
-          except Exception:
-              print('STALE:na')
-          PY
-            )
-            echo "[$(date -u +%H:%M:%S)] iter=$ITER vm=$FRESH"
-            case "$FRESH" in
-              CLOSED) echo "已收盘，退出值守"; break ;;
-              FRESH)  sleep 45; continue ;;
-            esac
-
-            NOW=$(date +%s)
-            if [ $((NOW - LEASE_AT)) -gt 300 ]; then
-              python3 - "$FRESH" <<'PY'
-          import json, sys, datetime
-          now = datetime.datetime.now()
-          json.dump({'holder': 'cloud', 'at': now.strftime('%Y-%m-%d %H:%M:%S'),
-                     'epoch': int(now.timestamp()),
-                     'reason': sys.argv[1] if len(sys.argv) > 1 else 'vm_stale'},
-                    open('guard_lease.json', 'w'), ensure_ascii=False, indent=1)
-          PY
-              git add guard_lease.json >/dev/null 2>&1 || true
-              git -c user.name=guard-bot -c user.email=guard-bot@users.noreply.github.com \
-                  commit -m "guard lease cloud $(date -u +%FT%TZ)" >/dev/null 2>&1 || true
-              git pull --rebase origin main >/dev/null 2>&1 || true
-              git push >/dev/null 2>&1 || true
-              LEASE_AT=$NOW
-              if [ "$ALERTED" = "0" ]; then
-                curl -s -m 10 -H "Title: 云端守卫已接管" -H "Tags: rotating_light" \
-                  -d "VM 心跳停摆（$FRESH），云端守卫已接管卖出判定 $(date '+%H:%M')" \
-                  "${CG_TOPIC:-https://ntfy.sh/spv3acc2-u81058-x7k2m9q-5c8e1f3a7d9b2e6f}" >/dev/null || true
-                ALERTED=1
-              fi
-            fi
-
-            timeout 110 python3 guard_cloud.py --once --force || echo "round exit=$?"
-            timeout 60  python3 guard_cloud.py --republish || echo "republish exit=$?"
-            sleep 40
-          done
-          echo "值守结束，共 $ITER 轮"
+        run: bash guard_loop.sh
 
       - name: 回写状态（峰值 / 租约 / 待确认计数）
         if: always()
