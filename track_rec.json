@@ -739,10 +739,12 @@
      "close": null
     },
     {
-     "code": "sh601208",
-     "name": "东材科技",
-     "entry": 29.55,
-     "close": null
+     "code": "sz301526",
+     "name": "国际复材",
+     "entry": 19.84,
+     "close": null,
+     "src": "13:30补位（东材破位淘汰）",
+     "score": 10
     },
     {
      "code": "sh603090",
