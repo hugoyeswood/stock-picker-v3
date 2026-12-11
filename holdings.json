@@ -1,23 +1,23 @@
 {
- "ts": 1796953751211,
+ "ts": 1796956565119,
  "ver": 3,
  "principal": 10000.0,
  "cash": 5305.8,
- "mv": 3234.0,
+ "mv": 3258.0,
  "replay_cash": 5305.8,
- "total": 8539.8,
- "totalPnl": -1460.2,
+ "total": 8563.8,
+ "totalPnl": -1436.2,
  "holdings": [
   {
    "code": "sh605208",
    "name": "永茂泰",
    "qty": 300,
    "cost": 10.797,
-   "last_price": 10.78,
-   "mv": 3234.0
+   "last_price": 10.86,
+   "mv": 3258.0
   }
  ],
  "trades_n": 6,
- "updated": "2026-12-11 09:49",
+ "updated": "2026-12-11 10:36",
  "_source": "guard_state.replay"
 }
