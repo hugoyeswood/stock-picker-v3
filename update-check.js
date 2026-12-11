@@ -32,7 +32,10 @@
   }
 
   function same(a, b) {
-    return String(a || '').trim().slice(0, 16) === String(b || '').trim().slice(0, 16);
+    // 2026-12-11 修：原先按分钟比对，盘中每轮 data.json 刷新都会触发整页 reload
+    // （表现为手机端页面自己闪一下、顶部"更新于"被旧值覆盖）。改为只比日期：
+    // 同一天内的刷新不再跳转，只有跨日新数据才强制切新版。
+    return String(a || '').trim().slice(0, 10) === String(b || '').trim().slice(0, 10);
   }
 
   function check() {
