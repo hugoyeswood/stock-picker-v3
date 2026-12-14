@@ -21,6 +21,14 @@
 """
 import io, json, os, sys, time, datetime, urllib.request, base64
 
+# 2026-12-14 PATCH-36：TZ 强制北京时间。GitHub Actions runner 默认 UTC，
+# 会让 guard_decisions.json 的 at 写成 UTC（差 8 小时），心跳判据被误读成"停摆 8 小时"。
+os.environ['TZ'] = 'Asia/Shanghai'
+try:
+    time.tzset()
+except Exception:
+    pass
+
 # 直连 opener（空 ProxyHandler），见 http_get 注释
 _OPENER_DIRECT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -29,7 +37,8 @@ TOPIC = os.environ.get('CG_TOPIC', 'https://ntfy.sh/spv3acc2-u81058-x7k2m9q-5c8e
 # 守卫在延迟窗口内读到的还是回滚前的旧账本(37笔)，会判定云端被回滚并反推 37 笔 → 死循环。
 LEDGER_URL = os.environ.get('CG_LEDGER', 'https://raw.githubusercontent.com/hugoyeswood/stock-picker-v3/main/ledger.json')
 OWNER = 'ds25jve'
-SRC = 'cloudguard'
+# 2026-12-14 PATCH-36：区分心跳来源（云端 runner 与 VM 跑同一份代码，靠这个字段仲裁）
+SRC = 'cloudguard-action' if os.environ.get('GITHUB_ACTIONS') == 'true' else 'cloudguard-vm'
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 _SYNC_HOLD = {'at': 0}
@@ -1747,7 +1756,7 @@ def run_once(dry=False):
 
     # 决策快照落盘 + 推 V3（页面同源展示/卖出依据）
     try:
-        _dd = {'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 'date': day,
+        _dd = {'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 'src': SRC, 'date': day,
                'idx': (round(idx_pct, 2) if isinstance(idx_pct, (int, float)) else None),
                'session': [hm, c.get('session') or {}], 'hold': dec_rows}
         io.open(DEC_PATH, 'w', encoding='utf-8').write(json.dumps(_dd, ensure_ascii=False, indent=1))
