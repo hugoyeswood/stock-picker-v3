@@ -636,7 +636,7 @@
      "code": "sh605208",
      "name": "永茂泰",
      "entry": 9.73,
-     "close": null,
+     "close": 10.19,
      "day1_close": null,
      "chg": 1.04,
      "score": 13,
@@ -647,7 +647,7 @@
      "code": "sz002908",
      "name": "德生科技",
      "entry": 6.19,
-     "close": null,
+     "close": 6.31,
      "day1_close": null,
      "chg": 0.98,
      "score": 13,
@@ -658,7 +658,7 @@
      "code": "sh600354",
      "name": "敦煌种业",
      "entry": 7.0,
-     "close": null,
+     "close": 7.3,
      "day1_close": null,
      "chg": 0.86,
      "score": 12,
@@ -679,7 +679,7 @@
      "stop": 9.78,
      "tp": 11.32,
      "qty": "3手（300股）",
-     "close": 10.29,
+     "close": 10.79,
      "prev_close": null
     },
     {
@@ -690,7 +690,7 @@
      "stop": 24.04,
      "tp": 27.83,
      "qty": "1手（100股）",
-     "close": 25.3,
+     "close": 25.42,
      "prev_close": null
     },
     {
@@ -701,7 +701,7 @@
      "stop": 9.85,
      "tp": 11.41,
      "qty": "3手（300股）",
-     "close": 10.37,
+     "close": 10.17,
      "prev_close": null
     }
    ]
@@ -730,59 +730,25 @@
    ]
   },
   {
-   "date": "2026-12-11",
-   "stocks": [
-    {
-     "code": "sh600192",
-     "name": "长城电工",
-     "entry": 6.13,
-     "close": null
-    },
-    {
-     "code": "sz301526",
-     "name": "国际复材",
-     "entry": 19.84,
-     "close": null,
-     "src": "13:30补位（东材破位淘汰）",
-     "score": 10
-    },
-    {
-     "code": "sh603090",
-     "name": "宏盛股份",
-     "entry": 27.21,
-     "close": null
-    }
-   ]
-  },
-  {
    "date": "2026-12-14",
    "stocks": [
     {
      "code": "sz001396",
      "name": "誉帆科技",
      "entry": 24.42,
-     "close": 24.42,
-     "chg": 1.24,
-     "score": 13,
-     "src": "2026-12-14 08:13 开盘前选股（ALERT收紧）"
+     "close": 24.78
     },
     {
      "code": "sz002891",
      "name": "中宠股份",
      "entry": 26.61,
-     "close": 26.61,
-     "chg": 3.14,
-     "score": 10,
-     "src": "2026-12-14 08:13 开盘前选股（ALERT收紧）"
+     "close": 28.06
     },
     {
      "code": "sz002582",
      "name": "好想你",
      "entry": 10.03,
-     "close": 10.03,
-     "chg": 1.52,
-     "score": 9,
-     "src": "2026-12-14 08:13 开盘前选股（ALERT收紧）"
+     "close": 9.98
     }
    ]
   }
@@ -867,15 +833,7 @@
     "sz002396",
     "sz002457"
    ]
-  },
-  {
-   "date": "2026-12-10",
-   "codes": [
-    "sz002849",
-    "sz002249",
-    "sh603031"
-   ]
   }
  ],
- "updated": "2026-12-14 08:13"
+ "updated": "2026-12-09 08:30"
 }
