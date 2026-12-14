@@ -90,13 +90,15 @@ while [ "$(date +%s)" -lt "$DEADLINE" ]; do
   push_lease "iter$ITER"
   # shellcheck disable=SC2086
   timeout 110 python3 guard_cloud.py --once --force $EXTRA || echo "round exit=$?"
-  [ "${DRY:-0}" = "1" ] || timeout 60 python3 guard_cloud.py --republish || echo "republish exit=$?"
+  if [ $((ITER % 3)) -eq 0 ]; then
+    [ "${DRY:-0}" = "1" ] || timeout 60 python3 guard_cloud.py --republish || echo "republish exit=$?"
+  fi
   if [ "$ALERTED" = "0" ]; then
     curl -s -m 10 -H "Title: 云端值守已上线" -H "Tags: white_check_mark" \
       -d "云端守卫开始常驻值守 $(TZ=Asia/Shanghai date '+%H:%M')，本机转为备份" \
       "${CG_TOPIC:-https://ntfy.sh/spv3acc2-u81058-x7k2m9q-5c8e1f3a7d9b2e6f}" >/dev/null || true
     ALERTED=1
   fi
-  sleep 35
+  sleep 20
 done
 echo "值守结束，共 $ITER 轮"
