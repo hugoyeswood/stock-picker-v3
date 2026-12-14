@@ -1,14 +1,15 @@
 {
- "ts": 1797229194007,
- "ver": 3,
- "principal": 10000.0,
- "cash": 8422.91,
- "mv": 0.0,
- "replay_cash": 8422.91,
- "total": 8422.91,
- "totalPnl": -1577.09,
- "holdings": [],
- "trades_n": 14,
- "updated": "2026-12-14 14:19",
- "_source": "order_exec.replay"
+  "ts": 1797229194007,
+  "ver": 3,
+  "principal": 10000.0,
+  "cash": 8422.91,
+  "mv": 0.0,
+  "replay_cash": 8422.91,
+  "total": 8422.91,
+  "totalPnl": -1577.09,
+  "holdings": [],
+  "trades_n": 14,
+  "updated": "2026-12-14 15:00",
+  "_source": "order_exec.replay",
+  "last_price": {}
 }
