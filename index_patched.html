@@ -2368,7 +2368,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261214i';
+  var BUILD='20261214j';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2588,7 +2588,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js?b=20261214i" data-page-upd="2026-12-14 13:56"></script>
+<script src="./update-check.js?b=20261214j" data-page-upd="2026-12-14 14:02"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
@@ -5950,7 +5950,7 @@ setInterval(_stCheck, 1000);
       var floatTxt='';
       if(p>0&&avg>0){
         var fv=(p-avg)*o2.qty, fp=(p/avg-1)*100;
-        floatTxt=' · 现价 ¥'+f2(p)+' · 浮盈 <b style="color:'+(fv>=0?'#c62828':'#2e7d32')+';">'+(fv>=0?'+':'')+'¥'+f2(Math.abs(fv))+'（'+(fp>=0?'+':'')+f2(fp)+'%）</b>';
+        floatTxt=' · 现价 ¥'+f2(p)+' · 浮盈 <b style="color:'+(fv>=0?'#c62828':'#2e7d32')+';">'+(fv>=0?'+':'-')+'¥'+f2(Math.abs(fv))+'（'+(fp>=0?'+':'')+f2(fp)+'%）</b>';
       }
       html+='<div style="margin-top:8px;padding:7px 8px;border:1px solid #eceff1;border-radius:8px;background:#fafbfc;">'
         + '<div style="font-size:12.5px;color:#1a237e;font-weight:700;">'+esc(o2.name)+' <span style="color:#90a4ae;font-weight:400;">'+esc(o2.code)+'</span>'
