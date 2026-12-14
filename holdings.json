@@ -1,23 +1,23 @@
 {
- "ts": 1797228741896,
+ "ts": 1797229137377,
  "ver": 3,
  "principal": 10000.0,
- "cash": 6444.09,
- "mv": 2004.0,
- "replay_cash": 6444.09,
- "total": 8448.09,
- "totalPnl": -1551.91,
+ "cash": 6423.95,
+ "mv": 2008.0,
+ "replay_cash": 6423.95,
+ "total": 8431.95,
+ "totalPnl": -1568.05,
  "holdings": [
   {
    "code": "sz002582",
    "name": "好想你",
    "qty": 200,
    "cost": 10.095,
-   "last_price": 10.02,
-   "mv": 2004.0
+   "last_price": 10.04,
+   "mv": 2008.0
   }
  ],
- "trades_n": 9,
- "updated": "2026-12-14 14:12",
+ "trades_n": 13,
+ "updated": "2026-12-14 14:18",
  "_source": "order_exec.replay"
 }
