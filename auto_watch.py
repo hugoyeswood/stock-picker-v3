@@ -44,6 +44,12 @@ CONFIRM_ROUNDS = 2          # 特别关注：2 轮确认
 REC_CONFIRM = 1             # 推荐票：买区是持续条件，1 轮即执行（2026-11-26 用户“今天有机会就买”，避免等确认时价格跑出买区）
 MAX_PER_DAY = 2            # 特别关注每日最多建仓 2 只
 BUY_WINDOWS = ((935, 1130), (1300, 1440))
+# PATCH-38b（2026-12-14 12:45）：特别关注反弹买入 / 候选池补位一律先关掉。
+# 理由：12-14 上午这两条通道买了海通、中农，当天双双止损（-80.70 / -49.29）；
+# 这两条通道本质是"抓正在涨的票"，与「不许买在冲高处」冲突，历史胜率也最差。
+# 现在只保留最硬的一条：名单票回踩到买区（entry×0.97~×1.00）且过实时闸才买。
+# 要恢复把 SPECIAL_BUY 设成 True（或环境变量 SPECIAL_BUY=1），不必改代码。
+SPECIAL_BUY = (os.environ.get('SPECIAL_BUY', '0') == '1')
 
 
 def log(msg):
@@ -326,6 +332,9 @@ def build_cands(rec, items, quotes, holds, bought_today, budget, slots, sold_tod
             'tag': '推荐名单买区买入',
         })
     # ② 特别关注：趋势确认才买（优先级 2）
+    if not SPECIAL_BUY:
+        log('  SKIP 特别关注通道：PATCH-38b 已暂停（只买名单票买区），支持 SPECIAL_BUY=1 恢复')
+        items = []
     for it in items:
         code = it.get('code')
         q = quotes.get(str(code)[-6:])
@@ -374,7 +383,7 @@ def build_cands(rec, items, quotes, holds, bought_today, budget, slots, sold_tod
     # 从今日候选池（candidates.json 全市场筛选前 15 + data.json）直接补位，空仓立刻重新上仓。
     # 条件：0.5~30 元、当日 0~+6 个点（不追高、不接飞刀）、站上 MA5、MA5>=MA10、
     #      60 日区间位置 <0.5、非 ST、观察分 >=6、未持仓、今日未买过、当日未卖出过。
-    if slots > 0 and not cands:
+    if slots > 0 and not cands and SPECIAL_BUY:
         try:
             pool = []
             for pth in (os.path.join(BASE, 'candidates.json'),
