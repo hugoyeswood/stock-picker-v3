@@ -1,135 +1,126 @@
 {
-  "checked_at": "2026-12-14 15:00",
-  "strategy": "V3.1",
-  "today": {
+ "checked_at": "2026-12-15 07:37",
+ "strategy": "V3.1",
+ "today": {
+  "date": "2026-12-15",
+  "avg_ret": 0.0,
+  "stocks": [
+   {
+    "code": "sh603269",
+    "name": "海鸥股份",
+    "entry": 13.66,
+    "now": 13.66,
+    "ret": 0.0,
+    "qty": "1手（100股）"
+   },
+   {
+    "code": "sz002240",
+    "name": "盛新锂能",
+    "entry": 18.32,
+    "now": 18.32,
+    "ret": 0.0,
+    "qty": "1手（100股）"
+   },
+   {
+    "code": "sz001202",
+    "name": "炬申股份",
+    "entry": 12.0,
+    "now": 12.0,
+    "ret": 0.0,
+    "qty": "1手（100股）"
+   },
+   {
+    "code": "sz002624",
+    "name": "完美世界",
+    "entry": 9.55,
+    "now": 9.55,
+    "ret": 0.0,
+    "qty": "2手（200股）"
+   },
+   {
+    "code": "sz001210",
+    "name": "金房能源",
+    "entry": 18.08,
+    "now": 18.08,
+    "ret": 0.0,
+    "qty": "1手（100股）"
+   }
+  ]
+ },
+ "carry": {
+  "date": "2026-12-14",
+  "avg_ret": 2.14,
+  "detail": [
+   1.47,
+   5.45,
+   -0.5
+  ]
+ },
+ "history": [
+  {
+   "date": "2026-12-08",
+   "avg": 3.65,
+   "wins": 3,
+   "n": 3
+  },
+  {
+   "date": "2026-12-09",
+   "avg": 1.13,
+   "wins": 2,
+   "n": 3
+  },
+  {
+   "date": "2026-12-10",
+   "avg": 0.31,
+   "wins": 1,
+   "n": 3
+  },
+  {
+   "date": "2026-12-11",
+   "avg": 1.25,
+   "wins": 2,
+   "n": 3
+  },
+  {
+   "date": "2026-12-14",
+   "avg": 2.14,
+   "wins": 2,
+   "n": 3
+  }
+ ],
+ "win_rate_5d": 66.7,
+ "avg_ret_5d": 1.7,
+ "sum_ret_3d": 3.7,
+ "weekly_goal": {
+  "base": 10000.0,
+  "week_start": "2026-12-14",
+  "days_done": 1,
+  "rows": [
+   {
     "date": "2026-12-14",
-    "picks": [
-      {
-        "code": "sz001396",
-        "name": "誉帆科技",
-        "entry": 24.42,
-        "close": 24.78,
-        "chg": 1.47,
-        "ret": 1.47,
-        "tp": 26.86,
-        "sl": 24.05,
-        "buy_range": "23.69~24.42",
-        "tp_hit": false,
-        "sl_hit": false,
-        "in_buy": false
-      },
-      {
-        "code": "sz002891",
-        "name": "中宠股份",
-        "entry": 26.61,
-        "close": 28.06,
-        "chg": 5.45,
-        "ret": 5.45,
-        "tp": 29.27,
-        "sl": 26.21,
-        "buy_range": "25.81~26.61",
-        "tp_hit": false,
-        "sl_hit": false,
-        "in_buy": true
-      },
-      {
-        "code": "sz002582",
-        "name": "好想你",
-        "entry": 10.03,
-        "close": 9.98,
-        "chg": -0.5,
-        "ret": -0.5,
-        "tp": 11.03,
-        "sl": 9.88,
-        "buy_range": "9.73~10.03",
-        "tp_hit": false,
-        "sl_hit": false,
-        "in_buy": true
-      }
-    ],
-    "avg_ret": 2.14,
-    "idx": {
-      "上证": 0.1,
-      "深成": 0.6,
-      "创业板": 0.25
-    }
-  },
-  "carry": {
-    "date": "2026-12-10",
-    "avg_ret": 1.18,
-    "detail": [
-      2.21,
-      -0.62,
-      1.96
-    ]
-  },
-  "history": [
-    {
-      "date": "2026-12-07",
-      "avg": 0.63,
-      "wins": 2,
-      "n": 3
-    },
-    {
-      "date": "2026-12-09",
-      "avg": 0.0,
-      "wins": 0,
-      "n": 3
-    },
-    {
-      "date": "2026-12-10",
-      "avg": 0.31,
-      "wins": 1,
-      "n": 3
-    },
-    {
-      "date": "2026-12-14",
-      "n": 3,
-      "avg_ret": 2.14,
-      "rets": [
-        1.47,
-        5.45,
-        -0.5
-      ]
-    }
+    "ret": 2.14
+   }
   ],
-  "win_rate_5d": 66.7,
-  "avg_ret_5d": 2.14,
-  "sum_ret_3d": 2.14,
-  "weekly_goal": {
-    "base": 10000.0,
-    "week_start": "2026-12-14",
-    "days_done": 1,
-    "rows": [],
-    "equity": 8422.91,
-    "equity_sim": 10000.0,
-    "equity_source": "ledger",
-    "target_today": 10000.0,
-    "gap": 2577.09,
-    "week_target": 11000.0,
-    "left_days": 4,
-    "need_daily_pct": 6.9,
-    "daily_plan_pct": 1.92,
-    "pace": "BEHIND",
-    "day_start_equity": 8593.12,
-    "today_pnl": -170.21
-  },
-  "holdings": {
-    "cash": 8422.91,
-    "mv": 0.0,
-    "total": 8422.91,
-    "list": []
-  },
-  "thresholds": {
-    "day": -1.5,
-    "sum3": -3.0,
-    "win": 40.0,
-    "carry": -1.0
-  },
-  "alerts": [
-    "周目标缺口 2577.09 / 剩 4 个交易日 / 日均需 +6.89%，与「只买 +0.5~2% 温和上行、不追高」口径结构性冲突，按记录项看，不当 KPI 追",
-    "今日最大失误：中宠股份开盘 26.40 已在买区内，但 09:56 持仓已满 3 只（好想你/海通/中农）导致漏买，收盘 +5.45% 未吃到；今日已把持仓上限改 5 只",
-    "海通发展、中农联合为「特别关注反弹买入」非推荐名单票，双双止损，合计 -129.99"
-  ],
-  "verdict": "ALERT"
+  "equity": 8422.91,
+  "equity_sim": 10214.0,
+  "equity_source": "ledger",
+  "target_today": 10192.0,
+  "gap": 1769.09,
+  "week_target": 11000.0,
+  "left_days": 4,
+  "need_daily_pct": 6.9,
+  "daily_plan_pct": 1.92,
+  "pace": "BEHIND"
+ },
+ "holdings": null,
+ "thresholds": {
+  "day": -1.5,
+  "sum3": -3.0,
+  "win": 40.0,
+  "carry": -1.0
+ },
+ "alerts": [
+  "周目标缺口 -1769.09 元（今日应到 10192.00，实际 8422.91），剩余 4 日每日需 6.9%"
+ ],
+ "verdict": "ALERT"
 }
