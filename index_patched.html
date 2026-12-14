@@ -2367,7 +2367,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261214f';
+  var BUILD='20261214g';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -2587,7 +2587,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js?b=20261214f" data-page-upd="2026-12-14 12:52"></script>
+<script src="./update-check.js?b=20261214g" data-page-upd="2026-12-14 12:48"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
@@ -4178,6 +4178,14 @@ setInterval(_stCheck, 1000);
       } else {
         if(p>c.entry*1.0 || p<c.entry*0.97) return;    // 推荐票：只在买区内成交（上沿=推荐价本身，PATCH-38 2026-12-14 收紧，原来+0.5%会买在推荐价上方）
       }
+      /* PATCH-38 实时买点闸（2026-12-14）：12-14 上午买在当日高点上沿后即回落止损，前端也补同样三道闸——
+         ①实时涨幅≤+3.5%；②距当日最高：已涨>1.5% 要求回落≥1.2%，低位票≥0.3%；③现价不得低于分时均价/今开 */
+      var _pv=_lastPrev[c.code]||0, _hi=_lastHigh[c.code]||0, _av=_lastAvg[c.code]||0, _op=_lastO[c.code]||0;
+      var _rc=_pv>0?(p/_pv-1)*100:0;
+      if(_pv>0 && _rc>3.5) return;
+      if(_hi>0 && (_hi-p)/_hi*100 < (_rc>1.5?1.2:0.3)) return;
+      if(_av>0 && p<_av) return;
+      if(_op>0 && p<_op) return;
       if(window.__MKT_WEAK && _newBuys>=2) return;   /* 冲高回落日：最多新建 2 只 */
       var _cap=(window.__dynCap?window.__dynCap():KELLY_CAP);
       if(window.__MKT_WEAK) _cap=Math.floor(_cap*0.5);   /* 冲高回落日：单只预算减半 */
