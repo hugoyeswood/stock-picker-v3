@@ -50,7 +50,11 @@ while [ "$(date +%s)" -lt "$DEADLINE" ]; do
   FRESH="$(probe)"
   echo "[$(date -u +%H:%M:%S)] iter=$ITER vm=$FRESH"
   case "$FRESH" in
-    CLOSED) echo "已收盘，退出值守"; break ;;
+    CLOSED)
+      # 提前启动（cron 前置）或已收盘：9:15 前等到开盘，之后视为收盘退出
+      NOWHM=$(TZ=Asia/Shanghai date +%H%M)
+      if [ "$NOWHM" -lt 915 ]; then echo "未到 09:15，等待开盘"; sleep 300; continue; fi
+      echo "已收盘，退出值守"; break ;;
     FRESH)  sleep 45; continue ;;
   esac
 
