@@ -1,23 +1,31 @@
 {
- "ts": 1797220502712,
+ "ts": 1797228453175,
  "ver": 3,
  "principal": 10000.0,
- "cash": 6444.09,
- "mv": 1996.0,
- "replay_cash": 6444.09,
- "total": 8440.09,
- "totalPnl": -1559.91,
+ "cash": 3617.04,
+ "mv": 4826.0,
+ "replay_cash": 3617.04,
+ "total": 8443.04,
+ "totalPnl": -1556.96,
  "holdings": [
   {
    "code": "sz002582",
    "name": "好想你",
    "qty": 200,
    "cost": 10.095,
-   "last_price": 9.98,
-   "mv": 1996.0
+   "last_price": 10.02,
+   "mv": 2004.0
+  },
+  {
+   "code": "sz002891",
+   "name": "中宠股份",
+   "qty": 100,
+   "cost": 28.271,
+   "last_price": 28.22,
+   "mv": 2822.0
   }
  ],
- "trades_n": 12,
- "updated": "2026-12-14 11:55",
- "_source": "guard_state.replay"
+ "trades_n": 10,
+ "updated": "2026-12-14 14:07",
+ "_source": "order_exec.replay"
 }
