@@ -1,39 +1,39 @@
 {
- "ts": 1797214062679,
+ "ts": 1797214279414,
  "ver": 3,
  "principal": 10000.0,
  "cash": 845.96,
- "mv": 7721.0,
+ "mv": 7723.0,
  "replay_cash": 845.96,
- "total": 8566.96,
- "totalPnl": -1433.04,
+ "total": 8568.96,
+ "totalPnl": -1431.04,
  "holdings": [
   {
    "code": "sz002582",
    "name": "好想你",
    "qty": 200,
    "cost": 10.095,
-   "last_price": 10.07,
-   "mv": 2014.0
+   "last_price": 10.1,
+   "mv": 2020.0
   },
   {
    "code": "sh603162",
    "name": "海通发展",
    "qty": 300,
    "cost": 10.877,
-   "last_price": 10.85,
-   "mv": 3255.0
+   "last_price": 10.83,
+   "mv": 3249.0
   },
   {
    "code": "sz003042",
    "name": "中农联合",
    "qty": 200,
    "cost": 12.325,
-   "last_price": 12.26,
-   "mv": 2452.0
+   "last_price": 12.27,
+   "mv": 2454.0
   }
  ],
  "trades_n": 10,
- "updated": "2026-12-14 10:07",
+ "updated": "2026-12-14 10:11",
  "_source": "guard_state.replay"
 }
