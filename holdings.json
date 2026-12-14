@@ -1,21 +1,13 @@
 {
- "ts": 1797228461285,
+ "ts": 1797228741896,
  "ver": 3,
  "principal": 10000.0,
- "cash": 1335.99,
- "mv": 7103.0,
- "replay_cash": 1335.99,
- "total": 8438.99,
- "totalPnl": -1561.01,
+ "cash": 6444.09,
+ "mv": 2004.0,
+ "replay_cash": 6444.09,
+ "total": 8448.09,
+ "totalPnl": -1551.91,
  "holdings": [
-  {
-   "code": "sh605208",
-   "name": "永茂泰",
-   "qty": 200,
-   "cost": 11.405,
-   "last_price": 11.38,
-   "mv": 2276.0
-  },
   {
    "code": "sz002582",
    "name": "好想你",
@@ -23,17 +15,9 @@
    "cost": 10.095,
    "last_price": 10.02,
    "mv": 2004.0
-  },
-  {
-   "code": "sz002891",
-   "name": "中宠股份",
-   "qty": 100,
-   "cost": 28.271,
-   "last_price": 28.23,
-   "mv": 2823.0
   }
  ],
- "trades_n": 11,
- "updated": "2026-12-14 14:07",
+ "trades_n": 9,
+ "updated": "2026-12-14 14:12",
  "_source": "order_exec.replay"
 }
