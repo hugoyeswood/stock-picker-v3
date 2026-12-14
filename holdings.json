@@ -1,20 +1,20 @@
 {
- "ts": 1797215883709,
+ "ts": 1797216071020,
  "ver": 3,
  "principal": 10000.0,
  "cash": 845.96,
- "mv": 7701.0,
+ "mv": 7703.0,
  "replay_cash": 845.96,
- "total": 8546.96,
- "totalPnl": -1453.04,
+ "total": 8548.96,
+ "totalPnl": -1451.04,
  "holdings": [
   {
    "code": "sz002582",
    "name": "好想你",
    "qty": 200,
    "cost": 10.095,
-   "last_price": 10.1,
-   "mv": 2020.0
+   "last_price": 10.09,
+   "mv": 2018.0
   },
   {
    "code": "sh603162",
@@ -29,11 +29,11 @@
    "name": "中农联合",
    "qty": 200,
    "cost": 12.325,
-   "last_price": 12.22,
-   "mv": 2444.0
+   "last_price": 12.24,
+   "mv": 2448.0
   }
  ],
  "trades_n": 10,
- "updated": "2026-12-14 10:38",
+ "updated": "2026-12-14 10:41",
  "_source": "guard_state.replay"
 }
