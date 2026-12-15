@@ -1,5 +1,5 @@
 {
- "ts": 1797305655762,
+ "ts": 1797306305688,
  "ver": 3,
  "principal": 10000.0,
  "cash": 6607.87,
@@ -17,7 +17,7 @@
    "mv": 1800.0
   }
  ],
- "trades_n": 15,
- "updated": "2026-12-15 11:34",
- "_source": "rebuild_from_ledger"
+ "trades_n": 18,
+ "updated": "2026-12-15 11:45",
+ "_source": "guard_state.replay"
 }
