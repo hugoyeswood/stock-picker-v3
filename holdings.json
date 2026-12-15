@@ -1,15 +1,23 @@
 {
-  "ts": 1797229194007,
-  "ver": 3,
-  "principal": 10000.0,
-  "cash": 8422.91,
-  "mv": 0.0,
-  "replay_cash": 8422.91,
-  "total": 8422.91,
-  "totalPnl": -1577.09,
-  "holdings": [],
-  "trades_n": 14,
-  "updated": "2026-12-14 15:00",
-  "_source": "order_exec.replay",
-  "last_price": {}
+ "ts": 1797305655762,
+ "ver": 3,
+ "principal": 10000.0,
+ "cash": 6607.87,
+ "mv": 1800.0,
+ "replay_cash": 6607.87,
+ "total": 8407.87,
+ "totalPnl": -1592.13,
+ "holdings": [
+  {
+   "code": "sz002240",
+   "name": "盛新锂能",
+   "qty": 100,
+   "cost": 18.15,
+   "last_price": 18.0,
+   "mv": 1800.0
+  }
+ ],
+ "trades_n": 15,
+ "updated": "2026-12-15 11:34",
+ "_source": "rebuild_from_ledger"
 }
