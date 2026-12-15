@@ -784,31 +784,31 @@
      "code": "sh603269",
      "name": "海鸥股份",
      "entry": 13.66,
-     "close": null
+     "close": 13.77
     },
     {
      "code": "sz002240",
      "name": "盛新锂能",
      "entry": 18.32,
-     "close": null
+     "close": 18.11
     },
     {
      "code": "sz001202",
      "name": "炬申股份",
      "entry": 12.0,
-     "close": null
+     "close": 11.74
     },
     {
      "code": "sz002624",
      "name": "完美世界",
      "entry": 9.55,
-     "close": null
+     "close": 9.27
     },
     {
      "code": "sz001210",
      "name": "金房能源",
      "entry": 18.08,
-     "close": null
+     "close": 18.29
     }
    ]
   }
