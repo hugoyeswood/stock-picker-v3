@@ -776,7 +776,42 @@
      "close": 9.98
     }
    ]
+  },
+  {
+   "date": "2026-12-15",
+   "stocks": [
+    {
+     "code": "sh603269",
+     "name": "海鸥股份",
+     "entry": 13.66,
+     "close": null
+    },
+    {
+     "code": "sz002240",
+     "name": "盛新锂能",
+     "entry": 18.32,
+     "close": null
+    },
+    {
+     "code": "sz001202",
+     "name": "炬申股份",
+     "entry": 12.0,
+     "close": null
+    },
+    {
+     "code": "sz002624",
+     "name": "完美世界",
+     "entry": 9.55,
+     "close": null
+    },
+    {
+     "code": "sz001210",
+     "name": "金房能源",
+     "entry": 18.08,
+     "close": null
+    }
+   ]
   }
  ],
- "updated": "2026-12-15 07:40"
+ "updated": "2026-12-15 08:35"
 }
