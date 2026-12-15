@@ -1,68 +1,79 @@
 {
- "checked_at": "2026-12-15 07:37",
+ "checked_at": "2026-12-15 15:00",
  "strategy": "V3.1",
  "today": {
   "date": "2026-12-15",
-  "avg_ret": 0.0,
+  "avg_ret": -0.4,
   "stocks": [
    {
     "code": "sh603269",
     "name": "海鸥股份",
-    "entry": 13.66,
-    "now": 13.66,
-    "ret": 0.0,
-    "qty": "1手（100股）"
+    "entry": 13.65,
+    "now": 13.77,
+    "ret": 0.88,
+    "qty": "1手（100股）",
+    "tp": 15.02,
+    "sl": 13.45,
+    "chg": 0.81
    },
    {
     "code": "sz002240",
     "name": "盛新锂能",
-    "entry": 18.32,
-    "now": 18.32,
-    "ret": 0.0,
-    "qty": "1手（100股）"
+    "entry": 18.1,
+    "now": 18.11,
+    "ret": 0.06,
+    "qty": "1手（100股）",
+    "tp": 19.91,
+    "sl": 17.83,
+    "chg": -1.15
    },
    {
     "code": "sz001202",
     "name": "炬申股份",
     "entry": 12.0,
-    "now": 12.0,
-    "ret": 0.0,
-    "qty": "1手（100股）"
+    "now": 11.74,
+    "ret": -2.17,
+    "qty": "1手（100股）",
+    "tp": 13.2,
+    "sl": 11.82,
+    "chg": -2.17
    },
    {
     "code": "sz002624",
     "name": "完美世界",
-    "entry": 9.55,
-    "now": 9.55,
-    "ret": 0.0,
-    "qty": "2手（200股）"
+    "entry": 9.48,
+    "now": 9.27,
+    "ret": -2.22,
+    "qty": "2手（200股）",
+    "tp": 10.43,
+    "sl": 9.34,
+    "chg": -2.93
    },
    {
     "code": "sz001210",
     "name": "金房能源",
-    "entry": 18.08,
-    "now": 18.08,
-    "ret": 0.0,
-    "qty": "1手（100股）"
+    "entry": 18.03,
+    "now": 18.29,
+    "ret": 1.44,
+    "qty": "1手（100股）",
+    "tp": 19.83,
+    "sl": 17.76,
+    "chg": 1.16
    }
   ]
  },
  "carry": {
-  "date": "2026-12-14",
-  "avg_ret": 2.14,
+  "date": "2026-12-15",
+  "avg_ret": -0.4,
   "detail": [
-   1.47,
-   5.45,
-   -0.5
+   0.88,
+   0.06,
+   -2.17,
+   -2.22,
+   1.44
   ]
  },
  "history": [
-  {
-   "date": "2026-12-08",
-   "avg": 3.65,
-   "wins": 3,
-   "n": 3
-  },
   {
    "date": "2026-12-09",
    "avg": 1.13,
@@ -86,33 +97,57 @@
    "avg": 2.14,
    "wins": 2,
    "n": 3
+  },
+  {
+   "date": "2026-12-15",
+   "avg": -0.4,
+   "wins": 3,
+   "n": 5
   }
  ],
- "win_rate_5d": 66.7,
- "avg_ret_5d": 1.7,
- "sum_ret_3d": 3.7,
+ "win_rate_5d": 58.8,
+ "avg_ret_5d": 0.89,
+ "sum_ret_3d": 2.99,
  "weekly_goal": {
   "base": 10000.0,
   "week_start": "2026-12-14",
-  "days_done": 1,
+  "days_done": 2,
   "rows": [
    {
     "date": "2026-12-14",
     "ret": 2.14
+   },
+   {
+    "date": "2026-12-15",
+    "ret": -0.4
    }
   ],
-  "equity": 8422.91,
+  "equity": 8418.87,
   "equity_sim": 10214.0,
   "equity_source": "ledger",
-  "target_today": 10192.0,
-  "gap": 1769.09,
+  "target_today": 10387.7,
+  "gap": 2581.13,
   "week_target": 11000.0,
-  "left_days": 4,
-  "need_daily_pct": 6.9,
+  "left_days": 3,
+  "need_daily_pct": 9.3,
   "daily_plan_pct": 1.92,
   "pace": "BEHIND"
  },
- "holdings": null,
+ "holdings": {
+  "date": "2026-12-15",
+  "cash": 6607.87,
+  "mv": 1811.0,
+  "total": 8418.87,
+  "positions": [
+   {
+    "code": "sz002240",
+    "name": "盛新锂能",
+    "qty": 100,
+    "cost": 18.15,
+    "last": 18.11
+   }
+  ]
+ },
  "thresholds": {
   "day": -1.5,
   "sum3": -3.0,
@@ -120,7 +155,21 @@
   "carry": -1.0
  },
  "alerts": [
-  "周目标缺口 -1769.09 元（今日应到 10192.00，实际 8422.91），剩余 4 日每日需 6.9%"
+  {
+   "level": "alert",
+   "id": "weekly_gap",
+   "msg": "周目标缺口 2581.13 元，剩余 3 个交易日需日均 +9.3%"
+  },
+  {
+   "level": "warn",
+   "id": "caliber_conflict",
+   "msg": "该缺口与「只买 +0.5~2% 温和上行、不追高」口径结构性冲突，按记录项看，不追 KPI"
+  },
+  {
+   "level": "warn",
+   "id": "today_weak",
+   "msg": "今日 5 只等权 -0.4%（3 涨 2 跌），跑输大盘"
+  }
  ],
  "verdict": "ALERT"
 }
