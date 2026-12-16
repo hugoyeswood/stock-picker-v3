@@ -811,7 +811,42 @@
      "close": 18.29
     }
    ]
+  },
+  {
+   "date": "2026-12-16",
+   "stocks": [
+    {
+     "code": "sh600110",
+     "name": "诺德股份",
+     "entry": 8.2,
+     "close": null
+    },
+    {
+     "code": "sh603248",
+     "name": "锡华科技",
+     "entry": 14.62,
+     "close": null
+    },
+    {
+     "code": "sh603185",
+     "name": "弘元绿能",
+     "entry": 12.45,
+     "close": null
+    },
+    {
+     "code": "sz001299",
+     "name": "美能能源",
+     "entry": 8.53,
+     "close": null
+    },
+    {
+     "code": "sh600792",
+     "name": "云煤能源",
+     "entry": 3.63,
+     "close": null
+    }
+   ]
   }
  ],
- "updated": "2026-12-15 08:35"
+ "updated": "2026-12-16 08:08"
 }
