@@ -1,28 +1,28 @@
 {
- "ts": 1797389234586,
+ "ts": 1797389423960,
  "ver": 3,
  "principal": 10000.0,
  "cash": 2322.78,
- "mv": 6170.0,
+ "mv": 6161.0,
  "replay_cash": 2322.78,
- "total": 8492.78,
- "totalPnl": -1507.22,
+ "total": 8483.78,
+ "totalPnl": -1516.22,
  "holdings": [
   {
    "code": "sz002240",
    "name": "sz002240",
    "qty": 100,
    "cost": 18.15,
-   "last_price": 19.06,
-   "mv": 1906.0
+   "last_price": 19.0,
+   "mv": 1900.0
   },
   {
    "code": "sh600059",
    "name": "古越龙山",
    "qty": 100,
    "cost": 8.59,
-   "last_price": 8.5,
-   "mv": 850.0
+   "last_price": 8.47,
+   "mv": 847.0
   },
   {
    "code": "sh600792",
@@ -42,6 +42,6 @@
   }
  ],
  "trades_n": 21,
- "updated": "2026-12-16 10:47",
+ "updated": "2026-12-16 10:50",
  "_source": "guard_state.replay"
 }
