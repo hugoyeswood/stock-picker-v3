@@ -1,20 +1,20 @@
 {
- "ts": 1797396961565,
+ "ts": 1797397201886,
  "ver": 3,
  "principal": 10000.0,
  "cash": 2322.78,
- "mv": 6164.0,
+ "mv": 6165.0,
  "replay_cash": 2322.78,
- "total": 8486.78,
- "totalPnl": -1513.22,
+ "total": 8487.78,
+ "totalPnl": -1512.22,
  "holdings": [
   {
    "code": "sz002240",
    "name": "sz002240",
    "qty": 100,
    "cost": 18.15,
-   "last_price": 18.92,
-   "mv": 1892.0
+   "last_price": 18.93,
+   "mv": 1893.0
   },
   {
    "code": "sh600059",
@@ -42,6 +42,6 @@
   }
  ],
  "trades_n": 21,
- "updated": "2026-12-16 12:56",
+ "updated": "2026-12-16 13:00",
  "_source": "guard_state.replay"
 }
