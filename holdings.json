@@ -1,21 +1,13 @@
 {
- "ts": 1797397201886,
+ "ts": 1797397468919,
  "ver": 3,
  "principal": 10000.0,
- "cash": 2322.78,
- "mv": 6165.0,
- "replay_cash": 2322.78,
- "total": 8487.78,
- "totalPnl": -1512.22,
+ "cash": 4200.82,
+ "mv": 4269.0,
+ "replay_cash": 4200.82,
+ "total": 8469.82,
+ "totalPnl": -1530.18,
  "holdings": [
-  {
-   "code": "sz002240",
-   "name": "sz002240",
-   "qty": 100,
-   "cost": 18.15,
-   "last_price": 18.93,
-   "mv": 1893.0
-  },
   {
    "code": "sh600059",
    "name": "古越龙山",
@@ -29,19 +21,19 @@
    "name": "云煤能源",
    "qty": 500,
    "cost": 3.61,
-   "last_price": 3.58,
-   "mv": 1790.0
+   "last_price": 3.57,
+   "mv": 1785.0
   },
   {
    "code": "sh600110",
    "name": "诺德股份",
    "qty": 200,
    "cost": 8.105,
-   "last_price": 8.17,
-   "mv": 1634.0
+   "last_price": 8.18,
+   "mv": 1636.0
   }
  ],
- "trades_n": 21,
- "updated": "2026-12-16 13:00",
+ "trades_n": 22,
+ "updated": "2026-12-16 13:04",
  "_source": "guard_state.replay"
 }
