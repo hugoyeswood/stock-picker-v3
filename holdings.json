@@ -1,12 +1,12 @@
 {
- "ts": 1797399229930,
+ "ts": 1797399493646,
  "ver": 3,
  "principal": 10000.0,
  "cash": 4200.82,
- "mv": 4282.0,
+ "mv": 4267.0,
  "replay_cash": 4200.82,
- "total": 8482.82,
- "totalPnl": -1517.18,
+ "total": 8467.82,
+ "totalPnl": -1532.18,
  "holdings": [
   {
    "code": "sh600059",
@@ -21,8 +21,8 @@
    "name": "云煤能源",
    "qty": 500,
    "cost": 3.61,
-   "last_price": 3.61,
-   "mv": 1805.0
+   "last_price": 3.58,
+   "mv": 1790.0
   },
   {
    "code": "sh600110",
@@ -34,6 +34,6 @@
   }
  ],
  "trades_n": 22,
- "updated": "2026-12-16 13:33",
+ "updated": "2026-12-16 13:38",
  "_source": "guard_state.replay"
 }
