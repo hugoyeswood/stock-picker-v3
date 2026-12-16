@@ -1,31 +1,31 @@
 {
- "ts": 1797403174899,
+ "ts": 1797403422227,
  "ver": 3,
  "principal": 10000.0,
  "cash": 5969.91,
- "mv": 2476.0,
+ "mv": 2478.0,
  "replay_cash": 5969.91,
- "total": 8445.91,
- "totalPnl": -1554.09,
+ "total": 8447.91,
+ "totalPnl": -1552.09,
  "holdings": [
   {
    "code": "sh600059",
    "name": "古越龙山",
    "qty": 100,
    "cost": 8.59,
-   "last_price": 8.5,
-   "mv": 850.0
+   "last_price": 8.54,
+   "mv": 854.0
   },
   {
    "code": "sh600110",
    "name": "诺德股份",
    "qty": 200,
    "cost": 8.105,
-   "last_price": 8.13,
-   "mv": 1626.0
+   "last_price": 8.12,
+   "mv": 1624.0
   }
  ],
  "trades_n": 23,
- "updated": "2026-12-16 14:39",
+ "updated": "2026-12-16 14:43",
  "_source": "guard_state.replay"
 }
