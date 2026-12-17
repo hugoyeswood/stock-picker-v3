@@ -1,12 +1,12 @@
 {
- "ts": 1797476438619,
+ "ts": 1797476723419,
  "ver": 3,
  "principal": 10000.0,
  "cash": 5969.91,
- "mv": 2483.0,
+ "mv": 2479.0,
  "replay_cash": 5969.91,
- "total": 8452.91,
- "totalPnl": -1547.09,
+ "total": 8448.91,
+ "totalPnl": -1551.09,
  "holdings": [
   {
    "code": "sh600059",
@@ -21,11 +21,11 @@
    "name": "sh600110",
    "qty": 200,
    "cost": 8.105,
-   "last_price": 8.08,
-   "mv": 1616.0
+   "last_price": 8.06,
+   "mv": 1612.0
   }
  ],
  "trades_n": 23,
- "updated": "2026-12-17 11:00",
+ "updated": "2026-12-17 11:05",
  "_source": "guard_state.replay"
 }
