@@ -1345,7 +1345,7 @@ function _slOf(cost,price,custom,code){
      盈利成立（≥成本×1.02）后仍走原有「3 日空间 / 峰值跟踪 / +2% 锁利」。 */
   var _rb=false; try{ _rb=!!(window.__RB&&window.__RB[code]&&window.__RB[code].strong); }catch(e){}
   var base=cost*(_rb?0.95:0.985), lock=cost*1.02, v=custom?parseFloat(custom):0;
-  if(v>0 && (Math.abs(v/base-1)<=0.03 || Math.abs(v/(cost*0.95)-1)<=0.03)) v=0;   /* 默认线不视作自定义 */
+  if(v>0 && (Math.abs(v/base-1)<=0.03 || Math.abs(v/(cost*0.985)-1)<=0.03)) v=0;   /* 默认线不视作自定义 */
   if(!(cost>0&&price>0)) return v>0?v:base;
   if(price<lock) return v>0?v:base;
   /* 盈利成立之后：先看 3 日还有没有空间 */
@@ -2154,7 +2154,7 @@ function holdAdviceFor(h){
   var p=_lastPrice[h.code]||0; if(!p||isNaN(p)) return null;
   var cost=h.cost/h.qty;
   var s=loadHS()[h.code]||{};
-  var sl=s.sl?parseFloat(s.sl):cost*0.95;
+  var sl=s.sl?parseFloat(s.sl):cost*0.985;
   var tp=s.tp?parseFloat(s.tp):cost*1.10;
   var chg=_lastChg[h.code]||0; if(isNaN(chg)) chg=0;
   var vr=_lastVol[h.code]||0; var tr=_lastTr[h.code]||0; var amp=_lastAmp[h.code]||0;
@@ -2588,7 +2588,7 @@ document.addEventListener('click', function(e){
 }, false);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', swBoot); else setTimeout(swBoot, 500);
 </script>
-<script src="./update-check.js?b=20261214j" data-page-upd="2026-12-18 14:31"></script>
+<script src="./update-check.js?b=20261214j" data-page-upd="2026-12-19 14:23"></script>
 <script>
 /* ===== 买后跟踪 · 卖出提醒（V3） ===== */
 (function(){
