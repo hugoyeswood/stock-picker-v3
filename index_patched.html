@@ -214,6 +214,12 @@
 
 
 
+
+
+
+
+
+
 <style id="sp3Theme">
 /* ========== SP3 UI 3.0 · 午夜鎏金 ========== */
 :root{--ink:#0b1440;--ink2:#16266a;--blue:#2a3fa6;--gold:#f2c66d;--gold2:#d9a441;--canvas:#eceff8;--line:rgba(16,26,72,.07);}
@@ -353,6 +359,122 @@ body>.sub .ver-badge{background:rgba(255,255,255,.08);color:#cfd9ff;border:1px s
 .sp3-toast b{display:block;font-size:12.5px;color:#f4d48a;margin-bottom:2px;}
 .sp3-toast span{font-size:11.5px;color:#dfe6ff;display:block;max-width:74vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
+
+/* =====================================================================
+   SP3 UI 5.0 · 暗黑指挥舱（方案A）—— 覆盖全站为深空霓虹终端风
+   ===================================================================== */
+html,body{background:#050a1c!important;color:#e6ecff!important;}
+body{background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px),
+  radial-gradient(720px 300px at 100% -60px,rgba(139,92,246,.28) 0%,rgba(5,10,28,0) 65%),
+  radial-gradient(600px 300px at -10% 120px,rgba(34,211,238,.14) 0%,rgba(5,10,28,0) 65%)!important;
+  background-size:22px 22px,22px 22px,auto,auto!important;background-repeat:repeat,repeat,no-repeat,no-repeat!important;background-attachment:fixed!important;}
+/* 顶栏名片 → 终端标题条 */
+body>h1{border-radius:18px 18px 0 0;background-image:linear-gradient(90deg,#071233 0%,#0c1e52 60%,#1a1f6e 100%)!important;border:1px solid rgba(56,189,248,.28);border-bottom:none;letter-spacing:1.2px;font-size:20px;}
+body>h1::after{background:linear-gradient(90deg,#22d3ee,rgba(139,92,246,.6),rgba(0,0,0,0))!important;height:1.5px!important;}
+body>h1 .ver-badge.brand{background:linear-gradient(135deg,#22d3ee,#8b5cf6)!important;color:#04102a!important;box-shadow:0 0 16px rgba(34,211,238,.45)!important;}
+body>.sub{border-radius:0 0 18px 18px;background-image:linear-gradient(90deg,#071233 0%,#0c1e52 60%,#1a1f6e 100%)!important;border:1px solid rgba(56,189,248,.28);border-top:none;color:#8fa6dd!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important;}
+body>.sub #pageUpd{color:#22d3ee!important;}
+body>.sub #headCash{color:#fbbf24!important;}
+body>.sub .ver-badge{background:rgba(34,211,238,.1)!important;color:#7dd3fc!important;border-color:rgba(34,211,238,.3)!important;}
+/* 标签栏 */
+.tabs{background:rgba(6,12,32,.92)!important;border-bottom:1px solid rgba(56,189,248,.18)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+.tab-btn{background:rgba(13,28,68,.8)!important;color:#8fa6dd!important;border:1px solid rgba(56,189,248,.2)!important;box-shadow:none!important;}
+.tab-btn.active{background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(139,92,246,.3))!important;color:#22d3ee!important;border-color:rgba(34,211,238,.65)!important;box-shadow:0 0 18px rgba(34,211,238,.25)!important;}
+.tab-btn.sp3-lv-btn{background:rgba(139,92,246,.14)!important;color:#c4b5fd!important;border-color:rgba(139,92,246,.45)!important;}
+.tab-btn.sp3-lv-btn.active{background:linear-gradient(135deg,rgba(139,92,246,.5),rgba(34,211,238,.3))!important;color:#fff!important;border-color:rgba(167,139,250,.85)!important;box-shadow:0 0 18px rgba(139,92,246,.4)!important;}
+/* 搜索 / 提示 / 资金面板 */
+.search-box input{background:rgba(13,28,68,.72)!important;color:#e6ecff!important;border:1px solid rgba(56,189,248,.25)!important;box-shadow:none!important;}
+.search-box input::placeholder{color:#6f84c9!important;}
+.search-box button{background:linear-gradient(135deg,#0891b2,#6d28d9)!important;color:#fff!important;box-shadow:0 0 16px rgba(34,211,238,.3)!important;}
+.tip{background:rgba(13,28,68,.55)!important;color:#9fb0e6!important;border:1px solid rgba(56,189,248,.16)!important;border-left:3px solid #22d3ee!important;box-shadow:none!important;}
+.tip b{color:#7dd3fc!important;}
+.budget-panel,#fundPanel{background:linear-gradient(140deg,#081334 0%,#0c1e52 55%,#151a5e 100%)!important;border:1px solid rgba(56,189,248,.28)!important;box-shadow:0 0 26px rgba(34,211,238,.10),inset 0 1px 0 rgba(255,255,255,.05)!important;}
+#fundPanel .fp-lab{color:#7f93cf!important;}
+#fundPanel .fp-row b,#fundPanel b{color:#22d3ee!important;}
+#fundPanel .fp-gold{color:#22d3ee!important;}
+#fundPanel .fp-blackgold{color:#fbbf24!important;}
+.err-banner{background:rgba(255,107,122,.12)!important;color:#ffb3bb!important;border:1px solid rgba(255,107,122,.35)!important;}
+.market-badge{background:rgba(34,211,238,.12)!important;color:#7dd3fc!important;border:1px solid rgba(34,211,238,.3)!important;}
+/* 卡片统一 → 深空玻璃 */
+.card{border-radius:16px!important;background:linear-gradient(160deg,rgba(16,32,80,.92),rgba(9,18,48,.92))!important;border:1px solid rgba(56,189,248,.2)!important;box-shadow:0 0 26px rgba(34,211,238,.08)!important;color:#e6ecff!important;}
+.short-term{border:1px solid rgba(251,191,36,.4)!important;box-shadow:0 0 26px rgba(251,191,36,.12)!important;}
+#stRecContainer .st-item{background:rgba(11,24,62,.75)!important;border:1px solid rgba(56,189,248,.2)!important;border-radius:14px!important;color:#e6ecff!important;}
+.st-summary{background:rgba(251,191,36,.1)!important;color:#fde68a!important;border-radius:12px!important;}
+.foot{color:#5d72b5!important;}
+/* 两条线：中长线价值 → 暗色化 */
+#tabVal .sp3-v-hero{background-image:radial-gradient(120% 140% at 100% 0%,rgba(139,92,246,.4),rgba(8,19,52,.95) 55%)!important;border:1px solid rgba(139,92,246,.4)!important;box-shadow:0 0 40px rgba(34,211,238,.12)!important;border-radius:20px!important;}
+.sp3-v-hero .t{color:#e6ecff!important;}
+.sp3-v-hero .k,.sp3-v-hero .u{color:#22d3ee!important;}
+.sp3-v-hero .s{color:#8fa6dd!important;}
+.sp3-v-acct .it{background:rgba(13,28,68,.78)!important;border:1px solid rgba(56,189,248,.2)!important;box-shadow:none!important;border-radius:14px!important;}
+.sp3-v-acct .it .k{color:#7f93cf!important;}
+.sp3-v-acct .it .v{color:#22d3ee!important;}
+.sp3-v-acct .it .s{color:#6f84c9!important;}
+.sp3-v-sec{color:#7dd3fc!important;}
+.sp3-v-sec small{color:#6f84c9!important;}
+.sp3-v-card{background:linear-gradient(160deg,rgba(16,32,80,.92),rgba(9,18,48,.92))!important;border:1px solid rgba(56,189,248,.2)!important;box-shadow:0 0 22px rgba(34,211,238,.07)!important;border-radius:16px!important;color:#e6ecff!important;}
+.sp3-v-top .nm{color:#e6ecff!important;}
+.sp3-v-top .cd{color:#7f93cf!important;}
+.sp3-v-top .px{color:#ff6b7a!important;}
+.sp3-v-tag{background:rgba(34,211,238,.1)!important;color:#7dd3fc!important;border-color:rgba(34,211,238,.3)!important;}
+.sp3-v-tag.gold{background:rgba(251,191,36,.12)!important;color:#fbbf24!important;border-color:rgba(251,191,36,.35)!important;}
+.sp3-v-tag.grn{background:rgba(61,220,151,.12)!important;color:#3ddc97!important;border-color:rgba(61,220,151,.3)!important;}
+.sp3-v-kv{color:#8fa6dd!important;}
+.sp3-v-kv b{color:#e6ecff!important;}
+.sp3-v-why{background:rgba(255,255,255,.05)!important;color:#a9b6dc!important;}
+.sp3-v-lv{background:rgba(251,191,36,.08)!important;color:#fbbf24!important;}
+.sp3-v-empty{background:rgba(13,28,68,.55)!important;color:#7f93cf!important;border-color:rgba(56,189,248,.25)!important;}
+.sp3-v-note{color:#5d72b5!important;}
+.sp3-ctag{background:rgba(251,191,36,.12)!important;color:#fbbf24!important;border-color:rgba(251,191,36,.4)!important;}
+.sp3-ctag.bad{background:rgba(255,107,122,.12)!important;color:#ff8f99!important;border-color:rgba(255,107,122,.35)!important;}
+/* 总览面板（#sp3Dash）暗色霓虹微调 */
+.sp3-dash{background:linear-gradient(165deg,rgba(10,20,54,.95),rgba(6,12,32,.95))!important;border:1px solid rgba(56,189,248,.22)!important;border-radius:22px!important;box-shadow:0 0 34px rgba(34,211,238,.08)!important;}
+.sp3-tile{background:rgba(13,28,68,.82)!important;border:1px solid rgba(56,189,248,.2)!important;border-radius:14px!important;}
+.sp3-tile .k{color:#7f93cf!important;}
+.sp3-panel{background:rgba(11,24,62,.72)!important;border:1px solid rgba(56,189,248,.16)!important;border-radius:16px!important;}
+.sp3-panel-h span{color:#7dd3fc!important;}
+.sp3-dash-kicker{color:#22d3ee!important;}
+.sp3-dash-title{color:#e6ecff!important;}
+.sp3-chip{background:rgba(34,211,238,.08)!important;border-color:rgba(34,211,238,.22)!important;color:#a9b6dc!important;}
+/* 铃铛 / 浮钮 → 霓虹 */
+#sp3Bell{background:radial-gradient(circle at 30% 25%,#0891b2 0%,#0a1240 72%)!important;border:1.5px solid rgba(34,211,238,.8)!important;box-shadow:0 0 22px rgba(34,211,238,.45),inset 0 1px 0 rgba(255,255,255,.18)!important;}
+#manualRefreshBtn{background:linear-gradient(135deg,#0891b2,#6d28d9)!important;color:#fff!important;border:1px solid rgba(34,211,238,.7)!important;box-shadow:0 0 20px rgba(34,211,238,.35)!important;}
+.sp3-sheet{background:linear-gradient(170deg,#071233 0%,#0c1e52 60%,#16206a 100%)!important;border-top:1px solid rgba(34,211,238,.5)!important;}
+.sp3-sheet-head{color:#22d3ee!important;}
+.sp3-mini-btn{background:linear-gradient(135deg,#22d3ee,#8b5cf6)!important;color:#04102a!important;}
+.sp3-toast{background:linear-gradient(135deg,#071233,#16206a)!important;border-color:rgba(34,211,238,.6)!important;}
+.sp3-toast b{color:#22d3ee!important;}
+
+
+body>h1::before{content:"◈ ";color:#22d3ee;font-weight:900;}
+#hdrHealth{background:rgba(34,211,238,.08)!important;color:#7dd3fc!important;border-bottom:1px solid rgba(56,189,248,.18)!important;}
+/* 自检浮层 / 顶部告警条 / 页内按钮 → 暗色 */
+#scDetail{background:linear-gradient(170deg,#0a1638,#0c1e52)!important;color:#dfe6ff!important;border:1px solid rgba(56,189,248,.35)!important;border-radius:16px!important;box-shadow:0 14px 40px rgba(0,0,0,.6)!important;}
+#scDetail h4{color:#22d3ee!important;}
+#scDetail .it{border-bottom:1px dashed rgba(56,189,248,.18)!important;color:#c9d4f5!important;}
+#scDetail .it b{color:#e6ecff!important;}
+#scDetail button{background:linear-gradient(135deg,#0891b2,#6d28d9)!important;color:#fff!important;border:none!important;border-radius:12px!important;padding:8px 14px!important;margin:6px 8px 0 0!important;font-weight:700!important;}
+#scDetail button.close{background:rgba(255,255,255,.1)!important;color:#cfd9ff!important;}
+#stAlertBar{background:linear-gradient(90deg,#7f1d1d,#b91c1c)!important;border-bottom:1px solid rgba(255,107,122,.6)!important;}
+button{color:inherit;}
+.tab-page button:not(.tab-btn){background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(139,92,246,.32))!important;color:#e6ecff!important;border:1px solid rgba(56,189,248,.4)!important;box-shadow:0 0 14px rgba(34,211,238,.18)!important;}
+
+/* ===== AI 市场脉搏（首页顶部圆环）===== */
+.sp3-pulse{position:relative;margin:0 0 12px;padding:16px 16px 14px;border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 140% at 100% 0%,rgba(139,92,246,.38),rgba(10,20,56,.92) 55%);
+  border:1px solid rgba(139,92,246,.38);box-shadow:0 0 40px rgba(34,211,238,.12);}
+.sp3-pulse .lab{font-size:10px;letter-spacing:2.4px;color:#22d3ee;font-weight:800;}
+.sp3-pulse .rw{display:flex;align-items:center;gap:15px;margin-top:10px;}
+.sp3-pulse .rg{width:88px;height:88px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(#fbbf24 0 var(--p,50%),rgba(255,255,255,.09) 0);box-shadow:0 0 22px rgba(251,191,36,.25);}
+.sp3-pulse .rg i{width:69px;height:69px;border-radius:50%;background:#0a1230;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;}
+.sp3-pulse .rg b{font-size:22px;color:#fbbf24;line-height:1;font-variant-numeric:tabular-nums;}
+.sp3-pulse .rg span{font-size:9.5px;color:#8b9cf0;margin-top:3px;}
+.sp3-pulse h2{font-size:16px;font-weight:800;color:#e6ecff;margin:0;}
+.sp3-pulse p{font-size:11px;color:#9fb0e6;line-height:1.7;margin-top:4px;}
+.sp3-pulse .tk{display:flex;gap:14px;margin-top:10px;font-size:10.5px;color:#7f93cf;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(56,189,248,.15);padding-top:8px;}
+.sp3-pulse .tk b{color:#22d3ee;}
+
 /* ========== 两条线：中长线价值 ========== */
 .tab-btn.sp3-lv-btn{color:#7a4b00;background:linear-gradient(135deg,#fff3d6,#ffe2a6);border:1px solid rgba(217,164,65,.55);}
 .tab-btn.sp3-lv-btn.active{background:linear-gradient(135deg,#5b3a00,#b97f14 60%,#e0a93a)!important;color:#fff8e6!important;border-color:rgba(255,225,154,.8)!important;box-shadow:0 8px 20px rgba(120,80,10,.32);}
@@ -412,6 +534,9 @@ body>.sub .ver-badge{background:rgba(255,255,255,.08);color:#cfd9ff;border:1px s
   <button class="tab-btn" data-tab="tabHold">📊 我的持仓</button>
   <button class="tab-btn" data-tab="tabFav">📌 自选股</button>
   
+  
+  
+  
   <button class="tab-btn sp3-lv-btn" data-tab="tabVal">🏦 中长线</button>
   <a class="tab-btn" href="plan-202612.html" style="text-decoration:none;">📅 12月计划</a>
 </div>
@@ -424,6 +549,7 @@ body>.sub .ver-badge{background:rgba(255,255,255,.08);color:#cfd9ff;border:1px s
 
 <div class="tab-page active" id="tabRec">
 <!-- SP3-DASH-START -->
+<div id="sp3Pulse" class="sp3-pulse"></div>
 <div id="sp3Dash" class="sp3-dash">
   <div class="sp3-dash-head">
     <div><div class="sp3-dash-kicker">PRIVATE DASHBOARD</div><div class="sp3-dash-title">今日总览</div></div>
@@ -493,6 +619,9 @@ body>.sub .ver-badge{background:rgba(255,255,255,.08);color:#cfd9ff;border:1px s
 </div>
 </div>
 <style>#tabFav .sw-item button{min-height:34px;}#tabFav .sw-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}</style>
+
+
+
 
 
 <!-- SP3-VAL-START -->
@@ -2596,7 +2725,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261219d';
+  var BUILD='20261219f';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -6238,6 +6367,15 @@ setInterval(_stCheck, 1000);
 
 
 
+
+
+
+
+
+
+
+
+
 <!-- SP3-FLOAT-START -->
 <div id="sp3Bell" title="信号提醒"><span>🔔</span><i id="sp3BellDot" class="sp3-dot" style="display:none">0</i></div>
 <div id="sp3SheetMask" class="sp3-mask">
@@ -6290,8 +6428,21 @@ setInterval(_stCheck, 1000);
   }
 
   // ---------- 主渲染 ----------
+  function renderPulse(d){
+    var el=$('sp3Pulse'); if(!el) return;
+    var s=d.sentiment||{};
+    if(s.score==null){ el.style.display='none'; return; }
+    var score=Number(s.score||0);
+    var col=score>=60?'#ff6b7a':(score>=40?'#fbbf24':'#3ddc97');
+    var adv=score>=60?'情绪偏热 · 可积极出手':(score>=40?'情绪中性 · 精选出手，不追高':'情绪偏冷 · 控制仓位，轻仓试错');
+    el.innerHTML='<div class="lab">◈ AI MARKET PULSE · 智能研判</div>'+
+      '<div class="rw"><div class="rg" style="background:conic-gradient('+col+' 0 '+Math.max(2,Math.min(100,score))+'%,rgba(255,255,255,.09) 0)"><i><b style="color:'+col+'">'+score+'</b><span>'+esc(s.mood||'')+'</span></i></div>'+
+      '<div><h2>'+esc(adv)+'</h2><p>涨停 <b style="color:#ff6b7a">'+esc(s.zt)+'</b> · 炸板 <b style="color:#fbbf24">'+esc(s.zb)+'</b> · 跌停 <b style="color:#3ddc97">'+esc(s.dt)+'</b><br>封板率 '+esc(s.seal_rate)+'% · 最高 '+esc(s.max_lb)+' 连板 · 数据 '+esc(d.data_updated||'')+'</p></div></div>'+
+      '<div class="tk"><span>涨停 <b>'+esc(s.zt)+'</b></span><span>炸板 <b>'+esc(s.zb)+'</b></span><span>跌停 <b>'+esc(s.dt)+'</b></span><span>封板率 <b>'+esc(s.seal_rate)+'%</b></span><span>最高 <b>'+esc(s.max_lb)+'</b> 连板</span></div>';
+  }
   function render(d){
     D=d;
+    renderPulse(d);
     var s=d.sentiment||{}, b=d.bench||{}, sc=d.scorecard||{}, rc=d.reco||{}, trad=d.tradable||{};
     var okN=0, totN=0, badList=[];
     for(var k in trad){ if(!trad.hasOwnProperty(k)) continue; totN++; if(trad[k].ok) okN++; else badList.push(trad[k].tag); }
@@ -6572,7 +6723,45 @@ setInterval(_stCheck, 1000);
     }catch(e){}
   }
 
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ load(); bindSig(); loadVal(); loadTags(); }); } else { load(); bindSig(); loadVal(); loadTags(); }
+
+  // ---------- 暗黑指挥舱：把内联浅色配色统一换成霓虹深色 ----------
+  var DARKCOLS={'#c62828':'#ff6b7a','#d32f2f':'#ff6b7a','rgb(211, 47, 47)':'#ff6b7a','rgb(198, 40, 40)':'#ff6b7a','rgb(229, 57, 53)':'#ff6b7a','#e53935':'#ff6b7a','#b71c1c':'#ff8f99','#f44336':'#ff6b7a',
+    '#2e7d32':'#3ddc97','rgb(46, 125, 50)':'#3ddc97','#1b7a3d':'#3ddc97','#1b5e20':'#3ddc97','rgb(27, 122, 61)':'#3ddc97','#2e9e62':'#3ddc97','#43a047':'#3ddc97',
+    '#ef6c00':'#fbbf24','rgb(239, 108, 0)':'#fbbf24','#e65100':'#fbbf24','#f57c00':'#fbbf24','#c77800':'#fbbf24','#8a5a00':'#fbbf24',
+    '#1565c0':'#38bdf8','rgb(21, 101, 192)':'#38bdf8','#1976d2':'#38bdf8','#0d47a1':'#7dd3fc','#2a3fa6':'#7dd3fc','#1c2a6b':'#7dd3fc',
+    '#00695c':'#2dd4bf','#00897b':'#2dd4bf',
+    '#1a237e':'#e6ecff','rgb(26, 35, 126)':'#e6ecff','#141a33':'#e6ecff','#000':'#e6ecff','#000000':'#e6ecff','#111':'#e6ecff','#111827':'#e6ecff','#222':'#e6ecff','#123':'#e6ecff',
+    '#333':'#c9d4f5','#333333':'#c9d4f5','#444':'#b9c5ea','#555':'#a9b6dc','#555555':'#a9b6dc','#666':'#94a3cc','#666666':'#94a3cc','#777':'#8b9cf0','#888':'#7f8fc4','#888888':'#7f8fc4','#999':'#7f8fc4','#999999':'#7f8fc4',
+    '#90a4ae':'#7f8fc4','#546e7a':'#8b9cf0','#5c6b7a':'#8b9cf0','#6d4c41':'#fbbf24','#455a64':'#8b9cf0','#37474f':'#8b9cf0',
+    '#fff8e1':'rgba(251,191,36,.12)','#fffde7':'rgba(251,191,36,.10)','#fff3e0':'rgba(251,191,36,.12)','#ffebee':'rgba(255,107,122,.12)','#fdecea':'rgba(255,107,122,.12)',
+    '#e8f5e9':'rgba(61,220,151,.12)','rgb(232, 245, 233)':'rgba(61,220,151,.12)','#e3f2fd':'rgba(56,189,248,.12)','#eef2ff':'rgba(56,189,248,.12)',
+    '#fafbfc':'rgba(13,28,68,.6)','rgb(251, 251, 252)':'rgba(13,28,68,.6)','#f5f7fa':'rgba(13,28,68,.6)','#f5f5f5':'rgba(13,28,68,.6)','#f8f9fa':'rgba(13,28,68,.6)','#f1f3f7':'rgba(13,28,68,.6)'};
+  var DARKRE=null;
+  function darkOnce(){
+    try{
+      if(!DARKRE){ var ks=Object.keys(DARKCOLS).sort(function(a,b){return b.length-a.length;}); DARKRE=new RegExp(ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|'),'g'); }
+      var BGMAP={'#1a237e':'#0e7490','#3949ab':'#0e7490','#1565c0':'#0e7490','#2e7d32':'rgba(61,220,151,.22)','#c62828':'rgba(255,107,122,.2)','#757575':'#334155','#37474f':'#334155','rgb(239, 108, 0)':'rgba(251,191,36,.28)','rgba(249, 168, 37, 0.1)':'rgba(251,191,36,.12)','#fff8e1':'rgba(251,191,36,.12)','#fafbfc':'rgba(13,28,68,.6)','rgb(251, 251, 252)':'rgba(13,28,68,.6)','#f5f7fa':'rgba(13,28,68,.6)','#f5f5f5':'rgba(13,28,68,.6)','#e8f5e9':'rgba(61,220,151,.12)','rgb(232, 245, 233)':'rgba(61,220,151,.12)','#e3f2fd':'rgba(56,189,248,.14)','#f0f0f0':'rgba(13,28,68,.6)','#eee':'rgba(56,189,248,.18)'};
+      var els=document.querySelectorAll('[style]');
+      for(var i=0;i<els.length;i++){
+        var el=els[i];
+        if(el.closest && el.closest('#sp3Dash,#sp3Pulse,#tabVal,.sp3-sheet,#sp3Toast')) continue;
+        var st=el.getAttribute('style');
+        if(!st||st.indexOf('sp3k')>=0) continue;
+        var ns=st.replace(/(background(?:-color)?\s*:\s*)([^;]+)/gi,function(_,p,v){var t=v.trim();var r=BGMAP[t];return p+(r||v);});
+        ns=ns.replace(DARKRE,function(m){return DARKCOLS[m]||m;});
+        if(ns!==st) el.setAttribute('style',ns);
+      }
+      // SVG 里的硬编码红绿也调亮
+      var sv=document.querySelectorAll('svg [stroke],svg [fill]');
+      for(var j=0;j<sv.length;j++){
+        var e2=sv[j];
+        ['stroke','fill'].forEach(function(a){ var v=e2.getAttribute(a); if(v&&DARKCOLS[v]) e2.setAttribute(a,DARKCOLS[v]); });
+      }
+    }catch(e){}
+  }
+
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ load(); bindSig(); loadVal(); loadTags(); darkOnce(); }); } else { load(); bindSig(); loadVal(); loadTags(); darkOnce(); }
+  setInterval(darkOnce, 1200);
   setInterval(addBadges, 2000);
   setInterval(addTags, 2000);
   setInterval(loadVal, 60000);
