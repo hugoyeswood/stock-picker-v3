@@ -210,6 +210,10 @@
 
 
 
+
+
+
+
 <style id="sp3Theme">
 /* ========== SP3 UI 3.0 · 午夜鎏金 ========== */
 :root{--ink:#0b1440;--ink2:#16266a;--blue:#2a3fa6;--gold:#f2c66d;--gold2:#d9a441;--canvas:#eceff8;--line:rgba(16,26,72,.07);}
@@ -349,6 +353,44 @@ body>.sub .ver-badge{background:rgba(255,255,255,.08);color:#cfd9ff;border:1px s
 .sp3-toast b{display:block;font-size:12.5px;color:#f4d48a;margin-bottom:2px;}
 .sp3-toast span{font-size:11.5px;color:#dfe6ff;display:block;max-width:74vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
+/* ========== 两条线：中长线价值 ========== */
+.tab-btn.sp3-lv-btn{color:#7a4b00;background:linear-gradient(135deg,#fff3d6,#ffe2a6);border:1px solid rgba(217,164,65,.55);}
+.tab-btn.sp3-lv-btn.active{background:linear-gradient(135deg,#5b3a00,#b97f14 60%,#e0a93a)!important;color:#fff8e6!important;border-color:rgba(255,225,154,.8)!important;box-shadow:0 8px 20px rgba(120,80,10,.32);}
+#tabVal{padding-bottom:8px;}
+.sp3-v-hero{background-color:#0b1440;background-image:radial-gradient(420px 160px at 92% -30%,rgba(242,198,109,.42) 0%,rgba(242,198,109,0) 70%),linear-gradient(135deg,#091032 0%,#132258 55%,#20338f 100%);color:#fff;border-radius:22px;padding:16px 18px;margin-bottom:12px;box-shadow:0 14px 32px rgba(9,16,50,.28);}
+.sp3-v-hero .k{font-size:10px;letter-spacing:2.2px;color:#f2c66d;font-weight:800;opacity:.9;}
+.sp3-v-hero .t{font-size:22px;font-weight:800;margin:4px 0;letter-spacing:.5px;}
+.sp3-v-hero .s{font-size:11.5px;color:#9fb0e6;line-height:1.7;}
+.sp3-v-hero .u{font-size:10.5px;color:#f2c66d;margin-top:6px;}
+.sp3-v-acct{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.sp3-v-acct .it{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 6px 18px rgba(16,26,72,.06);}
+.sp3-v-acct .it .k{font-size:10px;color:#7a86ad;margin-bottom:2px;}
+.sp3-v-acct .it .v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+.sp3-v-acct .it .s{font-size:9.5px;color:#8a94b5;margin-top:1px;}
+.sp3-v-sec{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;color:#1c2a6b;margin:14px 2px 8px;}
+.sp3-v-sec small{font-size:10.5px;color:#7a86ad;font-weight:600;}
+.sp3-v-card{background:linear-gradient(180deg,#ffffff 0%,#fbfcff 100%);border:1px solid var(--line);border-radius:20px;padding:14px 15px;margin-bottom:10px;box-shadow:0 10px 26px rgba(16,26,72,.07);}
+.sp3-v-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.sp3-v-top .nm{font-size:17px;font-weight:800;color:#141a33;}
+.sp3-v-top .cd{font-size:11px;color:#95a0c2;margin-top:1px;}
+.sp3-v-top .px{text-align:right;font-size:18px;font-weight:800;color:#c62828;font-variant-numeric:tabular-nums;}
+.sp3-v-top .ch{font-size:12px;font-weight:700;text-align:right;}
+.sp3-v-tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px;}
+.sp3-v-tag{font-size:10.5px;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#2a3fa6;border:1px solid rgba(42,63,166,.15);font-weight:700;}
+.sp3-v-tag.gold{background:#fff5df;color:#8a5a00;border-color:rgba(217,164,65,.35);}
+.sp3-v-tag.grn{background:#e9f8ef;color:#1b7a3d;border-color:rgba(27,122,61,.18);}
+.sp3-v-kv{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11.5px;color:#4d5673;margin-top:6px;line-height:1.75;}
+.sp3-v-kv b{color:#141a33;}
+.sp3-v-why{font-size:11.5px;color:#5a6585;background:#f6f8ff;border-radius:12px;padding:7px 10px;margin-top:8px;line-height:1.75;}
+.sp3-v-lv{display:flex;justify-content:space-between;font-size:11.5px;margin-top:8px;background:#fff8e8;border-radius:12px;padding:7px 10px;color:#6b4a00;}
+.sp3-v-lv b{font-size:12.5px;}
+.sp3-v-empty{font-size:12px;color:#8a94b5;background:#fff;border:1px dashed rgba(16,26,72,.15);border-radius:16px;padding:14px;text-align:center;}
+.sp3-v-note{font-size:10.5px;color:#8a94b5;line-height:1.75;margin:12px 2px 4px;}
+.sp3-tagline{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.sp3-ctag{font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fff1d6;color:#8a5a00;border:1px solid rgba(217,164,65,.4);}
+.sp3-ctag.bad{background:#ffe8e6;color:#c62828;border-color:rgba(198,40,40,.22);}
+@media (max-width:480px){ .sp3-v-acct{grid-template-columns:repeat(2,1fr);} }
+
 @media (max-width:480px){ .tabs{gap:4px;padding:8px 0;} .tab-btn{font-size:11px;padding:9px 0;letter-spacing:-.4px;border-radius:11px;} }
 </style>
 
@@ -369,6 +411,8 @@ body>.sub .ver-badge{background:rgba(255,255,255,.08);color:#cfd9ff;border:1px s
   <button class="tab-btn" data-tab="tabCand">⭐ 特别关注</button>
   <button class="tab-btn" data-tab="tabHold">📊 我的持仓</button>
   <button class="tab-btn" data-tab="tabFav">📌 自选股</button>
+  
+  <button class="tab-btn sp3-lv-btn" data-tab="tabVal">🏦 中长线</button>
   <a class="tab-btn" href="plan-202612.html" style="text-decoration:none;">📅 12月计划</a>
 </div>
 <div class="search-box">
@@ -449,6 +493,21 @@ body>.sub .ver-badge{background:rgba(255,255,255,.08);color:#cfd9ff;border:1px s
 </div>
 </div>
 <style>#tabFav .sw-item button{min-height:34px;}#tabFav .sw-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}</style>
+
+
+<!-- SP3-VAL-START -->
+<div class="tab-page" id="tabVal">
+  <div class="sp3-v-hero"><div class="k">VALUE LINE · 独立虚拟账本</div><div class="t">🏦 中长线价值线</div><div class="s" id="sp3vDesc">看基本面 + 资金面选好公司，持有 2~8 周，止盈 +20% / 止损 -8%，每只 2000 元、最多 5 只</div><div class="u" id="sp3vUpd">加载中…</div></div>
+  <div class="sp3-v-acct" id="sp3vAcct"></div>
+  <div class="sp3-v-sec"><span>🏆 今日精选</span><small id="sp3vPickMeta"></small></div>
+  <div id="sp3vPicks"></div>
+  <div class="sp3-v-sec"><span>📦 模拟持仓</span><small>虚拟盘 · 不动真钱</small></div>
+  <div id="sp3vHold"></div>
+  <div class="sp3-v-sec"><span>🧾 已平仓记录</span><small id="sp3vClosedN"></small></div>
+  <div id="sp3vClosed"></div>
+  <div class="sp3-v-note">规则：沪深主板 · 非ST · 股价 3~20 元 · 流通市值≥80亿 · PE 0~30 · PB≤8 · ROE≥8% · 净利同比&gt;0 · 营收同比&gt;0 · 每股现金流&gt;0 · 毛利率≥15%（季度财报）＋ 主力资金/龙虎榜加分。与短线线各自独立，短线线原有机制不变。数据筛选，非投资建议。</div>
+</div>
+<!-- SP3-VAL-END -->
 <div class="tab-page" id="tabFav">
 <div class="card">
   <div class="card-top"><div class="name">📌 我的自选股</div><div class="st-date" id="swMeta">--</div></div>
@@ -2537,7 +2596,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261219c';
+  var BUILD='20261219d';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -6173,6 +6232,12 @@ setInterval(_stCheck, 1000);
 
 
 
+
+
+
+
+
+
 <!-- SP3-FLOAT-START -->
 <div id="sp3Bell" title="信号提醒"><span>🔔</span><i id="sp3BellDot" class="sp3-dot" style="display:none">0</i></div>
 <div id="sp3SheetMask" class="sp3-mask">
@@ -6430,8 +6495,87 @@ setInterval(_stCheck, 1000);
     setInterval(pollSig, 15000);
   }
 
-  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ load(); bindSig(); }); } else { load(); bindSig(); }
+
+  // ---------- 中长线价值线 ----------
+  function vTag(t,cls){ return '<span class="sp3-v-tag '+(cls||'')+'">'+esc(t)+'</span>'; }
+  function renderVal(v){
+    if(!v) return;
+    var d=$('sp3vDesc'); if(d&&v.desc) d.textContent=v.desc;
+    var u=$('sp3vUpd'); if(u) u.textContent='数据 '+esc(v.date||'')+' · 财报 '+esc(v.report_period||'')+' · 刷新 '+esc(v.updated||'');
+    var a=v.account||{};
+    var ac=$('sp3vAcct');
+    if(ac){ ac.innerHTML=
+      '<div class="it"><div class="k">总资产</div><div class="v">'+Number(a.total||0).toFixed(0)+'</div><div class="s">本金 '+Number(a.principal||10000).toFixed(0)+'</div></div>'+
+      '<div class="it"><div class="k">累计收益</div><div class="v" style="color:'+dcol(a.ret_pct)+'">'+pct(a.ret_pct)+'</div><div class="s">已平仓 '+esc(a.closed_n||0)+' 笔</div></div>'+
+      '<div class="it"><div class="k">现金</div><div class="v">'+Number(a.cash||0).toFixed(0)+'</div><div class="s">每只 2000</div></div>'+
+      '<div class="it"><div class="k">持仓市值</div><div class="v">'+Number(a.market_value||0).toFixed(0)+'</div><div class="s">最多 5 只</div></div>';
+    }
+    var ps=v.picks||[]; var pm=$('sp3vPickMeta'); if(pm) pm.textContent='评分前 '+ps.length+' 只';
+    var pk=$('sp3vPicks');
+    if(pk){
+      if(!ps.length){ pk.innerHTML='<div class="sp3-v-empty">今天没有满足全部条件的中长线价值股，宁缺勿滥。</div>'; }
+      else pk.innerHTML=ps.map(function(p){
+        var r=(p.reasons||[]).slice(0,6).join(' · ');
+        return '<div class="sp3-v-card">'+
+          '<div class="sp3-v-top"><div><div class="nm">'+esc(p.name)+'</div><div class="cd">'+esc(p.code)+' · '+esc(p.ind||'')+'</div></div>'+
+          '<div><div class="px">¥'+Number(p.price).toFixed(2)+'</div><div class="ch" style="color:'+dcol(p.chg)+'">'+(p.chg>0?'+':'')+Number(p.chg||0).toFixed(2)+'%</div></div></div>'+
+          '<div class="sp3-v-tags">'+
+            vTag('评分 '+p.score,'gold')+vTag('PE '+p.pe)+vTag('PB '+p.pb)+vTag('ROE '+p.roe+'%','grn')+vTag('净利 '+((p.np_yoy>0?'+':'')+p.np_yoy)+'%', p.np_yoy>0?'grn':'')+vTag('营收 '+((p.rev_yoy>0?'+':'')+p.rev_yoy)+'%')+
+          '</div>'+
+          '<div class="sp3-v-kv"><span>止盈 <b style="color:#c62828">¥'+p.take_profit+'</b>（+20%）</span><span>止损 <b style="color:#1b7a3d">¥'+p.stop_loss+'</b>（-8%）</span><span>毛利率 <b>'+p.gross+'%</b></span><span>MA20 <b>'+(p.ma20==null?'--':p.ma20)+'</b></span></div>'+
+          '<div class="sp3-v-why">'+esc(r)+'</div>'+
+        '</div>';
+      }).join('');
+    }
+    var hd=$('sp3vHold'); var hs=v.holdings||[];
+    if(hd){ hd.innerHTML=hs.length? hs.map(function(h){
+        return '<div class="sp3-v-card"><div class="sp3-v-top"><div><div class="nm">'+esc(h.name)+' <span style="font-size:11px;color:#95a0c2;font-weight:600">'+esc(h.code)+'</span></div><div class="cd">买入 '+esc(h.buy_date)+' · '+esc(h.shares)+' 股 · 成本 ¥'+Number(h.buy_price).toFixed(2)+'</div></div>'+
+          '<div><div class="px" style="color:#141a33">¥'+Number(h.cur).toFixed(2)+'</div><div class="ch" style="color:'+dcol(h.pnl_pct)+'">'+(h.pnl>=0?'+':'')+Number(h.pnl).toFixed(0)+' 元（'+pct(h.pnl_pct)+'）</div></div></div>'+
+          '<div class="sp3-v-lv"><span>止盈 <b style="color:#c62828">¥'+h.take_profit+'</b></span><span>止损 <b style="color:#1b7a3d">¥'+h.stop_loss+'</b></span></div></div>';
+      }).join('') : '<div class="sp3-v-empty">暂时空仓，等待满足条件的标的。</div>';
+    }
+    var cl=$('sp3vClosed'); var cs=v.closed||[]; var cn=$('sp3vClosedN'); if(cn) cn.textContent=cs.length?('最近 '+cs.length+' 笔'):'';
+    if(cl){ cl.innerHTML=cs.length? cs.map(function(x){
+        return '<div class="sp3-v-card"><div class="sp3-v-top"><div><div class="nm">'+esc(x.name)+' <span style="font-size:11px;color:#95a0c2;font-weight:600">'+esc(x.code)+'</span></div><div class="cd">'+esc(x.buy_date)+' 买 ¥'+x.buy_price+' → '+esc(x.sell_date)+' 卖 ¥'+x.sell_price+' · '+esc(x.reason||'')+'</div></div>'+
+          '<div><div class="ch" style="color:'+dcol(x.pnl)+'">'+(x.pnl>=0?'+':'')+Number(x.pnl).toFixed(0)+' 元</div><div class="cd">'+pct(x.pnl_pct)+'</div></div></div></div>';
+      }).join('') : '<div class="sp3-v-empty">还没有平仓记录。</div>';
+    }
+  }
+  function loadVal(){
+    try{ fetch('./value_line.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v) renderVal(v); }).catch(function(){}); }catch(e){}
+  }
+  // ---------- 短线卡片：龙虎榜/涨停/亏损 标签 ----------
+  function addTags(){
+    var nodes=document.querySelectorAll('#tabCand .card, #tabRec .st-item');
+    for(var i=0;i<nodes.length;i++){
+      var card=nodes[i];
+      if(card.querySelector('.sp3-tagline')) continue;
+      var code='';
+      var cEl=card.querySelector('.code, .st-code');
+      if(cEl) code=String(cEl.textContent||'').trim().toLowerCase();
+      if(!code){ var dc=card.querySelector('[data-code]'); if(dc) code=String(dc.getAttribute('data-code')||'').toLowerCase(); }
+      var c6=code.replace(/[^0-9]/g,'');
+      if(c6.length!==6) continue;
+      var info=(window.__sp3Tags||{})[c6]; if(!info||!info.length) continue;
+      var line=document.createElement('div'); line.className='sp3-tagline';
+      line.innerHTML=info.map(function(t){ var bad=t.indexOf('亏损')>=0||t.indexOf('净卖')>=0||t.indexOf('偏高')>=0; return '<span class="sp3-ctag'+(bad?' bad':'')+'">'+esc(t)+'</span>'; }).join('');
+      card.appendChild(line);
+    }
+  }
+  function loadTags(){
+    try{
+      window.__sp3Tags=window.__sp3Tags||{};
+      fetch('./candidates.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){ if(!j) return; (j.candidates||[]).forEach(function(c){ if(c.tags&&c.tags.length) window.__sp3Tags[String(c.code).replace(/[^0-9]/g,'')]=c.tags; }); }).catch(function(){});
+      fetch('./short_term_rec.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){ if(!j) return; (j.stocks||[]).forEach(function(c){ if(c.tags&&c.tags.length) window.__sp3Tags[String(c.code).replace(/[^0-9]/g,'')]=c.tags; }); }).catch(function(){});
+      fetch('./watch.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){ if(!j) return; (j.items||[]).forEach(function(c){ if(c.tags&&c.tags.length) window.__sp3Tags[String(c.code).replace(/[^0-9]/g,'')]=c.tags; }); setTimeout(addTags,300); }).catch(function(){});
+      setTimeout(addTags,800);
+    }catch(e){}
+  }
+
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ load(); bindSig(); loadVal(); loadTags(); }); } else { load(); bindSig(); loadVal(); loadTags(); }
   setInterval(addBadges, 2000);
+  setInterval(addTags, 2000);
+  setInterval(loadVal, 60000);
 })();
 </script>
 
