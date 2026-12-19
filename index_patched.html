@@ -220,6 +220,8 @@
 
 
 
+
+
 <style id="sp3Theme">
 /* ========== SP3 UI 3.0 · 午夜鎏金 ========== */
 :root{--ink:#0b1440;--ink2:#16266a;--blue:#2a3fa6;--gold:#f2c66d;--gold2:#d9a441;--canvas:#eceff8;--line:rgba(16,26,72,.07);}
@@ -537,7 +539,8 @@ button{color:inherit;}
   
   
   
-  <button class="tab-btn sp3-lv-btn" data-tab="tabVal">🏦 中长线</button>
+  
+  <a class="tab-btn sp3-lv-btn" href="value.html">🏦 中长线</a>
   <a class="tab-btn" href="plan-202612.html" style="text-decoration:none;">📅 12月计划</a>
 </div>
 <div class="search-box">
@@ -624,19 +627,6 @@ button{color:inherit;}
 
 
 
-<!-- SP3-VAL-START -->
-<div class="tab-page" id="tabVal">
-  <div class="sp3-v-hero"><div class="k">VALUE LINE · 独立虚拟账本</div><div class="t">🏦 中长线价值线</div><div class="s" id="sp3vDesc">看基本面 + 资金面选好公司，持有 2~8 周，止盈 +20% / 止损 -8%，每只 2000 元、最多 5 只</div><div class="u" id="sp3vUpd">加载中…</div></div>
-  <div class="sp3-v-acct" id="sp3vAcct"></div>
-  <div class="sp3-v-sec"><span>🏆 今日精选</span><small id="sp3vPickMeta"></small></div>
-  <div id="sp3vPicks"></div>
-  <div class="sp3-v-sec"><span>📦 模拟持仓</span><small>虚拟盘 · 不动真钱</small></div>
-  <div id="sp3vHold"></div>
-  <div class="sp3-v-sec"><span>🧾 已平仓记录</span><small id="sp3vClosedN"></small></div>
-  <div id="sp3vClosed"></div>
-  <div class="sp3-v-note">规则：沪深主板 · 非ST · 股价 3~20 元 · 流通市值≥80亿 · PE 0~30 · PB≤8 · ROE≥8% · 净利同比&gt;0 · 营收同比&gt;0 · 每股现金流&gt;0 · 毛利率≥15%（季度财报）＋ 主力资金/龙虎榜加分。与短线线各自独立，短线线原有机制不变。数据筛选，非投资建议。</div>
-</div>
-<!-- SP3-VAL-END -->
 <div class="tab-page" id="tabFav">
 <div class="card">
   <div class="card-top"><div class="name">📌 我的自选股</div><div class="st-date" id="swMeta">--</div></div>
@@ -2725,7 +2715,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261219f';
+  var BUILD='20261219g';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -6348,6 +6338,9 @@ setInterval(_stCheck, 1000);
 })();
 
 </script>
+
+
+
 
 
 
