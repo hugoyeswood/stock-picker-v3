@@ -1,0 +1,59 @@
+{
+  "principal": 10000.0,
+  "cash": 3537.0,
+  "positions": [
+    {
+      "code": "sh600961",
+      "name": "株冶集团",
+      "buy_price": 16.13,
+      "shares": 100,
+      "buy_date": "2026-12-19",
+      "take_profit": 19.36,
+      "stop_loss": 14.84,
+      "cost": 1613.0
+    },
+    {
+      "code": "sh603565",
+      "name": "中谷物流",
+      "buy_price": 13.05,
+      "shares": 100,
+      "buy_date": "2026-12-19",
+      "take_profit": 15.66,
+      "stop_loss": 12.01,
+      "cost": 1305.0
+    },
+    {
+      "code": "sh600428",
+      "name": "中远海特",
+      "buy_price": 12.57,
+      "shares": 100,
+      "buy_date": "2026-12-19",
+      "take_profit": 15.08,
+      "stop_loss": 11.56,
+      "cost": 1257.0
+    },
+    {
+      "code": "sh603993",
+      "name": "洛阳钼业",
+      "buy_price": 12.53,
+      "shares": 100,
+      "buy_date": "2026-12-19",
+      "take_profit": 15.04,
+      "stop_loss": 11.53,
+      "cost": 1253.0
+    },
+    {
+      "code": "sz002532",
+      "name": "天山铝业",
+      "buy_price": 10.35,
+      "shares": 100,
+      "buy_date": "2026-12-19",
+      "take_profit": 12.42,
+      "stop_loss": 9.52,
+      "cost": 1035.0
+    }
+  ],
+  "closed": [],
+  "created": "2026-12-19",
+  "updated": "2026-12-19"
+}
