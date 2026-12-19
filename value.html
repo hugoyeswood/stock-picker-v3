@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>中长线价值线 · VALUE LINE</title>
+<style>
+:root{--bg:#050a1c;--line:rgba(56,189,248,.18);--cy:#22d3ee;--pu:#a78bfa;--txt:#e6ecff;--sub:#8fa6dd;--dim:#6f84c9;--red:#ff6b7a;--grn:#3ddc97;--amb:#fbbf24;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;}
+body{min-height:100vh;padding:14px 12px 46px;background-image:radial-gradient(700px 420px at 88% -6%,rgba(139,92,246,.22),transparent 62%),radial-gradient(620px 360px at -10% 30%,rgba(34,211,238,.12),transparent 60%),linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px);background-size:auto,auto,28px 28px,28px 28px;background-attachment:fixed;}
+.wrap{max-width:520px;margin:0 auto;}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.brand{font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--cy);display:flex;align-items:center;gap:7px;}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);display:inline-block;animation:bl 1.8s infinite;}
+@keyframes bl{50%{opacity:.35}}
+.back{font-size:12px;font-weight:700;color:#c4b5fd;text-decoration:none;border:1px solid rgba(139,92,246,.5);background:rgba(139,92,246,.14);padding:7px 12px;border-radius:999px;}
+.hero{position:relative;border-radius:22px;padding:20px 18px 17px;background:radial-gradient(120% 150% at 100% 0%,rgba(139,92,246,.45),rgba(8,19,52,.96) 58%);border:1px solid rgba(139,92,246,.42);box-shadow:0 0 44px rgba(34,211,238,.12);margin-bottom:12px;overflow:hidden;}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;border:1px dashed rgba(167,139,250,.3);}
+.hero .k{font:800 10px/1 ui-monospace,monospace;letter-spacing:2.6px;color:var(--cy);}
+.hero .t{font-size:25px;font-weight:900;margin:7px 0 6px;letter-spacing:.6px;display:flex;align-items:center;gap:8px;}
+.hero .t em{font-style:normal;font-size:11px;font-weight:800;color:#0b1030;background:linear-gradient(90deg,var(--cy),var(--pu));padding:3px 9px;border-radius:999px;letter-spacing:.5px;}
+.hero .s{font-size:12px;color:#9fb0e6;line-height:1.75;}
+.hero .u{font-size:10.5px;color:var(--amb);margin-top:8px;font-family:ui-monospace,Menlo,monospace;}
+.hero .rule{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.hero .rule span{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.28);color:#7dd3fc;}
+.acct{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.acct .it{background:rgba(13,28,68,.78);border:1px solid var(--line);border-radius:15px;padding:11px 4px 10px;text-align:center;}
+.acct .k{font-size:10px;color:#7f93cf;margin-bottom:3px;}
+.acct .v{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--cy);}
+.acct .s{font-size:9.5px;color:var(--dim);margin-top:2px;}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px;}
+.sec .l{font-size:14px;font-weight:900;color:#e6ecff;display:flex;align-items:center;gap:6px;}
+.sec .l:before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--cy),var(--pu));display:inline-block;}
+.sec small{font-size:10.5px;color:var(--dim);}
+.card{background:linear-gradient(160deg,rgba(16,32,80,.92),rgba(9,18,48,.94));border:1px solid var(--line);border-radius:17px;padding:14px 15px;margin-bottom:10px;box-shadow:0 0 22px rgba(34,211,238,.07);}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.nm{font-size:16px;font-weight:900;letter-spacing:.3px;}
+.cd{font-size:11px;color:var(--dim);margin-top:3px;font-family:ui-monospace,Menlo,monospace;}
+.px{font-size:17px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;}
+.ch{font-size:12px;font-weight:800;text-align:right;margin-top:2px;font-variant-numeric:tabular-nums;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.22);color:#a9c7ff;}
+.tag.gold{background:rgba(251,191,36,.13);border-color:rgba(251,191,36,.4);color:#fcd34d;}
+.tag.grn{background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.32);color:#6ee7b7;}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:11px;padding-top:10px;border-top:1px dashed rgba(56,189,248,.18);font-size:11.5px;color:#9fb0e6;}
+.kv b{color:#e6ecff;font-weight:800;}
+.kv b.up{color:var(--red);} .kv b.dn{color:var(--grn);}
+.bar{position:relative;height:5px;border-radius:3px;background:rgba(56,189,248,.12);margin-top:11px;overflow:hidden;}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--cy),var(--pu));}
+.why{margin-top:9px;font-size:11px;line-height:1.7;color:#8fa6dd;}
+.why b{color:#7dd3fc;font-weight:700;}
+.empty{font-size:12px;color:var(--dim);text-align:center;padding:22px 10px;border:1px dashed rgba(56,189,248,.2);border-radius:15px;}
+.note{font-size:11px;line-height:1.85;color:#6f84c9;background:rgba(13,28,68,.55);border:1px solid rgba(56,189,248,.12);border-radius:14px;padding:12px 13px;margin-top:14px;}
+.foot{text-align:center;font-size:10.5px;color:#4f63a3;margin-top:16px;letter-spacing:.5px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:0 15px;border-radius:11px;border:1px solid rgba(56,189,248,.4);background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(139,92,246,.28));color:#e6ecff;font-size:12px;font-weight:800;cursor:pointer;}
+.ok{color:var(--grn)!important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><i></i>VALUE LINE · 中长线独立板块</div>
+    <a class="back" href="index.html">← 短线决策台</a>
+  </div>
+  <div class="hero">
+    <div class="k">SP3 VALUE TERMINAL · 独立虚拟账本</div>
+    <div class="t">中长线价值线 <em>与短线分开</em></div>
+    <div class="s" id="vDesc">看基本面 + 资金面选好公司，持有 2~8 周，止盈 +20% / 止损 -8%，每只 2000 元、最多 5 只。</div>
+    <div class="rule"><span>止盈 +20%</span><span>止损 -8%</span><span>每只 2000</span><span>最多 5 只</span><span>持有最长 40 天</span></div>
+    <div class="u" id="vUpd">加载中…</div>
+  </div>
+  <div class="acct" id="vAcct"></div>
+
+  <div class="sec"><div class="l">🏆 今日精选</div><small id="vPickMeta"></small></div>
+  <div id="vPicks"></div>
+
+  <div class="sec"><div class="l">📦 模拟持仓</div><small>虚拟盘 · 不动真钱</small></div>
+  <div id="vHold"></div>
+
+  <div class="sec"><div class="l">🧾 已平仓记录</div><small id="vClosedN"></small></div>
+  <div id="vClosed"></div>
+
+  <div class="note" id="vNote">规则：沪深主板 · 非ST · 股价 3~20 元 · 流通市值≥80亿 · PE 0~30 · PB≤8 · ROE≥8% · 净利同比&gt;0 · 营收同比&gt;0 · 每股现金流&gt;0 · 毛利率≥15%（季度财报）＋ 主力资金/龙虎榜加分。<br>本板块的资金、持仓、胜率、止盈止损全部独立记账，与短线互不影响。数据筛选，非投资建议。</div>
+  <div class="foot">SP3 · VALUE LINE · 数据源 腾讯行情 + 东方财富财报</div>
+</div>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function dcol(x){ x=Number(x); return x>0?'#ff6b7a':(x<0?'#3ddc97':'#e6ecff'); }
+  function pct(x){ x=Number(x)||0; return (x>0?'+':'')+x.toFixed(2)+'%'; }
+  function tag(t, cls){ return '<span class="tag '+(cls||'')+'">'+esc(t)+'</span>'; }
+  function render(v){
+    if(!v) return;
+    if(v.desc) $('vDesc').textContent=v.desc;
+    $('vUpd').textContent='数据 '+esc(v.date||'')+' · 财报 '+esc(v.report_period||'')+' · 刷新 '+esc(v.updated||'');
+    var a=v.account||{};
+    $('vAcct').innerHTML=
+      '<div class="it"><div class="k">总资产</div><div class="v">'+Number(a.total||0).toFixed(0)+'</div><div class="s">本金 '+Number(a.principal||10000).toFixed(0)+'</div></div>'+
+      '<div class="it"><div class="k">累计收益</div><div class="v" style="color:'+dcol(a.ret_pct)+'">'+pct(a.ret_pct)+'</div><div class="s">已平仓 '+esc(a.closed_n||0)+' 笔</div></div>'+
+      '<div class="it"><div class="k">现金</div><div class="v">'+Number(a.cash||0).toFixed(0)+'</div><div class="s">每只 2000</div></div>'+
+      '<div class="it"><div class="k">持仓市值</div><div class="v">'+Number(a.market_value||0).toFixed(0)+'</div><div class="s">最多 5 只</div></div>';
+    var ps=v.picks||[];
+    $('vPickMeta').textContent='评分优选 '+ps.length+' 只';
+    if(!ps.length){ $('vPicks').innerHTML='<div class="empty">今天没有满足全部条件的中长线价值股，宁缺勿滥。</div>'; }
+    else $('vPicks').innerHTML=ps.map(function(p,idx){
+      var r=(p.reasons||[]).slice(0,6).join(' · ');
+      var score=Math.max(0,Math.min(100,Number(p.score||0)*10));
+      return '<div class="card">'+
+        '<div class="ctop"><div><div class="nm">'+esc(p.name)+'</div><div class="cd">'+esc(p.code)+' · '+esc(p.ind||'')+'</div></div>'+
+        '<div><div class="px">¥'+Number(p.price).toFixed(2)+'</div><div class="ch" style="color:'+dcol(p.chg)+'">'+(p.chg>0?'+':'')+Number(p.chg||0).toFixed(2)+'%</div></div></div>'+
+        '<div class="tags">'+tag('# '+(idx+1),'gold')+tag('评分 '+p.score,'gold')+tag('PE '+p.pe)+tag('PB '+p.pb)+tag('ROE '+p.roe+'%','grn')+tag('净利 '+((p.np_yoy>0?'+':'')+p.np_yoy)+'%', p.np_yoy>0?'grn':'')+tag('营收 '+((p.rev_yoy>0?'+':'')+p.rev_yoy)+'%')+'</div>'+
+        '<div class="bar"><i style="width:'+score+'%"></i></div>'+
+        '<div class="kv"><span>止盈 <b class="up">¥'+p.take_profit+'</b>（+20%）</span><span>止损 <b class="dn">¥'+p.stop_loss+'</b>（-8%）</span><span>毛利率 <b>'+p.gross+'%</b></span><span>MA20 <b>'+(p.ma20==null?'--':p.ma20)+'</b></span></div>'+
+        '<div class="why"><b>入选理由 ▸</b> '+esc(r)+'</div>'+
+      '</div>';
+    }).join('');
+    var hs=v.holdings||[];
+    if(!hs.length){ $('vHold').innerHTML='<div class="empty">暂时空仓，等待满足条件的标的。</div>'; }
+    else $('vHold').innerHTML=hs.map(function(h){
+      return '<div class="card"><div class="ctop"><div><div class="nm">'+esc(h.name)+' <span style="font-size:11px;color:#95a0c2;font-weight:600">'+esc(h.code)+'</span></div><div class="cd">买入 '+esc(h.buy_date)+' · '+esc(h.shares)+' 股 · 成本 ¥'+Number(h.buy_price).toFixed(2)+'</div></div>'+
+        '<div><div class="px" style="color:#e6ecff">¥'+Number(h.cur).toFixed(2)+'</div><div class="ch" style="color:'+dcol(h.pnl_pct)+'">'+(h.pnl>=0?'+':'')+Number(h.pnl).toFixed(0)+' 元（'+pct(h.pnl_pct)+'）</div></div></div>'+
+        '<div class="kv"><span>止盈 <b class="up">¥'+h.take_profit+'</b></span><span>止损 <b class="dn">¥'+h.stop_loss+'</b></span></div></div>';
+    }).join('');
+    var cs=v.closed||[];
+    $('vClosedN').textContent=cs.length?('最近 '+cs.length+' 笔'):'';
+    if(!cs.length){ $('vClosed').innerHTML='<div class="empty">还没有平仓记录。</div>'; }
+    else $('vClosed').innerHTML=cs.map(function(x){
+      return '<div class="card"><div class="ctop"><div><div class="nm">'+esc(x.name)+' <span style="font-size:11px;color:#95a0c2;font-weight:600">'+esc(x.code)+'</span></div><div class="cd">'+esc(x.buy_date)+' 买 ¥'+x.buy_price+' → '+esc(x.sell_date)+' 卖 ¥'+x.sell_price+' · '+esc(x.reason||'')+'</div></div>'+
+        '<div><div class="ch" style="color:'+dcol(x.pnl)+'">'+(x.pnl>=0?'+':'')+Number(x.pnl).toFixed(0)+' 元</div><div class="cd" style="text-align:right">'+pct(x.pnl_pct)+'</div></div></div></div>';
+    }).join('');
+  }
+  function load(){
+    fetch('./value_line.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(render).catch(function(){
+      $('vUpd').textContent='数据加载失败，请检查网络后刷新重试';
+    });
+  }
+  load();
+  setInterval(function(){ if(!document.hidden) load(); }, 60000);
+})();
+</script>
+</body>
+</html>
