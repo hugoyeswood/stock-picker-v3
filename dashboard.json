@@ -1,0 +1,235 @@
+{
+ "updated": "2026-12-19 15:17",
+ "data_updated": "2026-12-19 14:23",
+ "sentiment": {
+  "score": 49.9,
+  "mood": "中性",
+  "up": 1782,
+  "down": 3725,
+  "flat": 75,
+  "zt": 50,
+  "zb": 17,
+  "dt": 12,
+  "max_lb": 3,
+  "seal_rate": 74.6,
+  "broken_rate": 25.4,
+  "earn": 31.9,
+  "updated": "2026-12-19 15:15",
+  "session": "收盘定格"
+ },
+ "bench": {
+  "ok": true,
+  "name": "沪深300",
+  "code": "sh000300",
+  "date": "2026-12-18",
+  "base_date": "2026-10-30",
+  "base": 3985.5,
+  "now": 3990.7,
+  "hs_ret": 0.13,
+  "acct_ret": -15.99,
+  "excess": -16.12,
+  "principal": 10000.0,
+  "cash": 8400.67
+ },
+ "scorecard": {
+  "n": 11,
+  "wins": 3,
+  "losses": 6,
+  "flats": 2,
+  "win_rate": 33.3,
+  "avg_win": 101.4,
+  "avg_loss": 39.2,
+  "avg_ret": 0.23,
+  "profit_factor": 1.29,
+  "best": 9.86,
+  "worst": -2.47,
+  "total_pnl": 48.66,
+  "max_dd": -192.46,
+  "max_dd_pct": -1.92,
+  "streak": -3,
+  "recent": [
+   {
+    "code": "sh605208",
+    "ret": -0.44,
+    "pnl": -10.1,
+    "flat": true,
+    "date": "12/14",
+    "reason": "撤销卖出：冲销 "
+   },
+   {
+    "code": "sz002582",
+    "ret": -0.99,
+    "pnl": -20.09,
+    "flat": false,
+    "date": "12/14",
+    "reason": "手动卖出（页面指"
+   },
+   {
+    "code": "sz002240",
+    "ret": 3.47,
+    "pnl": 63.0,
+    "flat": false,
+    "date": "12/16",
+    "reason": "峰值跟踪止损(峰值+7.4%"
+   },
+   {
+    "code": "sh600792",
+    "ret": -1.99,
+    "pnl": -35.95,
+    "flat": false,
+    "date": "12/16",
+    "reason": "止损"
+   },
+   {
+    "code": "sh600110",
+    "ret": -1.9,
+    "pnl": -30.84,
+    "flat": false,
+    "date": "12/18",
+    "reason": "止损"
+   },
+   {
+    "code": "sh600059",
+    "ret": -2.15,
+    "pnl": -18.45,
+    "flat": false,
+    "date": "12/18",
+    "reason": "止损"
+   }
+  ]
+ },
+ "reco": {
+  "n": 52,
+  "days": 15,
+  "win_rate": 48.1,
+  "avg": 0.34,
+  "best": 7.79,
+  "worst": -9.21,
+  "day_win": 60.0,
+  "last5": [
+   {
+    "date": "2026-12-11",
+    "n": 3,
+    "avg": 1.25
+   },
+   {
+    "date": "2026-12-14",
+    "n": 3,
+    "avg": 2.14
+   },
+   {
+    "date": "2026-12-15",
+    "n": 5,
+    "avg": -0.86
+   },
+   {
+    "date": "2026-12-17",
+    "n": 4,
+    "avg": -1.13
+   },
+   {
+    "date": "2026-12-18",
+    "n": 1,
+    "avg": 1.55
+   }
+  ]
+ },
+ "tradable": {
+  "sh600335": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 3.64,
+   "limit_up": 6.12,
+   "price": 5.62
+  },
+  "sh600558": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 1.73,
+   "limit_up": 4.92,
+   "price": 4.54
+  },
+  "sh603300": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 2.97,
+   "limit_up": 4.63,
+   "price": 4.28
+  },
+  "sh603439": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 1.11,
+   "limit_up": 10.31,
+   "price": 9.52
+  },
+  "sh603123": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 1.99,
+   "limit_up": 9.1,
+   "price": 8.43
+  },
+  "sh600203": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 2.45,
+   "limit_up": 8.98,
+   "price": 8.26
+  },
+  "sz000676": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 7.5,
+   "limit_up": 7.38,
+   "price": 6.75
+  },
+  "sz002446": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 2.26,
+   "limit_up": 7.04,
+   "price": 6.45
+  },
+  "sz002366": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 3.08,
+   "limit_up": 5.45,
+   "price": 5.03
+  },
+  "sz002519": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 1.62,
+   "limit_up": 4.9,
+   "price": 4.49
+  },
+  "sz002471": {
+   "ok": true,
+   "tag": "正常",
+   "why": "",
+   "amount_yi": 3.27,
+   "limit_up": 4.63,
+   "price": 4.28
+  },
+  "sz002973": {
+   "ok": true,
+   "tag": "偏淡",
+   "why": "成交额0.7亿，偏小",
+   "amount_yi": 0.68,
+   "limit_up": 9.08,
+   "price": 8.5
+  }
+ }
+}
