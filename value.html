@@ -62,6 +62,19 @@ body.klopen{overflow:hidden;}
 .note b{color:#9fb0e6;}
 .foot{text-align:center;font-size:10.5px;color:#4f63a3;margin-top:16px;letter-spacing:.5px;}
 .ok{color:var(--grn)!important;}
+/* —— 买卖锚点价格块 —— */
+.anch-title{font-size:11px;font-weight:800;color:#7dd3fc;margin-top:11px;letter-spacing:.3px;}
+.anch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;}
+.anch .a{border-radius:10px;padding:7px 4px 6px;text-align:center;border:1px solid rgba(56,189,248,.2);background:rgba(4,11,30,.62);min-width:0;}
+.anch .a span{display:block;font-size:9.5px;color:#8fa6dd;white-space:nowrap;}
+.anch .a b{display:block;font-size:14px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+.anch .a i{display:block;font-style:normal;font-size:9px;color:#5f76bd;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.anch .a.buy{border-color:rgba(230,236,255,.42);} .anch .a.buy b{color:#e6ecff;}
+.anch .a.tp1{border-color:rgba(244,114,182,.45);background:rgba(244,114,182,.07);} .anch .a.tp1 b{color:#f472b6;}
+.anch .a.tp2{border-color:rgba(244,114,182,.32);background:rgba(244,114,182,.04);} .anch .a.tp2 b{color:#f9a8d4;}
+.anch .a.sl{border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.07);} .anch .a.sl b{color:#3ddc97;}
+.anch .a.add{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.06);} .anch .a.add b{color:#22d3ee;}
+.anch-note{font-size:10.5px;color:#6f84c9;line-height:1.6;margin:-2px 2px 10px;padding:7px 10px;border-radius:10px;background:rgba(13,28,68,.42);border:1px dashed rgba(56,189,248,.16);}
 /* —— 卡片内迷你日K —— */
 .mk{position:relative;margin-top:10px;padding:7px 9px 4px;border-radius:11px;background:rgba(4,11,30,.72);border:1px solid rgba(56,189,248,.16);cursor:pointer;}
 .mk-h{display:flex;align-items:center;gap:8px;font-size:10px;color:#7f93cf;font-family:ui-monospace,Menlo,monospace;}
@@ -151,7 +164,7 @@ body.klopen{overflow:hidden;}
     </div>
     <div class="klbar">
       <div class="klrg" id="klRange"><button data-n="30">30日</button><button data-n="60" class="on">60日</button><button data-n="90">90日</button></div>
-      <div class="kllg"><span><i style="background:#fbbf24"></i>MA5</span><span><i style="background:#22d3ee"></i>MA10</span><span><i style="background:#a78bfa"></i>MA20</span><span id="klCostLg" style="display:none"><i style="background:#e6ecff"></i>成本</span></div>
+      <div class="kllg"><span><i style="background:#fbbf24"></i>MA5</span><span><i style="background:#22d3ee"></i>MA10</span><span><i style="background:#a78bfa"></i>MA20</span><span><i style="background:#e6ecff"></i>买点</span><span><i style="background:#22d3ee"></i>补仓</span><span><i style="background:#f472b6"></i>止盈</span><span><i style="background:#3ddc97"></i>止损</span></div>
     </div>
     <canvas id="klCv"></canvas>
     <div class="klfoot"><span id="klStat">--</span><span id="klHint">点空白处或 × 关闭 · 数据：腾讯日K(前复权)</span></div>
@@ -239,12 +252,31 @@ body.klopen{overflow:hidden;}
       x.onerror=function(){ fallback(); };
       x.send();
     }catch(e){ fallback(); }
+    function sinaJSONP(cb){
+      var name='__vk_'+code+'_'+Math.floor(Math.random()*1e6);
+      var sc=document.createElement('script'); sc.async=true; var done=false;
+      function end(res){
+        if(done) return; done=true; try{ sc.parentNode && sc.parentNode.removeChild(sc); }catch(e){}
+        var bars=[]; var rows=Array.isArray(res)?res:null;
+        if(rows){ for(var i=0;i<rows.length;i++){ var r=rows[i]; if(r && r.close!=null){ bars.push([String(r.day), +r.open, +r.close, +r.high, +r.low, +(r.volume||0)]); } } }
+        try{ delete window[name]; }catch(e){ window[name]=undefined; }
+        cb(bars);
+      }
+      sc.onload=function(){ end(window[name]||[]); };
+      sc.onerror=function(){ end([]); };
+      sc.src='https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20'+name+'=/CN_MarketDataService.getKLineData?symbol='+code+'&scale=240&ma=no&datalen=120&_='+Date.now();
+      document.head.appendChild(sc);
+      setTimeout(function(){ if(!done) end(window[name]||[]); }, 7000);
+    }
     function fallback(){
       if(ok) return;
       loadStatic(function(vk){
         var d=vk && vk.data && vk.data[code];
         var rows=(d && (d.day||d.qfqday))||[];
-        fin(parseRows(rows));
+        var sb=parseRows(rows);
+        if(sb.length){ fin(sb); return; }
+        /* 自选股不在静态文件里：再兜底新浪 JSONP 日K（浏览器端可用，不受腾讯 WAF 影响） */
+        sinaJSONP(function(bars2){ fin(bars2||[]); });
       });
     }
   }
@@ -267,7 +299,9 @@ body.klopen{overflow:hidden;}
     return ctx;
   }
 
-  /* ================= 卡片内迷你K线（近30日 + MA5 + 成本线） ================= */
+  /* ================= 卡片内迷你K线（近30日 + MA5 + 买卖锚点线） ================= */
+  function numAttr(el,k){ return parseFloat(el.getAttribute(k))||0; }
+  var LINE_BUY='#e6ecff', LINE_ADD='#22d3ee', LINE_TP='#f472b6', LINE_SL='#3ddc97';
   function drawMini(el){
     var cv=el.querySelector('canvas'); if(!cv) return;
     var code=el.getAttribute('data-mkcode')||'';
@@ -277,13 +311,17 @@ body.klopen{overflow:hidden;}
     var ctx=sizeCanvas(cv,W,H);
     var lab=el.querySelector('.last');
     if(!bars.length){ ctx.fillStyle='#5f76bd'; ctx.font='11px sans-serif'; ctx.fillText('K线加载中…',6,H/2); if(lab) lab.textContent=''; return; }
-    var cost=parseFloat(el.getAttribute('data-cost'))||0;
+    var buy=numAttr(el,'data-buy'), add=numAttr(el,'data-add'), tp=numAttr(el,'data-tp'), tp2=numAttr(el,'data-tp2'), sl=numAttr(el,'data-sl');
     var padL=2, padR=46, padT=4, padB=4;
-    var hi=-Infinity, lo=Infinity;
-    for(var i=0;i<bars.length;i++){ if(bars[i][3]>hi) hi=bars[i][3]; if(bars[i][4]<lo) lo=bars[i][4]; }
-    if(cost>0){ if(cost>hi) hi=cost; if(cost<lo) lo=cost; }
+    var hi=-Infinity, lo=Infinity, i;
+    for(i=0;i<bars.length;i++){ if(bars[i][3]>hi) hi=bars[i][3]; if(bars[i][4]<lo) lo=bars[i][4]; }
+    if(buy>0){ if(buy>hi) hi=buy; if(buy<lo) lo=buy; }
+    /* 离当前区间不太远的锚点（止损、补仓、近的止盈）纳入纵向范围；远的目标位画成边缘提示 */
+    var rawHi=hi, rawLo=lo, rawR=(rawHi-rawLo)||0.01;
+    var cans=[sl,add,tp,tp2];
+    for(i=0;i<cans.length;i++){ var v=cans[i]; if(!(v>0)) continue; if(v>=rawLo-rawR*0.9 && v<=rawHi+rawR*0.9){ if(v>hi)hi=v; if(v<lo)lo=v; } }
     var sp=(hi-lo)||0.01; hi+=sp*0.04; lo-=sp*0.04;
-    function X(i){ return padL + (i+0.5)*(W-padL-padR)/bars.length; }
+    function X(k){ return padL + (k+0.5)*(W-padL-padR)/bars.length; }
     function Y(v){ return padT + (hi-v)/(hi-lo)*(H-padT-padB); }
     /* 最高/最低淡标 */
     ctx.font='9px ui-monospace,monospace'; ctx.textAlign='left';
@@ -291,7 +329,7 @@ body.klopen{overflow:hidden;}
     ctx.fillText((+lo).toFixed(2), W-padR+4, H-2);
     /* K线 */
     var bw=Math.max(1.6, Math.min(4.2, (W-padL-padR)/bars.length*0.62));
-    for(var i=0;i<bars.length;i++){
+    for(i=0;i<bars.length;i++){
       var b=bars[i], up=b[2]>=b[1], col=up?RED:GRN;
       ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=1;
       ctx.beginPath(); ctx.moveTo(X(i), Y(b[3])); ctx.lineTo(X(i), Y(b[4])); ctx.stroke();
@@ -302,13 +340,23 @@ body.klopen{overflow:hidden;}
     /* MA5：用全量数据对齐 */
     var ma5=calcMA(all,5).slice(-30);
     ctx.strokeStyle=AMB; ctx.lineWidth=1.1; ctx.beginPath(); var started=false;
-    for(var i=0;i<bars.length;i++){ var v=ma5[i]; if(v==null) continue; if(!started){ ctx.moveTo(X(i),Y(v)); started=true; } else ctx.lineTo(X(i),Y(v)); }
+    for(i=0;i<bars.length;i++){ var mv=ma5[i]; if(mv==null) continue; if(!started){ ctx.moveTo(X(i),Y(mv)); started=true; } else ctx.lineTo(X(i),Y(mv)); }
     ctx.stroke();
-    /* 成本虚线 */
-    if(cost>0){
-      var y0=Y(cost); ctx.strokeStyle='rgba(230,236,255,.75)'; ctx.setLineDash([3,3]); ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(padL,y0); ctx.lineTo(W-padR,y0); ctx.stroke(); ctx.setLineDash([]);
-      ctx.font='9px ui-monospace,monospace'; var ct='本 '+cost.toFixed(2); var tw0=ctx.measureText(ct).width; ctx.fillStyle='rgba(4,11,30,.85)'; ctx.fillRect(padL+2, Math.min(H-11,Math.max(1,y0-10)), tw0+6, 11); ctx.fillStyle='#c7d4ff'; ctx.fillText(ct, padL+5, Math.min(H-3,Math.max(9,y0-2)));
+    /* 买卖锚点线：买点白 / 补仓青 / 止盈粉 / 止损绿（只画落在当前视野里的） */
+    var als=[[buy,LINE_BUY],[sl,LINE_SL],[add,LINE_ADD],[tp,LINE_TP],[tp2,LINE_TP]];
+    for(i=0;i<als.length;i++){
+      var av=als[i][0], ac=als[i][1]; if(!(av>0) || av<lo || av>hi) continue;
+      var ay=Y(av);
+      ctx.strokeStyle=ac; ctx.globalAlpha=.72; ctx.setLineDash([3,3]); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(padL,ay); ctx.lineTo(W-padR,ay); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha=1;
+      ctx.fillStyle=ac; ctx.beginPath(); ctx.arc(W-padR,ay,2.2,0,Math.PI*2); ctx.fill();
+    }
+    /* B：买点标记 */
+    if(buy>0 && buy>=lo && buy<=hi){
+      var by=Y(buy), bxx=padL+7, byy=Math.min(H-8,Math.max(9,by-3));
+      ctx.fillStyle='rgba(4,11,30,.8)'; ctx.fillRect(bxx-6,byy-7,12,10);
+      ctx.fillStyle=LINE_BUY; ctx.font='bold 9px ui-monospace,monospace'; ctx.fillText('B', bxx-3, byy+1);
     }
     /* 最新价点 */
     var lastB=bars[bars.length-1];
@@ -324,7 +372,7 @@ body.klopen{overflow:hidden;}
         var draw=function(){ try{ drawMini(el); }catch(e){} };
         el.addEventListener('click', function(ev){
           ev.stopPropagation();
-          openKL(code, el.getAttribute('data-name')||code, parseFloat(el.getAttribute('data-cost'))||0, parseFloat(el.getAttribute('data-tp'))||0, parseFloat(el.getAttribute('data-sl'))||0);
+          openKL({code:code,name:el.getAttribute('data-name')||code,buy:numAttr(el,'data-buy'),add:numAttr(el,'data-add'),tp:numAttr(el,'data-tp'),tp2:numAttr(el,'data-tp2'),sl:numAttr(el,'data-sl'),buyDate:el.getAttribute('data-buydate')||'',holding:el.getAttribute('data-hold')==='1'});
         });
         fetchKl(code, function(bars){
           if(bars && bars.length){ draw(); }
@@ -339,18 +387,24 @@ body.klopen{overflow:hidden;}
   var rsTm=null;
   window.addEventListener('resize', function(){ clearTimeout(rsTm); rsTm=setTimeout(function(){ try{ bindMinis(); var els=document.querySelectorAll('.mk[data-mkcode]'); for(var i=0;i<els.length;i++) drawMini(els[i]); }catch(e){} if($('klMask').classList.contains('show')) drawFull(); }, 160); });
 
-  /* ================= 全屏K线弹层 ================= */
-  var KS={code:'', name:'', cost:0, tp:0, sl:0, bars:[], n:60};
-  function openKL(code, name, cost, tp, sl){
-    KS.code=code; KS.name=name||code; KS.cost=cost||0; KS.tp=tp||0; KS.sl=sl||0; KS.bars=[]; 
-    $('klTitle').textContent=KS.name+'  '+code.toUpperCase();
-    var extra=[]; if(KS.cost>0) extra.push('成本 '+KS.cost.toFixed(2)); if(KS.tp>0) extra.push('止盈 '+KS.tp.toFixed(2)); if(KS.sl>0) extra.push('止损 '+KS.sl.toFixed(2));
+  /* ================= 全屏K线弹层（带买卖锚点：B买点 / 止盈1 / 止盈2 / 止损 / 补仓） ================= */
+  var KS={code:'', name:'', buy:0, add:0, tp:0, tp2:0, sl:0, holding:false, buyDate:'', bars:[], n:60};
+  function openKL(o){
+    o=o||{};
+    KS.code=o.code||''; KS.name=o.name||KS.code; KS.buy=o.buy||0; KS.add=o.add||0; KS.tp=o.tp||0; KS.tp2=o.tp2||0; KS.sl=o.sl||0;
+    KS.holding=!!o.holding; KS.buyDate=o.buyDate||''; KS.bars=[];
+    $('klTitle').textContent=KS.name+'  '+String(KS.code).toUpperCase();
+    var extra=[];
+    if(KS.buy>0) extra.push((KS.holding?'成本 ':'买入锚点 ')+KS.buy.toFixed(2));
+    if(KS.add>0) extra.push('补仓 '+KS.add.toFixed(2));
+    if(KS.tp>0) extra.push('止盈1 '+KS.tp.toFixed(2));
+    if(KS.tp2>0) extra.push('止盈2 '+KS.tp2.toFixed(2));
+    if(KS.sl>0) extra.push('止损 '+KS.sl.toFixed(2));
     $('klSub').textContent=extra.length?extra.join(' · '):'中长线观察';
-    $('klCostLg').style.display=KS.cost>0?'':'none';
     $('klStat').textContent='加载K线…';
     $('klMask').classList.add('show'); document.body.classList.add('klopen');
     drawFull();
-    fetchKl(code, function(bars){ if(KS.code!==code) return; KS.bars=bars||[]; drawFull(); });
+    fetchKl(KS.code, function(bars){ if(KS.code!==o.code) return; KS.bars=bars||[]; drawFull(); });
   }
   function closeKL(){ $('klMask').classList.remove('show'); document.body.classList.remove('klopen'); }
   function drawFull(){
@@ -360,33 +414,72 @@ body.klopen{overflow:hidden;}
     if(!bars.length){ ctx.fillStyle='#5f76bd'; ctx.font='12px sans-serif'; ctx.textAlign='center'; ctx.fillText('K线加载中或暂无数据…', W/2, H/2); ctx.textAlign='left'; return; }
     var n=all.length, start=n-bars.length;
     var ma5=calcMA(all,5).slice(start), ma10=calcMA(all,10).slice(start), ma20=calcMA(all,20).slice(start);
-    var padL=6, padR=50, padT=14, padB=20, volH=40, gap=8;
+    var padL=6, padR=54, padT=14, padB=20, volH=40, gap=8;
     var plotTop=padT, plotBottom=H-padB-volH-gap, plotH=plotBottom-plotTop;
     var hi=-Infinity, lo=Infinity, vmax=0, i;
     for(i=0;i<bars.length;i++){ if(bars[i][3]>hi) hi=bars[i][3]; if(bars[i][4]<lo) lo=bars[i][4]; if(bars[i][5]>vmax) vmax=bars[i][5]; }
-    var lines=[]; if(KS.cost>0) lines.push([KS.cost,'#e6ecff']); if(KS.tp>0) lines.push([KS.tp,'#fbbf24']); if(KS.sl>0) lines.push([KS.sl,'#3ddc97']);
-    for(i=0;i<lines.length;i++){ if(lines[i][0]>hi) hi=lines[i][0]; if(lines[i][0]<lo) lo=lines[i][0]; }
+    /* 纵轴只按 K 线价格定，不因远端目标位压缩蜡烛 */
     var sp=(hi-lo)||0.01; hi+=sp*0.05; lo-=sp*0.05;
     function X(k){ return padL + (k+0.5)*(W-padL-padR)/bars.length; }
     function Y(v){ return plotTop + (hi-v)/(hi-lo)*plotH; }
     /* 网格 + 右侧价格刻度 */
     ctx.font='9.5px ui-monospace,monospace'; ctx.textAlign='left';
+    var ticks=[];
     for(i=0;i<=4;i++){
       var vy=plotTop + plotH*i/4, pv=hi-(hi-lo)*i/4;
       ctx.strokeStyle='rgba(56,189,248,.12)'; ctx.lineWidth=1;
       ctx.beginPath(); ctx.moveTo(padL,vy); ctx.lineTo(W-padR,vy); ctx.stroke();
-      ctx.fillStyle='#6f84c9'; ctx.fillText(pv.toFixed(2), W-padR+5, vy+3);
+      ticks.push({y:vy, text:pv.toFixed(2)});
     }
-    /* 成本 / 止盈 / 止损 线 */
-    for(i=0;i<lines.length;i++){
-      var lv=lines[i][0], lc=lines[i][1], ly=Y(lv);
-      ctx.strokeStyle=lc; ctx.globalAlpha=.75; ctx.setLineDash([4,3]); ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(padL,ly); ctx.lineTo(W-padR,ly); ctx.stroke();
+    /* 买卖锚点线 */
+    var anchors=[
+      {v:KS.buy, col:LINE_BUY, short:'买', full:'买入'},
+      {v:KS.add, col:LINE_ADD, short:'补', full:'补仓'},
+      {v:KS.tp, col:LINE_TP, short:'盈1', full:'止盈1'},
+      {v:KS.tp2, col:LINE_TP, short:'盈2', full:'止盈2'},
+      {v:KS.sl, col:LINE_SL, short:'损', full:'止损'}
+    ];
+    var labs=[], above=[], below=[];
+    for(i=0;i<anchors.length;i++){
+      var an=anchors[i]; if(!(an.v>0)) continue;
+      if(an.v>hi){ above.push(an); continue; }
+      if(an.v<lo){ below.push(an); continue; }
+      var ay=Y(an.v);
+      ctx.strokeStyle=an.col; ctx.globalAlpha=.82; ctx.setLineDash([4,3]); ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(padL,ay); ctx.lineTo(W-padR,ay); ctx.stroke();
       ctx.setLineDash([]); ctx.globalAlpha=1;
-      var lb=(i===0&&KS.cost>0?'本 ':'' ) + lv.toFixed(2);
-      if(KS.tp>0 && lv===KS.tp) lb='止 '+lv.toFixed(2);
-      if(KS.sl>0 && lv===KS.sl) lb='损 '+lv.toFixed(2);
-      ctx.fillStyle=lc; ctx.font='9.5px ui-monospace,monospace'; ctx.fillText(lb, W-padR+5, Math.min(plotBottom+3, Math.max(plotTop+8, ly+3)));
+      labs.push({y:ay, col:an.col, text:an.short+' '+an.v.toFixed(2)});
+    }
+    /* 右侧锚点文字：按 y 排序并保证不小于 11px 间距，避免叠字 */
+    labs.sort(function(p,q){ return p.y-q.y; });
+    ctx.font='9px ui-monospace,monospace'; ctx.textAlign='left';
+    for(i=0;i<labs.length;i++){
+      var ly=labs[i].y;
+      if(i>0 && ly<labs[i-1].ly+11) ly=labs[i-1].ly+11;
+      if(ly>plotBottom+2) ly=plotBottom+2;
+      labs[i].ly=ly;
+      ctx.fillStyle=labs[i].col; ctx.fillText(labs[i].text, W-padR+4, ly+3);
+    }
+    /* 右侧价格刻度：避开锚点文字位置，防止叠字 */
+    ctx.fillStyle='#6f84c9'; ctx.font='9.5px ui-monospace,monospace';
+    for(i=0;i<ticks.length;i++){
+      var clash=false; for(var j=0;j<labs.length;j++){ if(Math.abs(labs[j].ly-ticks[i].y)<9){ clash=true; break; } }
+      if(!clash) ctx.fillText(ticks[i].text, W-padR+5, ticks[i].y+3);
+    }
+    /* 超出当前窗口的锚点：贴在价格区顶部/底部提示，点 30/60/90 或缩小即可看到 */
+    above.sort(function(p,q){ return p.v-q.v; });
+    for(i=0;i<above.length;i++){
+      var tx=above[i].full+' '+above[i].v.toFixed(2)+' ↑'; var tw=ctx.measureText(tx).width;
+      var bx=W-padR-tw-10, by=plotTop+4+i*12;
+      ctx.fillStyle='rgba(6,14,40,.88)'; ctx.fillRect(bx-2,by-1,tw+8,11);
+      ctx.fillStyle=above[i].col; ctx.fillText(tx,bx+2,by+8);
+    }
+    below.sort(function(p,q){ return q.v-p.v; });
+    for(i=0;i<below.length;i++){
+      var tx2=below[i].full+' '+below[i].v.toFixed(2)+' ↓'; var tw2=ctx.measureText(tx2).width;
+      var bx2=W-padR-tw2-10, by2=plotBottom-12-i*12;
+      ctx.fillStyle='rgba(6,14,40,.88)'; ctx.fillRect(bx2-2,by2-1,tw2+8,11);
+      ctx.fillStyle=below[i].col; ctx.fillText(tx2,bx2+2,by2+8);
     }
     /* 成交量 */
     var volTop=plotBottom+gap, volBottom=H-padB;
@@ -418,19 +511,38 @@ body.klopen{overflow:hidden;}
     /* 最新价标记 */
     var lb2=bars[bars.length-1], ly2=Y(lb2[2]);
     ctx.fillStyle=lb2[2]>=lb2[1]?RED:GRN; ctx.beginPath(); ctx.arc(X(bars.length-1), ly2, 2.6, 0, Math.PI*2); ctx.fill();
+    /* 买点 B 标记：持仓画在买入当天那根 K 线上，观察股画在最新一根 */
+    if(KS.buy>0){
+      var bk=-1;
+      if(KS.buyDate){
+        for(i=0;i<bars.length;i++){ if(String(bars[i][0])===KS.buyDate){ bk=i; break; } }
+        if(bk<0){
+          if(KS.buyDate>=String(bars[bars.length-1][0])) bk=bars.length-1;
+          else if(KS.buyDate<String(bars[0][0])) bk=-1;   /* 买入日早于当前窗口，不硬画 */
+        }
+      } else bk=bars.length-1;
+      if(bk>=0){
+        var bxx=Math.min(X(bk), W-padR-10), bccc=Y(KS.buy);
+        if(bccc<=plotBottom && bccc>=plotTop){
+          var bcy=Math.min(plotBottom-9, Math.max(plotTop+9, bccc+15));
+          ctx.fillStyle=LINE_BUY; ctx.beginPath(); ctx.arc(bxx, bcy, 7.5, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle='#06102a'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText('B', bxx, bcy+3.6); ctx.textAlign='left';
+          ctx.strokeStyle=LINE_BUY; ctx.globalAlpha=.5; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(bxx,bcy-8); ctx.lineTo(bxx,Y(KS.buy)); ctx.stroke(); ctx.globalAlpha=1;
+        }
+      }
+    }
     /* 日期刻度 */
     ctx.fillStyle='#6f84c9'; ctx.font='9.5px ui-monospace,monospace';
     var idxs=[0, Math.floor((bars.length-1)/2), bars.length-1];
     for(i=0;i<idxs.length;i++){
-      var k=idxs[i], dt=String(bars[k][0]).slice(5), tw=ctx.measureText(dt).width;
-      var tx=X(k)-tw/2; if(tx<padL) tx=padL; if(tx+tw>W-padR) tx=W-padR-tw;
-      ctx.fillText(dt, tx, H-5);
+      var dk=idxs[i], dt=String(bars[dk][0]).slice(5), twd=ctx.measureText(dt).width;
+      var dtx=X(dk)-twd/2; if(dtx<padL) dtx=padL; if(dtx+twd>W-padR) dtx=W-padR-twd;
+      ctx.fillText(dt, dtx, H-5);
     }
     /* 底部统计 */
     var first=bars[0], last=bars[bars.length-1];
     var chg=((last[2]/first[2]-1)*100);
     var hiAll=-Infinity, loAll=Infinity; for(i=0;i<bars.length;i++){ if(bars[i][3]>hiAll) hiAll=bars[i][3]; if(bars[i][4]<loAll) loAll=bars[i][4]; }
-    var kv=bars[bars.length-1][5];
     $('klStat').innerHTML='区间 <b style="color:'+(chg>=0?RED:GRN)+'">'+pct(chg)+'</b> · 最高 <b>'+hiAll.toFixed(2)+'</b> · 最低 <b>'+loAll.toFixed(2)+'</b> · 最新 <b>'+last[2].toFixed(2)+'</b>';
   }
   $('klClose').addEventListener('click', closeKL);
@@ -445,29 +557,62 @@ body.klopen{overflow:hidden;}
   });
 
   /* ================= 账户 & 列表渲染 ================= */
-  function mkHtml(code, name, cost, tp, sl){
-    return '<div class="mk" data-mkcode="'+esc(code)+'" data-name="'+esc(name)+'" data-cost="'+(cost||0)+'" data-tp="'+(tp||0)+'" data-sl="'+(sl||0)+'">'+
-      '<div class="mk-h"><span>📊 近30日K</span><span class="lg"><i class="dot" style="background:'+AMB+'"></i>MA5</span>'+(cost>0?'<span class="lg"><i class="dot" style="background:#c7d4ff"></i>成本线</span>':'')+'<b class="last"></b></div>'+
-      '<canvas></canvas><span class="zoom">点图看大图 ⤢</span></div>';
+  function mkHtml(code, name, a){
+    a=a||{};
+    var leg='<span class="lg"><i class="dot" style="background:'+AMB+'"></i>MA5</span><span class="lg"><i class="dot" style="background:'+LINE_BUY+'"></i>买</span><span class="lg"><i class="dot" style="background:'+LINE_TP+'"></i>盈</span><span class="lg"><i class="dot" style="background:'+LINE_SL+'"></i>损</span>';
+    return '<div class="mk" data-mkcode="'+esc(code)+'" data-name="'+esc(name)+'" data-buy="'+(a.buy||0)+'" data-add="'+(a.add||0)+'" data-tp="'+(a.tp||0)+'" data-tp2="'+(a.tp2||0)+'" data-sl="'+(a.sl||0)+'" data-hold="'+(a.holding?1:0)+'" data-buydate="'+esc(a.buyDate||'')+'">'+
+      '<div class="mk-h"><span>📊 近30日K</span>'+leg+'<b class="last"></b></div>'+
+      '<canvas></canvas></div>';
+  }
+  /* 自选股锚点：按 20 日线算法测算（价在20日线上方→回踩20日线买；已在20日线下方→按现价；止盈+20%/+35%、止损-5%） */
+  function watchAnchors(code){
+    var bars=MEM[code] && MEM[code].bars; if(!bars || bars.length<20) return null;
+    var ma=calcMA(bars,20), m=ma[ma.length-1]; if(!m) return null;
+    var q=QMAP[code]; var price=q?q.price:bars[bars.length-1][2];
+    if(!(price>0)) return null;
+    var r2=function(x){ return Math.round(x*100)/100; };
+    var useMA=(m>0 && price>m*1.005);
+    var buy=useMA ? r2(m) : r2(price);
+    return {buy:buy, tp1:r2(buy*1.20), tp2:r2(buy*1.35), sl:r2(buy*0.95), note:(useMA?'回踩20日线买':'现价附近买')};
+  }
+  function applyWatchAnchors(code){
+    var a=watchAnchors(code); if(!a) return;
+    var card=document.querySelector('#vWatch .card[data-wcode="'+code+'"]'); if(!card) return;
+    var el=card.querySelector('.mk');
+    if(el){ el.setAttribute('data-buy',a.buy); el.setAttribute('data-add',0); el.setAttribute('data-tp',a.tp1); el.setAttribute('data-tp2',a.tp2); el.setAttribute('data-sl',a.sl); el.setAttribute('data-hold','0'); el.setAttribute('data-buydate',''); }
+    var keys=['buy','tp1','tp2','sl'];
+    for(var i=0;i<keys.length;i++){ var bb=card.querySelector('[data-wa="'+keys[i]+'"]'); if(bb) bb.textContent='¥'+a[keys[i]].toFixed(2); }
+    var nb=card.querySelector('[data-wan="buy"]'); if(nb) nb.textContent=a.note;
+    if(el){ try{ drawMini(el); }catch(e){} }
   }
   function renderWatch(){
     var list=getWatch(); var host=$('vWatch');
+    var note='<div class="anch-note">自选锚点为算法参考：股价在 20 日线上方 → 买入锚点取 20 日线（等回踩买）；已在 20 日线下方 → 按现价；止盈 +20% 卖半 / +35% 清仓，止损 -5%。</div>';
     if(!list.length){ host.innerHTML='<div class="empty">还没有自选。上面输入 6 位代码添加，或点推荐/持股卡片上的「＋自选」。<br>自选只存在这台设备上，不影响账本。</div>'; return; }
     host.innerHTML=list.map(function(w){
       return '<div class="card" data-wcode="'+esc(w.code)+'">'+
-        '<div class="ctop"><div><div class="nm">'+esc(w.name||w.code)+' <span style="font-size:11px;color:#7f93cf;font-family:ui-monospace,monospace;">'+esc(w.code)+'</span></div><div class="cd">自选观察 · 不占仓位</div></div>'+
+        '<div class="ctop"><div><div class="nm">'+esc(w.name||w.code)+' <span style="font-size:11px;color:#7f93cf;font-family:ui-monospace,monospace;">'+esc(w.code)+'</span></div><div class="cd">自选观察 · 不占仓位 · 锚点按20日线测算</div></div>'+
         '<div><div class="px" data-wpx="'+esc(w.code)+'">--</div><div class="ch" data-wch="'+esc(w.code)+'">--</div></div></div>'+
-        mkHtml(w.code, w.name||w.code, 0, 0, 0)+
+        '<div class="anch-title">🎯 买卖锚点（算法测算）</div>'+
+        '<div class="anch">'+
+          '<div class="a buy"><span>买入锚点</span><b data-wa="buy">--</b><i data-wan="buy">测算中…</i></div>'+
+          '<div class="a tp1"><span>第一止盈</span><b data-wa="tp1">--</b><i>+20% 卖半</i></div>'+
+          '<div class="a tp2"><span>第二止盈</span><b data-wa="tp2">--</b><i>+35% 清仓</i></div>'+
+          '<div class="a sl"><span>止损锚点</span><b data-wa="sl">--</b><i>-5% 硬线</i></div>'+
+        '</div>'+
+        mkHtml(w.code, w.name||w.code, {})+
         '<div class="acts"><button class="mini" data-act="kl" data-code="'+esc(w.code)+'" data-name="'+esc(w.name||w.code)+'">📉 看日K</button><button class="mini warn" data-act="unwatch" data-code="'+esc(w.code)+'">✕ 移除自选</button></div>'+
       '</div>';
-    }).join('');
+    }).join('')+note;
     list.forEach(function(w){
+      fetchKl(w.code, function(){ applyWatchAnchors(w.code); });
       jqQuote(w.code, function(q){
         if(!q) return;
         if(!w.name || w.name===w.code){ w.name=q.name; var ws=getWatch(); for(var k=0;k<ws.length;k++){ if(ws[k].code===w.code){ ws[k].name=q.name; } } saveWatch(ws); }
         var pe=document.querySelector('[data-wpx="'+w.code+'"]'), ce=document.querySelector('[data-wch="'+w.code+'"]');
         if(pe){ pe.textContent='¥'+q.price.toFixed(2); pe.style.color=q.chg>=0?RED:GRN; }
         if(ce){ ce.textContent=pct(q.chg); ce.style.color=dcol(q.chg); }
+        applyWatchAnchors(w.code);
       });
     });
     bindMinis();
@@ -490,14 +635,24 @@ body.klopen{overflow:hidden;}
       var score=Math.max(0,Math.min(100,Number(p.algo_score||p.score||0)));
       var roe3=(p.roe3||[]).map(function(x){return Number(x).toFixed(0);}).join('/');
       var inW=inWatch(p.code);
+      var buy=Number(p.buy_anchor||p.price);
+      var t1=Number(p.take_profit);
+      var t2=Number(p.take_profit2!=null?p.take_profit2:Math.round(buy*1.35*100)/100);
       return '<div class="card">'+
         '<div class="ctop"><div><div class="nm">'+esc(p.name)+'</div><div class="cd">'+esc(p.code)+' · '+esc(p.ind||'')+'</div></div>'+
         '<div><div class="px">¥'+Number(p.price).toFixed(2)+'</div><div class="ch" style="color:'+dcol(p.chg)+'">'+(p.chg>0?'+':'')+Number(p.chg||0).toFixed(2)+'%</div></div></div>'+
         '<div class="tags">'+tag('# '+(idx+1),'gold')+tag('算法 '+p.algo_score+' 分 · '+esc(p.grade||'')+' 级','gold')+tag('PE '+p.pe)+tag('PB '+p.pb)+tag('ROE '+p.roe+'%','grn')+(roe3?tag('三年ROE '+roe3+'%','grn'):'')+tag('股息 '+(p.div_yield==null?'--':p.div_yield)+'%','grn')+tag('现金流/净利 '+(p.cfp_np==null?'--':p.cfp_np))+'</div>'+
         '<div class="bar"><i style="width:'+score+'%"></i></div>'+
-        mkHtml(p.code, p.name, 0, p.take_profit, p.stop_loss)+
-        '<div class="kv"><span>第一止盈 <b class="up">¥'+p.take_profit+'</b>（+20%）</span><span>止损 <b class="dn">¥'+p.stop_loss+'</b>（-5%）</span><span>毛利率 <b>'+p.gross+'%</b></span><span>MA20 <b>'+(p.ma20==null?'--':p.ma20)+'</b></span><span>负债率 <b>'+(p.debt==null?'--':p.debt+'%')+'</b></span><span>存货周转 <b>'+(p.inv_days==null?'--':p.inv_days+'天')+'</b></span></div>'+
-        '<div class="acts"><button class="mini" data-act="kl" data-code="'+esc(p.code)+'" data-name="'+esc(p.name)+'" data-cost="0" data-tp="'+(p.take_profit||0)+'" data-sl="'+(p.stop_loss||0)+'">📉 看日K</button><button class="mini '+(inW?'on':'')+'" data-act="watch" data-code="'+esc(p.code)+'" data-name="'+esc(p.name)+'">'+(inW?'✓ 已自选':'＋自选')+'</button></div>'+
+        '<div class="anch-title">🎯 买卖锚点（算法给出）</div>'+
+        '<div class="anch">'+
+          '<div class="a buy"><span>买入锚点</span><b>¥'+buy.toFixed(2)+'</b><i>现价建半仓</i></div>'+
+          '<div class="a tp1"><span>第一止盈</span><b>¥'+t1.toFixed(2)+'</b><i>+20% 卖半</i></div>'+
+          '<div class="a tp2"><span>第二止盈</span><b>¥'+t2.toFixed(2)+'</b><i>+35% 清仓</i></div>'+
+          '<div class="a sl"><span>止损锚点</span><b>¥'+Number(p.stop_loss).toFixed(2)+'</b><i>-5% 硬线</i></div>'+
+        '</div>'+
+        mkHtml(p.code, p.name, {buy:buy,tp:t1,tp2:t2,sl:p.stop_loss})+
+        '<div class="kv"><span>毛利率 <b>'+p.gross+'%</b></span><span>MA20 <b>'+(p.ma20==null?'--':p.ma20)+'</b></span><span>负债率 <b>'+(p.debt==null?'--':p.debt+'%')+'</b></span><span>存货周转 <b>'+(p.inv_days==null?'--':p.inv_days+'天')+'</b></span></div>'+
+        '<div class="acts"><button class="mini" data-act="kl" data-code="'+esc(p.code)+'" data-name="'+esc(p.name)+'" data-buy="'+buy+'" data-tp="'+t1+'" data-tp2="'+t2+'" data-sl="'+p.stop_loss+'" data-hold="0">📉 看日K</button><button class="mini '+(inW?'on':'')+'" data-act="watch" data-code="'+esc(p.code)+'" data-name="'+esc(p.name)+'">'+(inW?'✓ 已自选':'＋自选')+'</button></div>'+
         '<div class="why"><b>入选理由 ▸</b> '+esc(r)+'</div>'+
       '</div>';
     }).join('');
@@ -505,11 +660,25 @@ body.klopen{overflow:hidden;}
     if(!hs.length){ $('vHold').innerHTML='<div class="empty">暂时空仓，等待满足条件的标的。</div>'; }
     else $('vHold').innerHTML=hs.map(function(h){
       var inW=inWatch(h.code);
+      var an=h.anchors||{};
+      var buy=Number(h.buy_price)||0;
+      var t2=Number(h.take_profit2!=null?h.take_profit2:(an.tp2!=null?an.tp2:Math.round(buy*1.35*100)/100));
+      var t1=Number(an.tp1!=null?an.tp1:Math.round(buy*1.20*100)/100);
+      var add=Number(an.add!=null?an.add:(h.add_done?0:(h.add_price||0)));
       return '<div class="card"><div class="ctop"><div><div class="nm">'+esc(h.name)+' <span style="font-size:11px;color:#95a0c2;font-weight:600">'+esc(h.code)+'</span></div><div class="cd">买入 '+esc(h.buy_date)+' · '+esc(h.shares)+' 股 · 成本 ¥'+Number(h.buy_price).toFixed(2)+' · 已投 ¥'+Number(h.invested||h.cost||0).toFixed(0)+(h.add_done?' · 已补第二批':' · 回撤 4% 补仓 @'+Number(h.add_price||0).toFixed(2))+(h.tp1_done?' · 已止盈一半':'')+'</div></div>'+
         '<div><div class="px" style="color:#e6ecff">¥'+Number(h.cur).toFixed(2)+'</div><div class="ch" style="color:'+dcol(h.pnl_pct)+'">'+(h.pnl>=0?'+':'')+Number(h.pnl).toFixed(0)+' 元（'+pct(h.pnl_pct)+'）</div></div></div>'+
-        mkHtml(h.code, h.name, Number(h.buy_price)||0, h.take_profit, h.stop_loss)+
-        '<div class="kv"><span>止盈 <b class="up">¥'+h.take_profit+'</b></span><span>止损 <b class="dn">¥'+h.stop_loss+'</b>（'+(h.sl_mode==='trail'?'峰值回撤6%跟踪':(h.sl_mode==='lock'?'成本×1.02锁利':'-5%硬线'))+'）</span><span>峰值 <b>'+Number(h.peak||0).toFixed(2)+'</b></span>'+(h.algo_score?'<span>算法分 <b>'+h.algo_score+'</b></span>':'')+'</div>'+
-        '<div class="acts"><button class="mini" data-act="kl" data-code="'+esc(h.code)+'" data-name="'+esc(h.name)+'" data-cost="'+(Number(h.buy_price)||0)+'" data-tp="'+(h.take_profit||0)+'" data-sl="'+(h.stop_loss||0)+'">📉 看日K</button><button class="mini '+(inW?'on':'')+'" data-act="watch" data-code="'+esc(h.code)+'" data-name="'+esc(h.name)+'">'+(inW?'✓ 已自选':'＋自选')+'</button></div></div>';
+        '<div class="anch-title">🎯 买卖锚点（实际持仓）</div>'+
+        '<div class="anch">'+
+          '<div class="a buy"><span>买入成本</span><b>¥'+buy.toFixed(2)+'</b><i>'+esc(h.buy_date||'')+' 建仓</i></div>'+
+          '<div class="a add"><span>补仓锚点</span><b>¥'+(add>0?add.toFixed(2):'--')+'</b><i>'+(add>0?'回撤4%补第二批':'已补/无需补')+'</i></div>'+
+          (h.tp1_done
+            ? '<div class="a tp2"><span>第二止盈</span><b>¥'+Number(h.take_profit).toFixed(2)+'</b><i>+35% 清仓</i></div>'
+            : '<div class="a tp1"><span>第一止盈</span><b>¥'+t1.toFixed(2)+'</b><i>+20% 卖半</i></div><div class="a tp2"><span>第二止盈</span><b>¥'+t2.toFixed(2)+'</b><i>+35% 清仓</i></div>')+
+          '<div class="a sl"><span>止损锚点</span><b>¥'+Number(h.stop_loss).toFixed(2)+'</b><i>'+(h.sl_mode==='trail'?'峰值回撤6%':(h.sl_mode==='lock'?'成本×1.02锁利':'-5% 硬线'))+'</i></div>'+
+        '</div>'+
+        mkHtml(h.code, h.name, {buy:buy,add:add,tp:(h.tp1_done?0:t1),tp2:t2,sl:h.stop_loss,holding:1,buyDate:h.buy_date||''})+
+        '<div class="kv"><span>当前止盈目标 <b class="up">¥'+h.take_profit+'</b></span><span>当前止损 <b class="dn">¥'+h.stop_loss+'</b></span><span>持仓峰值 <b>'+Number(h.peak||0).toFixed(2)+'</b></span>'+(h.algo_score?'<span>算法分 <b>'+h.algo_score+'</b></span>':'')+'</div>'+
+        '<div class="acts"><button class="mini" data-act="kl" data-code="'+esc(h.code)+'" data-name="'+esc(h.name)+'" data-buy="'+buy+'" data-add="'+add+'" data-tp="'+(h.tp1_done?0:t1)+'" data-tp2="'+t2+'" data-sl="'+Number(h.stop_loss)+'" data-hold="1" data-buydate="'+esc(h.buy_date||'')+'">📉 看日K</button><button class="mini '+(inW?'on':'')+'" data-act="watch" data-code="'+esc(h.code)+'" data-name="'+esc(h.name)+'">'+(inW?'✓ 已自选':'＋自选')+'</button></div></div>';
     }).join('');
     var cs=v.closed||[];
     $('vClosedN').textContent=cs.length?('最近 '+cs.length+' 笔'):'';
@@ -528,7 +697,9 @@ body.klopen{overflow:hidden;}
     if(!b) return;
     var act=b.getAttribute('data-act'), code=b.getAttribute('data-code')||'', name=b.getAttribute('data-name')||'';
     if(act==='kl'){
-      openKL(code, name, parseFloat(b.getAttribute('data-cost'))||0, parseFloat(b.getAttribute('data-tp'))||0, parseFloat(b.getAttribute('data-sl'))||0);
+      var o={code:code,name:name,buy:parseFloat(b.getAttribute('data-buy'))||0,add:parseFloat(b.getAttribute('data-add'))||0,tp:parseFloat(b.getAttribute('data-tp'))||0,tp2:parseFloat(b.getAttribute('data-tp2'))||0,sl:parseFloat(b.getAttribute('data-sl'))||0,buyDate:b.getAttribute('data-buydate')||'',holding:b.getAttribute('data-hold')==='1'};
+      if(!o.buy && !o.holding){ var wa=watchAnchors(code); if(wa){ o.buy=wa.buy; o.tp=wa.tp1; o.tp2=wa.tp2; o.sl=wa.sl; } }
+      openKL(o);
     } else if(act==='watch'){
       if(inWatch(code)){ saveWatch(getWatch().filter(function(w){ return w.code!==code; })); b.className='mini'; b.textContent='＋自选'; }
       else { jqQuote(code, function(q){ var a=getWatch(); if(!a.some(function(w){return w.code===code;})){ a.push({code:code,name:(q&&q.name)||name||code}); saveWatch(a); } b.className='mini on'; b.textContent='✓ 已自选'; renderWatch(); }); }
