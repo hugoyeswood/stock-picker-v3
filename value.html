@@ -68,7 +68,7 @@ body{min-height:100vh;padding:14px 12px 46px;background-image:radial-gradient(70
     <div class="k">SP3 VALUE TERMINAL · 独立虚拟账本</div>
     <div class="t">中长线价值线 <em>与短线分开</em></div>
     <div class="s" id="vDesc">看基本面 + 资金面选好公司，持有 2~8 周，止盈 +20%；止损同短线：未盈利 -1.5% 硬线，曾涨超 +2% 后上移到成本×1.02 锁利。</div>
-    <div class="rule"><span>止盈 +20%</span><span>止损 -1.5% / 锁利 +2%</span><span>每只 2000</span><span>最多 5 只</span><span>持有最长 40 天</span></div>
+    <div class="rule"><span>止盈 +20%</span><span>止损 -1.5% / 锁利 +2%</span><span>每只 1 万</span><span>最多 5 只</span><span>持有最长 40 天</span></div>
     <div class="u" id="vUpd">加载中…</div>
   </div>
   <div class="acct" id="vAcct"></div>
@@ -98,9 +98,9 @@ body{min-height:100vh;padding:14px 12px 46px;background-image:radial-gradient(70
     $('vUpd').textContent='数据 '+esc(v.date||'')+' · 财报 '+esc(v.report_period||'')+' · 刷新 '+esc(v.updated||'');
     var a=v.account||{};
     $('vAcct').innerHTML=
-      '<div class="it"><div class="k">总资产</div><div class="v">'+Number(a.total||0).toFixed(0)+'</div><div class="s">本金 '+Number(a.principal||10000).toFixed(0)+'</div></div>'+
+      '<div class="it"><div class="k">总资产</div><div class="v">'+Number(a.total||0).toFixed(0)+'</div><div class="s">本金 '+Number(a.principal||50000).toFixed(0)+'</div></div>'+
       '<div class="it"><div class="k">累计收益</div><div class="v" style="color:'+dcol(a.ret_pct)+'">'+pct(a.ret_pct)+'</div><div class="s">已平仓 '+esc(a.closed_n||0)+' 笔</div></div>'+
-      '<div class="it"><div class="k">现金</div><div class="v">'+Number(a.cash||0).toFixed(0)+'</div><div class="s">每只 2000</div></div>'+
+      '<div class="it"><div class="k">现金</div><div class="v">'+Number(a.cash||0).toFixed(0)+'</div><div class="s">每只 1 万</div></div>'+
       '<div class="it"><div class="k">持仓市值</div><div class="v">'+Number(a.market_value||0).toFixed(0)+'</div><div class="s">最多 5 只</div></div>';
     var ps=v.picks||[];
     $('vPickMeta').textContent='评分优选 '+ps.length+' 只';
