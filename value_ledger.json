@@ -9,8 +9,10 @@
       "shares": 100,
       "buy_date": "2026-12-19",
       "take_profit": 19.36,
-      "stop_loss": 14.84,
-      "cost": 1613.0
+      "stop_loss": 15.89,
+      "cost": 1613.0,
+      "peak": 16.13,
+      "sl_mode": "init"
     },
     {
       "code": "sh603565",
@@ -19,8 +21,10 @@
       "shares": 100,
       "buy_date": "2026-12-19",
       "take_profit": 15.66,
-      "stop_loss": 12.01,
-      "cost": 1305.0
+      "stop_loss": 12.85,
+      "cost": 1305.0,
+      "peak": 13.05,
+      "sl_mode": "init"
     },
     {
       "code": "sh600428",
@@ -29,8 +33,10 @@
       "shares": 100,
       "buy_date": "2026-12-19",
       "take_profit": 15.08,
-      "stop_loss": 11.56,
-      "cost": 1257.0
+      "stop_loss": 12.38,
+      "cost": 1257.0,
+      "peak": 12.57,
+      "sl_mode": "init"
     },
     {
       "code": "sh603993",
@@ -39,8 +45,10 @@
       "shares": 100,
       "buy_date": "2026-12-19",
       "take_profit": 15.04,
-      "stop_loss": 11.53,
-      "cost": 1253.0
+      "stop_loss": 12.34,
+      "cost": 1253.0,
+      "peak": 12.53,
+      "sl_mode": "init"
     },
     {
       "code": "sz002532",
@@ -49,11 +57,13 @@
       "shares": 100,
       "buy_date": "2026-12-19",
       "take_profit": 12.42,
-      "stop_loss": 9.52,
-      "cost": 1035.0
+      "stop_loss": 10.19,
+      "cost": 1035.0,
+      "peak": 10.35,
+      "sl_mode": "init"
     }
   ],
   "closed": [],
   "created": "2026-12-19",
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }
