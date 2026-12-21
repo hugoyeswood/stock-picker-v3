@@ -1,24 +1,20 @@
 {
- "at": "2026-12-21 01:00 UTC",
- "ok": false,
- "msgs": [
-  {
-   "main": "巡检失败：<urlopen error _ssl.c:993: The handshake operation timed out>"
-  }
- ],
+ "at": "2026-12-21 01:30 UTC",
+ "ok": true,
+ "msgs": [],
  "main": {
-  "ok": false,
-  "run": null,
-  "conclusion": null,
-  "at": null,
-  "note": "巡检失败：<urlopen error _ssl.c:993: The handshake operation timed out>"
+  "ok": true,
+  "run": 50707474263,
+  "conclusion": "success",
+  "at": "2026-12-21T01:26:37Z",
+  "note": "最近一次构建成功（0.1 小时前）"
  },
  "v3": {
   "ok": true,
   "date": "2026-12-21",
-  "ts": "07:34",
+  "ts": "09:12",
   "count": 5,
-  "note": "当日名单 5 只（07:34）"
+  "note": "当日名单 5 只（09:12）"
  },
  "ledger": {
   "ok": true,
