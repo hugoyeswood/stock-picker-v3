@@ -1,23 +1,23 @@
 {
- "ts": 1797828945182,
+ "ts": 1797829249779,
  "ver": 3,
  "principal": 10000.0,
  "cash": 6880.64,
- "mv": 1546.0,
+ "mv": 1545.0,
  "replay_cash": 6880.64,
- "total": 8426.64,
- "totalPnl": -1573.36,
+ "total": 8425.64,
+ "totalPnl": -1574.36,
  "holdings": [
   {
    "code": "sz001399",
    "name": "惠科股份",
    "qty": 100,
    "cost": 15.2,
-   "last_price": 15.46,
-   "mv": 1546.0
+   "last_price": 15.45,
+   "mv": 1545.0
   }
  ],
  "trades_n": 26,
- "updated": "2026-12-21 12:55",
+ "updated": "2026-12-21 13:00",
  "_source": "guard_state.replay"
 }
