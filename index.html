@@ -2715,7 +2715,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261221l';
+  var BUILD='20261221m';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -3351,6 +3351,9 @@ function _stCheck(){
       if(!p || isNaN(p)) continue;
       var nm = el.getAttribute('data-name') || '', host = el.parentNode;
       if(!nm && host){ var nmEl = host.querySelector ? host.querySelector('.name') : null; if(nmEl) nm = nmEl.textContent || ''; }
+      var _held = false;
+      try { var _hs = getHoldings(); for(var _j=0;_j<_hs.length;_j++){ if(_hs[_j].code===code && (+_hs[_j].qty||0)>0){ _held = true; break; } } } catch(e){}
+      if(!_held) continue;
       var k = null, t = null, col = '#c62828';
       if(tp && p >= tp){
         k = 'TP:' + code; col = '#e65100';
