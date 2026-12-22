@@ -518,6 +518,97 @@ button{color:inherit;}
 @media (max-width:480px){ .tabs{gap:4px;padding:8px 0;} .tab-btn{font-size:11px;padding:9px 0;letter-spacing:-.4px;border-radius:11px;} }
 </style>
 
+
+<style id="v3SimpleCss">
+/* ===== 2026-12-22 清爽版：主屏只留实时脉搏、推荐、自动交易，重内容折叠 ===== */
+body.v3-simple h1{font-size:24px!important;margin:8px 0 2px!important}
+body.v3-simple .sub{font-size:11px!important;margin-bottom:6px!important;opacity:.85}
+body.v3-simple .tip{display:none!important}
+body.v3-simple.show-advanced .tip{display:block!important}
+body.v3-simple #wxTip{display:none!important}
+body.v3-simple .tabs{margin:4px 0 6px!important;padding:6px 0!important;gap:5px!important}
+body.v3-simple .tab-btn{flex:1 1 0!important;min-width:0!important;padding:10px 3px!important;font-size:12.5px!important;letter-spacing:0!important}
+body.v3-simple .v3-viewbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+body.v3-simple .v3-viewbar button{border:1px solid rgba(56,189,248,.35)!important;background:rgba(13,28,68,.85)!important;color:#cfe6ff!important;border-radius:999px!important;min-height:34px!important;padding:0 12px!important;font-size:12px!important;font-weight:700;box-shadow:none!important}
+body.v3-simple .v3-links{display:flex;gap:6px;flex-wrap:wrap}
+body.v3-simple .v3-links a{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:999px;font-size:12px;text-decoration:none;color:#b8c8f0!important;background:rgba(13,28,68,.65)!important;border:1px solid rgba(56,189,248,.18)!important;box-shadow:none!important}
+body.v3-simple .search-box{margin:6px 0 8px!important}
+body.v3-simple .search-box input{min-height:40px!important;font-size:13px!important}
+body.v3-simple .search-box button{min-height:40px!important;padding:6px 12px!important;font-size:13px!important}
+/* 资金面板压缩为2列4项 */
+body.v3-simple #fundPanel{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px 14px!important;padding:12px 14px!important;margin:6px 0 10px!important;border-radius:16px!important}
+body.v3-simple #fundPanel .fp-row{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;min-height:0!important}
+body.v3-simple #fundPanel .fp-total{grid-column:1/-1!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;padding-bottom:8px!important;border-bottom:1px solid rgba(125,160,230,.18)!important}
+body.v3-simple #fundPanel .fp-lab{font-size:11px!important;color:#93a3d6!important;line-height:1.35!important}
+body.v3-simple #fundPanel .fp-val{font-size:16px!important;font-weight:800!important}
+body.v3-simple #fundPanel .fp-total .fp-val{font-size:26px!important}
+body.v3-simple #fundPanel .fp-row:nth-child(2),body.v3-simple #fundPanel .fp-mrow,body.v3-simple #fundPanel .fp-row:last-child{display:none!important}
+/* 情绪脉搏与总览压缩 */
+body.v3-simple #sp3Pulse{border-radius:16px!important;margin-bottom:8px!important;padding:12px!important}
+body.v3-simple #sp3Pulse .tk{display:none!important}
+body.v3-simple #sp3Pulse h2{font-size:16px!important;line-height:1.3!important}
+body.v3-simple #sp3Pulse p{font-size:11px!important;line-height:1.5!important}
+body.v3-simple #sp3Dash{border-radius:16px!important;padding:12px!important;margin-bottom:8px!important}
+body.v3-simple #sp3Dash .sp3-dash-head{padding-bottom:6px!important;margin-bottom:6px!important}
+body.v3-simple #sp3Dash .sp3-dash-kicker{display:none!important}
+body.v3-simple #sp3Dash .sp3-dash-title{font-size:15px!important}
+body.v3-simple #sp3Dash .sp3-tiles{gap:8px!important}
+body.v3-simple #sp3Dash .sp3-tile{padding:10px!important;border-radius:12px!important}
+body.v3-simple #sp3Dash .sp3-tile .v{font-size:18px!important}
+body.v3-simple:not(.show-advanced) #sp3Dash .sp3-panel,
+body.v3-simple:not(.show-advanced) #sp3Dash .sp3-foot,
+body.v3-simple:not(.show-advanced) #moodBar{display:none!important}
+body.v3-simple.show-advanced #sp3Dash .sp3-panel{display:block!important}
+/* 推荐卡紧凑：默认只显示名字/价/涨跌/止盈止损/买卖 */
+body.v3-simple #stRecContainer .short-term{padding:12px!important;border-radius:16px!important}
+body.v3-simple #stRecContainer .short-term>.st-summary,
+body.v3-simple #stRecContainer .short-term>.st-note{display:none!important}
+body.v3-simple .st-item{border-radius:14px!important;padding:10px 11px!important;margin-bottom:8px!important}
+body.v3-simple .st-item .st-top{gap:5px!important;font-size:14px!important;flex-wrap:wrap}
+body.v3-simple .st-item .st-reason,
+body.v3-simple .st-item .st-math,
+body.v3-simple .st-item .kl-mini-wrap{display:none!important}
+body.v3-simple.show-advanced .st-item .st-reason,
+body.v3-simple.show-advanced .st-item .st-math,
+body.v3-simple.show-advanced .st-item .kl-mini-wrap{display:block!important}
+body.v3-simple .st-item .st-qty{font-size:12px!important;margin:4px 0 2px!important}
+body.v3-simple .st-item .st-line,body.v3-simple .st-item .st-ref{font-size:12px!important;margin:3px 0!important;line-height:1.45!important}
+body.v3-simple .st-item .st-warn:empty{display:none!important}
+body.v3-simple .st-item .st-ops{gap:6px!important;margin-top:6px!important}
+body.v3-simple .st-item .st-ops .st-buy{flex:1!important;min-height:36px!important;padding:5px 4px!important;font-size:12px!important;border-radius:10px!important}
+/* 自动交易卡：规则折叠，只留状态/按钮/守卫判定/最近动作 */
+body.v3-simple #autoCard{padding:12px!important;border-radius:16px!important}
+body.v3-simple #autoCard .st-ops{gap:6px!important}
+body.v3-simple #autoCard .st-ops .st-buy{min-height:38px!important;padding:6px 10px!important;font-size:12px!important;border-radius:10px!important}
+body.v3-simple #autoCard #autoLogList{max-height:150px;overflow:auto}
+body.v3-simple .v3-det{border:1px solid rgba(56,189,248,.22);background:rgba(8,19,52,.6);border-radius:12px;padding:8px 10px;margin:6px 0}
+body.v3-simple .v3-det>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#cfe6ff;list-style:none;outline:none}
+body.v3-simple .v3-det>summary::-webkit-details-marker{display:none}
+body.v3-simple .v3-det>summary:before{content:"▸ ";color:#22d3ee}
+body.v3-simple .v3-det[open]>summary:before{content:"▾ "}
+body.v3-simple .v3-det .st-summary{margin-top:6px!important;font-size:11.5px!important;line-height:1.65!important}
+body.v3-simple #v3More{margin-top:10px}
+body.v3-simple #v3More>#planCard,body.v3-simple #v3More>#tradeLogCard,body.v3-simple #v3More>#buyLogCard,body.v3-simple #v3More>#nightCard,body.v3-simple #v3More>#trackCard{margin-top:8px!important}
+/* 实时关注页：工具栏瘦身 */
+body.v3-simple .h-toolbar{gap:6px!important}
+body.v3-simple .h-toolbar .h-notify,body.v3-simple .h-toolbar .h-bak{min-height:36px!important;padding:6px 10px!important;font-size:12px!important}
+body.v3-simple .v3-toolbar-more{width:100%;margin:2px 0 0!important;padding:6px 9px!important}
+/* 右下悬浮球缩小，别挡内容 */
+body.v3-simple #manualRefreshBtn{right:10px!important;bottom:64px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;font-size:0!important;overflow:hidden}
+body.v3-simple #manualRefreshBtn:after{content:"🔄";font-size:18px}
+body.v3-simple #cldBar{display:none!important}
+@media(max-width:420px){body.v3-simple #sp3Dash .sp3-tiles{grid-template-columns:1fr 1fr!important}}
+
+body.v3-simple .st-item .st-top b{color:#eaf2ff!important}
+body.v3-simple .st-item .st-qty{color:#cbd7f5!important}
+body.v3-simple .st-item .st-qty b{color:#ff8f85!important}
+body.v3-simple .st-item .st-line{color:#dbe7ff!important}
+body.v3-simple .st-item .st-line b[style*="2e7d32"],body.v3-simple .st-item .st-price[style*="2e7d32"]{color:#62d996!important}
+body.v3-simple .st-item .st-line b[style*="c62828"],body.v3-simple .st-item .st-price[style*="c62828"]{color:#ff8f85!important}
+body.v3-simple .st-item .st-ref{color:#9fb0d8!important}
+body.v3-simple .st-item .st-ref b{color:#dbe7ff!important}
+body.v3-simple .st-item .st-warn{color:#a5e8c8!important}
+</style>
 </head><body>
 <div id="wxTip" style="display:none;background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:10px;">📱 已在微信内打开，功能完整可用；如需全屏/横屏体验，点右上角「···」→「在浏览器打开」</div>
 <script>
@@ -2721,7 +2812,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261222w';
+  var BUILD='20261222z';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -6775,4 +6866,49 @@ setInterval(_stCheck, 1000);
 })();
 </script>
 
+
+<script id="v3SimpleJs">
+(function(){
+  function init(){
+    try{
+      var body=document.body; if(body.getAttribute('data-v3simple')) return; body.setAttribute('data-v3simple','1');
+      body.classList.add('v3-simple');
+      var tabs=document.getElementById('mainTabs'); if(!tabs) return;
+      /* 主导航只留4个主Tab；中长线/月计划移到轻量链接条 */
+      var links=document.createElement('div'); links.className='v3-links';
+      var as=tabs.querySelectorAll('a'); for(var i=0;i<as.length;i++){ links.appendChild(as[i]); }
+      var bar=document.createElement('div'); bar.className='v3-viewbar';
+      var btn=document.createElement('button'); btn.id='v3AdvBtn'; btn.type='button'; btn.textContent='🧹 简洁视图 · 展开详情';
+      btn.onclick=function(){ body.classList.toggle('show-advanced'); btn.textContent=body.classList.contains('show-advanced')?'📕 收起详情':'🧹 简洁视图 · 展开详情'; };
+      bar.appendChild(btn); tabs.parentNode.insertBefore(bar,tabs.nextSibling);
+      var holdBtn=tabs.querySelector('[data-tab="tabHold"]'); if(holdBtn) holdBtn.innerHTML='📡 实时关注';
+      /* 自动交易规则折叠 */
+      var ac=document.getElementById('autoCard');
+      if(ac){ var sm=ac.querySelector('.st-summary'); if(sm && !(sm.parentNode&&sm.parentNode.className&&String(sm.parentNode.className).indexOf('v3-det')>=0)){
+        var d=document.createElement('details'); d.className='v3-det'; d.innerHTML='<summary>📖 查看自动交易规则（点开）</summary>';
+        sm.parentNode.insertBefore(d,sm); d.appendChild(sm);
+      }}
+      /* 低频内容统一收进「更多」 */
+      var rec=document.getElementById('tabRec');
+      if(rec && !document.getElementById('v3More')){
+        var more=document.createElement('details'); more.id='v3More'; more.className='v3-det v3-more';
+        more.innerHTML='<summary>📂 更多：交易计划 / 交易记录 / 买入台账 / 夜间扫描 / 买后跟踪</summary>';
+        links.style.margin='6px 0 2px'; more.appendChild(links); rec.appendChild(more);
+        var ids=['planCard','tradeLogCard','buyLogCard','nightCard','trackCard'];
+        for(var j=0;j<ids.length;j++){ var e=document.getElementById(ids[j]); if(e) more.appendChild(e); }
+      }
+      /* 实时关注页：备份类按钮收进折叠，保留通知/规则/月报 */
+      var tb=document.querySelector('#tabHold .h-toolbar');
+      if(tb && !tb.querySelector('.v3-toolbar-more')){
+        var bk=document.createElement('details'); bk.className='v3-det v3-toolbar-more'; bk.innerHTML='<summary>💾 备份与云端</summary>';
+        var wrap=document.createElement('span'); wrap.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;';
+        var bks=tb.querySelectorAll('.h-bak'); for(var k=bks.length-1;k>=0;k--){ wrap.insertBefore(bks[k],wrap.firstChild); }
+        bk.appendChild(wrap); tb.appendChild(bk);
+      }
+      var ht=document.querySelector('#tabHold .card.holdings .name'); if(ht) ht.textContent='📡 实时关注 · 持仓与预警';
+    }catch(e){ try{ console.log('v3Simple init fail',e); }catch(_e){} }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body></html>
