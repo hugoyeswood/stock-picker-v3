@@ -995,6 +995,54 @@
    "date": "2026-12-22",
    "stocks": [
     {
+     "code": "sz001332",
+     "name": "锡装股份",
+     "entry": 21.62,
+     "shares": 100,
+     "stop": 20.54,
+     "tp": 23.78,
+     "qty": "1手（100股）",
+     "close": null,
+     "prev_close": null,
+     "score": 13
+    },
+    {
+     "code": "sz003026",
+     "name": "中晶科技",
+     "entry": 26.38,
+     "shares": 100,
+     "stop": 25.06,
+     "tp": 29.02,
+     "qty": "1手（100股）",
+     "close": null,
+     "prev_close": null,
+     "score": 13
+    },
+    {
+     "code": "sz000859",
+     "name": "国风新材",
+     "entry": 7.84,
+     "shares": 200,
+     "stop": 7.45,
+     "tp": 8.62,
+     "qty": "2手（200股）",
+     "close": null,
+     "prev_close": null,
+     "score": 12
+    },
+    {
+     "code": "sh603933",
+     "name": "睿能科技",
+     "entry": 18.06,
+     "shares": 100,
+     "stop": 17.16,
+     "tp": 19.87,
+     "qty": "1手（100股）",
+     "close": null,
+     "prev_close": null,
+     "score": 11
+    },
+    {
      "code": "sz002973",
      "name": "侨银股份",
      "entry": 8.57,
@@ -1004,23 +1052,11 @@
      "qty": "2手（200股）",
      "close": null,
      "prev_close": null,
-     "score": 10
-    },
-    {
-     "code": "sz002968",
-     "name": "新大正",
-     "entry": 8.63,
-     "shares": 200,
-     "stop": 8.2,
-     "tp": 9.49,
-     "qty": "2手（200股）",
-     "close": null,
-     "prev_close": null,
-     "score": 9
+     "score": 11
     }
    ],
-   "note": "07:30 盘前选股（连续两日 ALERT 防守档门槛 9 分；周目标 BEHIND 只取+0.5%~+2%涨幅，候选不足5只如实2只）；止盈=推荐价×1.10 / 止损=推荐价×0.95"
+   "note": "09:00 盘前复核（防守档门槛9；周目标 BEHIND 只取+0.5%~+2%涨幅；pick_daily 候选池补足5只，均过买入闸门）；止盈=推荐价×1.10 / 止损=推荐价×0.95"
   }
  ],
- "updated": "2026-12-22 07:32"
+ "updated": "2026-12-22 09:01"
 }
