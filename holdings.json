@@ -1,23 +1,23 @@
 {
- "ts": 1797903434329,
+ "ts": 1797903683194,
  "ver": 3,
  "principal": 10000.0,
  "cash": 6880.64,
- "mv": 1536.0,
+ "mv": 1540.0,
  "replay_cash": 6880.64,
- "total": 8416.64,
- "totalPnl": -1583.36,
+ "total": 8420.64,
+ "totalPnl": -1579.36,
  "holdings": [
   {
    "code": "sz001399",
    "name": "sz001399",
    "qty": 100,
    "cost": 15.2,
-   "last_price": 15.36,
-   "mv": 1536.0
+   "last_price": 15.4,
+   "mv": 1540.0
   }
  ],
  "trades_n": 26,
- "updated": "2026-12-22 09:37",
+ "updated": "2026-12-22 09:41",
  "_source": "guard_state.replay"
 }
