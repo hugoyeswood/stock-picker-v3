@@ -2721,7 +2721,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261222t';
+  var BUILD='20261222u';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -4456,10 +4456,14 @@ setInterval(_stCheck, 1000);
         var _gd=(typeof guardRow==='function')?guardRow(h.code):null;
         if(!_gd && typeof fbGuardRow==='function') _gd=fbGuardRow(h.code);
         if(_gd && _gd.act==='sell'){
-          reason='守卫预判下行('+_gd.score+'分'+(_gd.reason?('|'+String(_gd.reason).slice(0,30)):'')+')';
-          /* 与云端同口径：3 分减半、>=4 分清仓（100 股整手向下） */
-          if(+_gd.score>=4){ sellQty=h.qty; }
-          else { sellQty=Math.max(100, Math.floor((h.qty/2)/100)*100); if(sellQty>=h.qty) sellQty=h.qty; }
+          if(_gd.reason && String(_gd.reason).indexOf('盈利空间消失锁利')===0){
+            reason=String(_gd.reason); sellQty=h.qty;   /* 当天盈利票数据判无空间：整仓落袋 */
+          } else {
+            reason='守卫预判下行('+_gd.score+'分'+(_gd.reason?('|'+String(_gd.reason).slice(0,30)):'')+')';
+            /* 与云端同口径：3 分减半、>=4 分清仓（100 股整手向下） */
+            if(+_gd.score>=4){ sellQty=h.qty; }
+            else { sellQty=Math.max(100, Math.floor((h.qty/2)/100)*100); if(sellQty>=h.qty) sellQty=h.qty; }
+          }
         }
       }
       }
