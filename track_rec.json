@@ -1002,21 +1002,8 @@
      "stop": 20.54,
      "tp": 23.78,
      "qty": "1手（100股）",
-     "close": null,
-     "prev_close": null,
-     "score": 13
-    },
-    {
-     "code": "sz003026",
-     "name": "中晶科技",
-     "entry": 26.38,
-     "shares": 100,
-     "stop": 25.06,
-     "tp": 29.02,
-     "qty": "1手（100股）",
-     "close": null,
-     "prev_close": null,
-     "score": 13
+     "close": 21.62,
+     "prev_close": null
     },
     {
      "code": "sz000859",
@@ -1026,9 +1013,8 @@
      "stop": 7.45,
      "tp": 8.62,
      "qty": "2手（200股）",
-     "close": null,
-     "prev_close": null,
-     "score": 12
+     "close": 7.84,
+     "prev_close": null
     },
     {
      "code": "sh603933",
@@ -1038,9 +1024,8 @@
      "stop": 17.16,
      "tp": 19.87,
      "qty": "1手（100股）",
-     "close": null,
-     "prev_close": null,
-     "score": 11
+     "close": 18.06,
+     "prev_close": null
     },
     {
      "code": "sz002973",
@@ -1050,13 +1035,22 @@
      "stop": 8.14,
      "tp": 9.43,
      "qty": "2手（200股）",
-     "close": null,
-     "prev_close": null,
-     "score": 11
+     "close": 8.57,
+     "prev_close": null
+    },
+    {
+     "code": "sz000695",
+     "name": "滨海能源",
+     "entry": 10.16,
+     "shares": 200,
+     "stop": 9.65,
+     "tp": 11.18,
+     "qty": "2手（200股）",
+     "close": 10.16,
+     "prev_close": null
     }
-   ],
-   "note": "09:00 盘前复核（防守档门槛9；周目标 BEHIND 只取+0.5%~+2%涨幅；pick_daily 候选池补足5只，均过买入闸门）；止盈=推荐价×1.10 / 止损=推荐价×0.95"
+   ]
   }
  ],
- "updated": "2026-12-22 09:01"
+ "updated": "2026-12-22 10:43"
 }
