@@ -1,31 +1,31 @@
 {
- "ts": 1797994219808,
+ "ts": 1797996818258,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3301.76,
- "mv": 5066.0,
+ "mv": 5022.0,
  "replay_cash": 3301.76,
- "total": 8367.76,
- "totalPnl": -1632.24,
+ "total": 8323.76,
+ "totalPnl": -1676.24,
  "holdings": [
   {
    "code": "sz002645",
    "name": "华宏科技",
    "qty": 200,
    "cost": 12.475,
-   "last_price": 12.39,
-   "mv": 2478.0
+   "last_price": 12.34,
+   "mv": 2468.0
   },
   {
    "code": "sz002805",
    "name": "丰元股份",
    "qty": 200,
    "cost": 13.015,
-   "last_price": 12.94,
-   "mv": 2588.0
+   "last_price": 12.77,
+   "mv": 2554.0
   }
  ],
  "trades_n": 29,
- "updated": "2026-12-23 10:50",
+ "updated": "2026-12-23 11:33",
  "_source": "guard_state.replay"
 }
