@@ -608,6 +608,10 @@ body.v3-simple .st-item .st-line b[style*="c62828"],body.v3-simple .st-item .st-
 body.v3-simple .st-item .st-ref{color:#9fb0d8!important}
 body.v3-simple .st-item .st-ref b{color:#dbe7ff!important}
 body.v3-simple .st-item .st-warn{color:#a5e8c8!important}
+
+body.v3-simple .v3-viewbar button,
+body.v3-simple .search-box button,
+body.v3-simple #autoCard .st-ops .st-buy{min-height:44px!important}
 </style>
 </head><body>
 <div id="wxTip" style="display:none;background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;border-radius:8px;padding:8px 10px;font-size:12px;margin-bottom:10px;">📱 已在微信内打开，功能完整可用；如需全屏/横屏体验，点右上角「···」→「在浏览器打开」</div>
@@ -2812,7 +2816,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261223a';
+  var BUILD='20261223b';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -4861,7 +4865,7 @@ setInterval(_stCheck, 1000);
   try{
     if(navigator.serviceWorker && navigator.serviceWorker.getRegistration){
       navigator.serviceWorker.getRegistration().then(function(reg){
-        try{ reg && reg.update && reg.update(); }catch(e){}
+        try{ var _p3=reg && reg.update && reg.update(); if(_p3 && _p3.catch) _p3.catch(function(){}); }catch(e){}
       }).catch(function(){});
     }
   }catch(e){}
