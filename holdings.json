@@ -1,12 +1,12 @@
 {
- "ts": 1797993011310,
+ "ts": 1797993249560,
  "ver": 3,
  "principal": 10000.0,
  "cash": 3301.76,
- "mv": 5076.0,
+ "mv": 5078.0,
  "replay_cash": 3301.76,
- "total": 8377.76,
- "totalPnl": -1622.24,
+ "total": 8379.76,
+ "totalPnl": -1620.24,
  "holdings": [
   {
    "code": "sz002645",
@@ -21,11 +21,11 @@
    "name": "丰元股份",
    "qty": 200,
    "cost": 13.015,
-   "last_price": 12.96,
-   "mv": 2592.0
+   "last_price": 12.97,
+   "mv": 2594.0
   }
  ],
  "trades_n": 29,
- "updated": "2026-12-23 10:30",
+ "updated": "2026-12-23 10:34",
  "_source": "guard_state.replay"
 }
