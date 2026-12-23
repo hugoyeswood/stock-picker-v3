@@ -566,7 +566,6 @@ body.v3-simple #stRecContainer .short-term>.st-note{display:none!important}
 body.v3-simple .st-item{border-radius:14px!important;padding:10px 11px!important;margin-bottom:8px!important}
 body.v3-simple .st-item .st-top{gap:5px!important;font-size:14px!important;flex-wrap:wrap}
 body.v3-simple .st-item .st-reason,
-body.v3-simple .st-item .st-math,
 body.v3-simple .st-item .kl-mini-wrap{display:none!important}
 body.v3-simple.show-advanced .st-item .st-reason,
 body.v3-simple.show-advanced .st-item .st-math,
@@ -2816,7 +2815,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261223c';
+  var BUILD='20261223d';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
