@@ -1,23 +1,23 @@
 {
- "ts": 1798001958936,
+ "ts": 1798002237661,
  "ver": 3,
  "principal": 10000.0,
  "cash": 5849.46,
- "mv": 2468.0,
+ "mv": 2466.0,
  "replay_cash": 5849.46,
- "total": 8317.46,
- "totalPnl": -1682.54,
+ "total": 8315.46,
+ "totalPnl": -1684.54,
  "holdings": [
   {
    "code": "sz002645",
    "name": "华宏科技",
    "qty": 200,
    "cost": 12.475,
-   "last_price": 12.34,
-   "mv": 2468.0
+   "last_price": 12.33,
+   "mv": 2466.0
   }
  ],
  "trades_n": 30,
- "updated": "2026-12-23 12:59",
+ "updated": "2026-12-23 13:03",
  "_source": "guard_state.replay"
 }
