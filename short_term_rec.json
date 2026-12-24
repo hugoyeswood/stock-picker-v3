@@ -1,8 +1,8 @@
 {
  "date": "2026-12-24",
- "ts": "13:44",
- "updated": "2026-12-24 13:44",
- "live_ts": "13:44:23",
+ "ts": "14:36",
+ "updated": "2026-12-24 14:36",
+ "live_ts": "14:36:04",
  "source": "腾讯实时（开盘校验 2026-12-24 09:26）· ALERT收紧",
  "budget": 10000.0,
  "cash_available": 8297.21,
@@ -18,8 +18,8 @@
   {
    "code": "sz002878",
    "name": "元隆雅图",
-   "price": 11.7,
-   "chg": -1.43,
+   "price": 11.69,
+   "chg": -1.52,
    "entry": 11.66,
    "take_profit": 12.83,
    "stop_loss": 11.49,
@@ -43,15 +43,15 @@
    "gate_why": "",
    "alert_mode": "ALERT",
    "sl_rule": "推荐价×0.95",
-   "ts": "13:44",
-   "updated": "2026-12-24 13:44",
-   "live_ts": "13:44:23"
+   "ts": "14:36",
+   "updated": "2026-12-24 14:36",
+   "live_ts": "14:36:04"
   },
   {
    "code": "sz002693",
    "name": "双成药业",
-   "price": 8.2,
-   "chg": 1.99,
+   "price": 8.13,
+   "chg": 1.12,
    "entry": 8.2,
    "take_profit": 9.02,
    "stop_loss": 7.79,
@@ -75,15 +75,15 @@
    "gate_why": "",
    "alert_mode": "ALERT",
    "sl_rule": "推荐价×0.95",
-   "ts": "13:44",
-   "updated": "2026-12-24 13:44",
-   "live_ts": "13:44:23"
+   "ts": "14:36",
+   "updated": "2026-12-24 14:36",
+   "live_ts": "14:36:04"
   },
   {
    "code": "sz001257",
    "name": "盛龙股份",
-   "price": 17.3,
-   "chg": -0.29,
+   "price": 17.37,
+   "chg": 0.12,
    "entry": 17.3,
    "take_profit": 19.03,
    "stop_loss": 17.04,
@@ -107,15 +107,15 @@
    "gate_why": "",
    "alert_mode": "ALERT",
    "sl_rule": "推荐价×0.95",
-   "ts": "13:44",
-   "updated": "2026-12-24 13:44",
-   "live_ts": "13:44:23"
+   "ts": "14:36",
+   "updated": "2026-12-24 14:36",
+   "live_ts": "14:36:04"
   },
   {
    "code": "sh603108",
    "name": "润达医疗",
-   "price": 7.52,
-   "chg": 0.8,
+   "price": 7.53,
+   "chg": 0.94,
    "entry": 7.55,
    "take_profit": 8.3,
    "stop_loss": 7.17,
@@ -139,15 +139,15 @@
    "gate_why": "",
    "alert_mode": "ALERT",
    "sl_rule": "推荐价×0.95",
-   "ts": "13:44",
-   "updated": "2026-12-24 13:44",
-   "live_ts": "13:44:23"
+   "ts": "14:36",
+   "updated": "2026-12-24 14:36",
+   "live_ts": "14:36:04"
   },
   {
    "code": "sh605033",
    "name": "美邦股份",
-   "price": 16.14,
-   "chg": -2.06,
+   "price": 16.13,
+   "chg": -2.12,
    "entry": 16.46,
    "take_profit": 18.11,
    "stop_loss": 16.21,
@@ -171,9 +171,9 @@
    "gate_why": "",
    "alert_mode": "ALERT",
    "sl_rule": "推荐价×0.95",
-   "ts": "13:44",
-   "updated": "2026-12-24 13:44",
-   "live_ts": "13:44:23"
+   "ts": "14:36",
+   "updated": "2026-12-24 14:36",
+   "live_ts": "14:36:04"
   }
  ]
 }
