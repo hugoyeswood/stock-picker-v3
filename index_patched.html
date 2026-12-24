@@ -2724,7 +2724,7 @@ function sellAll(code,name,price){
 /* ===== 自动升级：发现新版立即切换，手机端无需手动重开 ===== */
 (function(){
   if(!('serviceWorker' in navigator)) return;
-  var BUILD='20261224a';
+  var BUILD='20261224b';
   try{ window.__BUILD=BUILD; }catch(e){}
   var hadCtrl=!!navigator.serviceWorker.controller;
   var switching=false;
@@ -3148,7 +3148,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
     <b style="font-size:15px;">💼 我的持仓盈亏</b><span id="wkUpd" style="font-size:11px;color:#888;">—</span>
   </div>
-  <div style="font-size:12px;color:#555;margin-bottom:8px;">盈利金额只统计「我的持仓」里的产品 · 本周目标 <b style="color:#c62828;">+¥1000</b>（参考值，不作硬指标 · 本金 10000） · 模拟账户，不连券商</div>
+  <div style="font-size:12px;color:#555;margin-bottom:8px;">盈利金额只统计「我的持仓」里的产品 · 本周目标 <b style="color:#c62828;">本金 ¥10000 → 目标 ¥11000（+¥1000）</b>（硬考核目标） · 模拟账户，不连券商</div>
   <div id="weeklyBody" style="font-size:12px;color:#666;">加载中…</div>
 </div>
 <script>
@@ -3198,7 +3198,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     var floatCol=costAll>0?(mvGood-costAll>=0?'#c62828':'#2e7d32'):'#c62828';
     var badTip=badCnt?'<div style="margin-bottom:4px;color:#c62828;font-size:11px;">⚠ '+badCnt+' 条持仓缺少买入价，已不计入成本与浮动；请在「我的持仓」里重新录入买入价。</div>':'';
     el.innerHTML=badTip+'<div style="margin-bottom:4px;">持仓成本 <b>¥'+f2(costAll)+'</b> · 市值 <b>¥'+f2(mvGood)+'</b> · 浮动 <b style="color:'+floatCol+';">'+floatTxt+'</b></div>'
-      +'<div style="margin-bottom:6px;">今日 <b>'+money(today)+'</b> · 本周 <b style="color:'+col+';">'+money(week)+'</b> / 目标 +¥'+TARGET+'（完成 '+f2(wkPct)+'%）</div>'
+      +'<div style="margin-bottom:6px;">今日 <b>'+money(today)+'</b> · 本周 <b style="color:'+col+';">'+money(week)+'</b> / 目标 ¥10000→¥11000（+¥'+TARGET+'，完成 '+f2(wkPct)+'%）</div>'
       +'<div style="height:7px;background:#eee;border-radius:4px;overflow:hidden;margin-bottom:6px;"><div style="width:'+bar+'%;height:7px;background:'+col+';"></div></div>'
       +rows
       +'<div style="margin-top:6px;color:#999;font-size:11px;">本周盈亏以本周首个记录价为起点，只算已持仓产品；不含现金、不含未买入的推荐。</div>';
