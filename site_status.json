@@ -1,29 +1,25 @@
 {
- "at": "2026-12-24 05:00 UTC",
- "ok": false,
- "msgs": [
-  {
-   "main": "最近一次 cancelled，主站数据已停止更新"
-  }
- ],
+ "at": "2026-12-24 06:00 UTC",
+ "ok": true,
+ "msgs": [],
  "main": {
-  "ok": false,
-  "run": 51501543000,
-  "conclusion": "cancelled",
-  "at": "2026-12-24T03:34:23Z",
-  "note": "最近一次 cancelled，主站数据已停止更新"
+  "ok": true,
+  "run": 51520929366,
+  "conclusion": "success",
+  "at": "2026-12-24T05:49:13Z",
+  "note": "最近一次构建成功（0.2 小时前）"
  },
  "v3": {
   "ok": true,
   "date": "2026-12-24",
-  "ts": "11:33",
+  "ts": "13:44",
   "count": 5,
-  "note": "当日名单 5 只（11:33）"
+  "note": "当日名单 5 只（13:44）"
  },
  "ledger": {
   "ok": true,
-  "diff": 0.0,
-  "count": 31,
-  "note": "31 笔勾稽差额 +0.00（尾差容差内）"
+  "diff": -0.0,
+  "count": 32,
+  "note": "32 笔勾稽差额 -0.00（尾差容差内）"
  }
 }
