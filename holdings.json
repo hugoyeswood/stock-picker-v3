@@ -1,23 +1,23 @@
 {
- "ts": 1798091362128,
+ "ts": 1798091592795,
  "ver": 3,
  "principal": 10000.0,
  "cash": 6652.18,
- "mv": 1640.0,
+ "mv": 1636.0,
  "replay_cash": 6652.18,
- "total": 8292.18,
- "totalPnl": -1707.82,
+ "total": 8288.18,
+ "totalPnl": -1711.82,
  "holdings": [
   {
    "code": "sz002693",
    "name": "双成药业",
    "qty": 200,
    "cost": 8.225,
-   "last_price": 8.2,
-   "mv": 1640.0
+   "last_price": 8.18,
+   "mv": 1636.0
   }
  ],
  "trades_n": 32,
- "updated": "2026-12-24 13:49",
+ "updated": "2026-12-24 13:53",
  "_source": "guard_state.replay"
 }
