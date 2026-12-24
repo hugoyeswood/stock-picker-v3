@@ -1,8 +1,8 @@
 {
  "date": "2026-12-24",
- "ts": "10:33",
- "updated": "2026-12-24 10:33",
- "live_ts": "10:33:26",
+ "ts": "11:33",
+ "updated": "2026-12-24 11:33",
+ "live_ts": "11:33:21",
  "source": "腾讯实时（开盘校验 2026-12-24 09:26）· ALERT收紧",
  "budget": 10000.0,
  "cash_available": 8297.21,
@@ -18,8 +18,8 @@
   {
    "code": "sz002878",
    "name": "元隆雅图",
-   "price": 11.77,
-   "chg": -0.84,
+   "price": 11.84,
+   "chg": -0.25,
    "entry": 11.66,
    "take_profit": 12.83,
    "stop_loss": 11.49,
@@ -42,13 +42,16 @@
    "gate_ok": 1,
    "gate_why": "",
    "alert_mode": "ALERT",
-   "sl_rule": "推荐价×0.95"
+   "sl_rule": "推荐价×0.95",
+   "ts": "11:33",
+   "updated": "2026-12-24 11:33",
+   "live_ts": "11:33:21"
   },
   {
    "code": "sz002549",
    "name": "凯美特气",
-   "price": 10.4,
-   "chg": -3.79,
+   "price": 10.33,
+   "chg": -4.44,
    "entry": 10.77,
    "take_profit": 11.85,
    "stop_loss": 10.61,
@@ -71,13 +74,16 @@
    "gate_ok": 1,
    "gate_why": "",
    "alert_mode": "ALERT",
-   "sl_rule": "推荐价×0.95"
+   "sl_rule": "推荐价×0.95",
+   "ts": "11:33",
+   "updated": "2026-12-24 11:33",
+   "live_ts": "11:33:21"
   },
   {
    "code": "sz001257",
    "name": "盛龙股份",
-   "price": 16.98,
-   "chg": -2.13,
+   "price": 17.3,
+   "chg": -0.29,
    "entry": 17.3,
    "take_profit": 19.03,
    "stop_loss": 17.04,
@@ -100,13 +106,16 @@
    "gate_ok": 1,
    "gate_why": "",
    "alert_mode": "ALERT",
-   "sl_rule": "推荐价×0.95"
+   "sl_rule": "推荐价×0.95",
+   "ts": "11:33",
+   "updated": "2026-12-24 11:33",
+   "live_ts": "11:33:21"
   },
   {
    "code": "sz000798",
    "name": "中水渔业",
-   "price": 7.55,
-   "chg": -6.09,
+   "price": 7.58,
+   "chg": -5.72,
    "entry": 8.0,
    "take_profit": 8.8,
    "stop_loss": 7.88,
@@ -129,13 +138,16 @@
    "gate_ok": 1,
    "gate_why": "",
    "alert_mode": "ALERT",
-   "sl_rule": "推荐价×0.95"
+   "sl_rule": "推荐价×0.95",
+   "ts": "11:33",
+   "updated": "2026-12-24 11:33",
+   "live_ts": "11:33:21"
   },
   {
    "code": "sh605033",
    "name": "美邦股份",
-   "price": 16.09,
-   "chg": -2.37,
+   "price": 16.13,
+   "chg": -2.12,
    "entry": 16.46,
    "take_profit": 18.11,
    "stop_loss": 16.21,
@@ -158,7 +170,10 @@
    "gate_ok": 1,
    "gate_why": "",
    "alert_mode": "ALERT",
-   "sl_rule": "推荐价×0.95"
+   "sl_rule": "推荐价×0.95",
+   "ts": "11:33",
+   "updated": "2026-12-24 11:33",
+   "live_ts": "11:33:21"
   }
  ]
 }
