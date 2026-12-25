@@ -1,23 +1,23 @@
 {
- "ts": 1798162153218,
+ "ts": 1798162575689,
  "ver": 3,
  "principal": 10000.0,
- "cash": 6652.18,
- "mv": 1624.0,
- "replay_cash": 6652.18,
- "total": 8276.18,
- "totalPnl": -1723.82,
+ "cash": 6689.33,
+ "mv": 1560.0,
+ "replay_cash": 6689.33,
+ "total": 8249.33,
+ "totalPnl": -1750.67,
  "holdings": [
   {
-   "code": "sz002693",
-   "name": "双成药业",
+   "code": "sh603980",
+   "name": "吉华集团",
    "qty": 200,
-   "cost": 8.225,
-   "last_price": 8.12,
-   "mv": 1624.0
+   "cost": 7.825,
+   "last_price": 7.8,
+   "mv": 1560.0
   }
  ],
- "trades_n": 32,
- "updated": "2026-12-25 09:29",
+ "trades_n": 34,
+ "updated": "2026-12-25 09:36",
  "_source": "guard_state.replay"
 }
