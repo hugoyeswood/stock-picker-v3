@@ -1,23 +1,14 @@
 {
- "ts": 1798166043633,
+ "ts": 1798183181428,
  "ver": 3,
  "principal": 10000.0,
- "cash": 6689.33,
- "mv": 1522.0,
- "replay_cash": 6689.33,
- "total": 8211.33,
- "totalPnl": -1788.67,
- "holdings": [
-  {
-   "code": "sh603980",
-   "name": "吉华集团",
-   "qty": 200,
-   "cost": 7.825,
-   "last_price": 7.61,
-   "mv": 1522.0
-  }
- ],
- "trades_n": 34,
- "updated": "2026-12-25 10:34",
+ "cash": 8205.55,
+ "mv": 0.0,
+ "replay_cash": 8205.55,
+ "total": 8205.55,
+ "totalPnl": -1794.45,
+ "holdings": [],
+ "trades_n": 35,
+ "updated": "2026-12-25 15:00",
  "_source": "guard_state.replay"
 }
