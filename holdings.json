@@ -1,20 +1,20 @@
 {
- "ts": 1798522938481,
+ "ts": 1798523174057,
  "ver": 3,
  "principal": 10000.0,
  "cash": 4937.48,
- "mv": 3262.0,
+ "mv": 3264.0,
  "replay_cash": 4937.48,
- "total": 8199.48,
- "totalPnl": -1800.52,
+ "total": 8201.48,
+ "totalPnl": -1798.52,
  "holdings": [
   {
    "code": "sz001257",
    "name": "盛龙股份",
    "qty": 100,
    "cost": 17.15,
-   "last_price": 17.12,
-   "mv": 1712.0
+   "last_price": 17.14,
+   "mv": 1714.0
   },
   {
    "code": "sh603315",
@@ -26,6 +26,6 @@
   }
  ],
  "trades_n": 37,
- "updated": "2026-12-29 13:42",
+ "updated": "2026-12-29 13:46",
  "_source": "guard_state.replay"
 }
