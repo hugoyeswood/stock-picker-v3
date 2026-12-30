@@ -1,31 +1,31 @@
 {
- "ts": 1798593976952,
+ "ts": 1798594214279,
  "ver": 3,
  "principal": 10000.0,
  "cash": 4937.48,
- "mv": 3297.0,
+ "mv": 3333.0,
  "replay_cash": 4937.48,
- "total": 8234.48,
- "totalPnl": -1765.52,
+ "total": 8270.48,
+ "totalPnl": -1729.52,
  "holdings": [
   {
    "code": "sz001257",
    "name": "盛龙股份",
    "qty": 100,
    "cost": 17.15,
-   "last_price": 17.55,
-   "mv": 1755.0
+   "last_price": 17.89,
+   "mv": 1789.0
   },
   {
    "code": "sh603315",
    "name": "福鞍股份",
    "qty": 200,
    "cost": 7.765,
-   "last_price": 7.71,
-   "mv": 1542.0
+   "last_price": 7.72,
+   "mv": 1544.0
   }
  ],
  "trades_n": 37,
- "updated": "2026-12-30 09:26",
+ "updated": "2026-12-30 09:30",
  "_source": "guard_state.replay"
 }
