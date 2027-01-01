@@ -1,5 +1,5 @@
 {
- "ts": 1798701975976,
+ "ts": 1798766708628,
  "ver": 3,
  "principal": 10000.0,
  "cash": 8288.67,
@@ -8,7 +8,7 @@
  "total": 8288.67,
  "totalPnl": -1711.33,
  "holdings": [],
- "trades_n": 41,
- "updated": "2026-12-31 15:00",
+ "trades_n": 6,
+ "updated": "2027-01-01 09:25",
  "_source": "guard_state.replay"
 }
